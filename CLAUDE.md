@@ -46,6 +46,15 @@ They live in `src/site.config.ts` and ship hidden.
 
 If you are unsure whether a claim is publishable, it is not. Check the brief's "Confirmed" lists.
 
+## Client logos and video recommendations: where to drop them
+Client names are approved (21 Dec 2026); logos and video recommendations are not supplied yet.
+Nothing renders on the Work cards until the files exist. When they arrive, put them here:
+- `src/assets/clients/halcyon-golf-travel.svg`
+- `src/assets/clients/pure-padel.svg`
+- `public/video/` for the video recommendations
+
+Logos stay monochrome and small (brief §9). The card data is `src/content/work-cards.yaml`.
+
 ## Local Server
 - **Always serve on localhost** — never screenshot a `file:///` URL.
 - `npm run dev` → `http://localhost:3000` (port pinned in `astro.config.mjs`).
