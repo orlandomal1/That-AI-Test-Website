@@ -37,16 +37,16 @@ export interface ApprovalEntry {
 
 export const approvals = {
   client_halcyon: {
-    approved: false,
+    approved: true,
     default: 'A UK luxury golf travel operator',
     approvedValue: 'Halcyon Golf Travel',
-    note: 'Pending. Gates noindex on /work/halcyon.',
+    note: 'Approved 21 Dec 2026. Gates noindex on /work/halcyon.',
   },
   client_purepadel: {
-    approved: false,
+    approved: true,
     default: 'A UK padel club chain',
     approvedValue: 'Pure Padel',
-    note: 'Pending. Gates noindex on /work/purepadel.',
+    note: 'Approved 21 Dec 2026. Gates noindex on /work/purepadel.',
   },
   quote_wetravel: {
     approved: false,
