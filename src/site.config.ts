@@ -137,7 +137,7 @@ export const contact = {
   bookingUrl: null as string | null,
   email: 'orlando@thataiconsultancy.com',
   linkedin: 'https://www.linkedin.com/company/that-ai-consultancy',
-  companyReg: 'That AI Consultancy Ltd — registered in England & Wales, company no. TODO',
+  companyReg: 'That AI Consultancy Ltd, registered in England & Wales, company no. TODO',
 } as const;
 
 /** Where the primary CTA points. Booking link if we have one, email if we don't. */

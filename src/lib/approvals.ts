@@ -25,6 +25,11 @@ export const isBlockOnly = (name: ApprovalKey): boolean =>
 export interface ResolveOptions {
   /** Capitalise the first letter, for sentence-initial or title position. */
   case?: 'sentence' | 'lower';
+  /**
+   * Wording to use instead of `default` while unapproved, for copy that was written with its own
+   * anonymised phrasing. The approved value is still the only way the real name renders.
+   */
+  fallback?: string;
 }
 
 /**
@@ -39,7 +44,7 @@ export function resolve(name: ApprovalKey, opts: ResolveOptions = {}): string {
   const entry = entryOf(name);
   if (!isVisible(name)) return '';
 
-  const value = entry.approved ? entry.approvedValue : entry.default;
+  const value = entry.approved ? entry.approvedValue : (opts.fallback ?? entry.default);
   if (!value) return '';
 
   if (opts.case === 'sentence') return value.charAt(0).toUpperCase() + value.slice(1);
