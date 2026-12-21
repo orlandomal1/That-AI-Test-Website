@@ -88,6 +88,7 @@ If you are unsure whether a claim is publishable, it is not. Check the brief's "
 - **Typography:** DM Sans (display + wordmark), Inter (body), IBM Plex Mono (labels, meta, stack
   tags). No fourth typeface. Tight tracking on large headings, `1.6` line-height on body.
 - **Animations:** Only animate `transform` and `opacity`. Never `transition-all`.
+  Exception: stroke-dashoffset is allowed on the inline mark SVG only, to draw its own paths; nowhere else.
 - **Interactive states:** Every clickable element needs hover, focus-visible and active states.
 - **Spacing:** Use the token scale. Never a random value.
 - **Depth:** Layer surfaces (`--surface` → `--surface-2`), don't leave everything on one z-plane.
