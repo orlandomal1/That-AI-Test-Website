@@ -1,20 +1,23 @@
-[
-  {
-    "anchor": "left-tip",
-    "title": "Your systems today",
-    "body": "The spreadsheet, inbox and booking tool you already run, and the work that lands in them.",
-    "link": { "label": "Free systems audit", "href": "/contact" }
-  },
-  {
-    "anchor": "centre",
-    "title": "The bridge",
-    "body": "Integrations and automation carrying work from one side to the other, entered once.",
-    "link": { "label": "Integrations", "href": "/services#operations-automation" }
-  },
-  {
-    "anchor": "right-tip",
-    "title": "Your system, streamlined",
-    "body": "The same tools, connected: one entry, every record updated, sorted and ready to use.",
-    "link": { "label": "Dashboards", "href": "/services#operations-automation" }
-  }
-]
+{
+  "$comment": "Link targets /#how-we-work, /services#integrations and /services#dashboards do not exist yet; Prompt C adds them. Until then the links land on the right page without scrolling to a section. Nothing in the build checks fragment targets, so this cannot fail the build.",
+  "hotspots": [
+    {
+      "anchor": "left-tip",
+      "title": "Your systems today",
+      "body": "The spreadsheet, inbox and booking tool you already run, and the work that lands in them.",
+      "link": { "label": "Free systems audit", "href": "/#how-we-work" }
+    },
+    {
+      "anchor": "centre",
+      "title": "The bridge",
+      "body": "Integrations and automation carrying work from one side to the other, entered once.",
+      "link": { "label": "Integrations", "href": "/services#integrations" }
+    },
+    {
+      "anchor": "right-tip",
+      "title": "Your system, streamlined",
+      "body": "The same tools, connected: one entry, every record updated, sorted and ready to use.",
+      "link": { "label": "Dashboards", "href": "/services#dashboards" }
+    }
+  ]
+}

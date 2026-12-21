@@ -34,7 +34,8 @@
  *   after the query matched, the island adds .is-flat and the fallback takes over.
  */
 import Cta from './Cta.astro';
-import hotspots from '../data/hotspots.json';
+// hotspots.json carries a $comment: its link targets arrive with Prompt C.
+import { hotspots } from '../data/hotspots.json';
 import {
   ARC_PATH,
   ARC_STROKE,
