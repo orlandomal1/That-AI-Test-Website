@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseCard from '../components/CaseCard.astro';
 import Cta from '../components/Cta.astro';
-import Logo from '../components/Logo.astro';
+import Opener from '../components/Opener.astro';
 import type { TokenContext } from '../lib/approvals';
 import { site } from '../site.config';
 
@@ -34,16 +34,13 @@ const howWeWork = [
   title={site.name}
   description="We build working AI-assisted systems for operators that have revenue but no tech team."
 >
-  <section class="hero">
-    <div class="u-container u-container--wide">
-      <Logo variant="long" size="var(--step-2)" decorative class="hero__lockup" />
-      <h1 class="hero__tagline">{site.tagline}</h1>
-      <p class="hero__lead">
-        We build working AI-assisted systems for operators that have revenue but no tech team.
-      </p>
-      <Cta />
-    </div>
-  </section>
+  <Opener
+    headline={site.tagline}
+    sub="We build working AI-assisted systems for operators that have revenue but no tech team."
+    cta={{ label: 'Book a call' }}
+    word1="Your System."
+    word2="Streamlined."
+  />
 
   <section class="u-section" aria-labelledby="proof">
     <div class="u-container u-container--wide">
@@ -111,30 +108,6 @@ const howWeWork = [
 </BaseLayout>
 
 <style>
-  /* Brief §7: "Nothing else above the fold." */
-  .hero {
-    display: grid;
-    align-content: center;
-    min-height: calc(100svh - var(--header-h));
-    padding-block: var(--space-16);
-  }
-
-  .hero__lockup {
-    margin-block-end: var(--space-10);
-  }
-
-  .hero__tagline {
-    font-size: var(--step-6);
-    max-width: 12ch;
-  }
-
-  .hero__lead {
-    max-width: var(--measure);
-    margin-block: var(--space-6) var(--space-10);
-    font-size: var(--step-1);
-    color: var(--ink-dim);
-  }
-
   .proof {
     display: grid;
     gap: var(--space-6);
