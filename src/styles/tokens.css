@@ -10,6 +10,9 @@
  * media query conditions. There are exactly two, used sparingly; container queries are preferred:
  *     640px   — case-study visuals and diagrams reflow to vertical
  *     1024px  — nav collapses, multi-column grids become single column
+ * Two more come from the brief:
+ *     480px: the founder pill hides while the on-screen keyboard is open below this width
+ *     860px: the Work cards go three across from this width
  */
 
 :root {
@@ -83,6 +86,7 @@
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 8px;
+  --radius-pill: 999px;
   --border-width: 1px;
 
   --dur-fast: 140ms;
@@ -91,6 +95,7 @@
 
   /* ── Chrome ──────────────────────────────────────────────────────────── */
   --header-h: 4.5rem;
+  --founder-disc: 2.125rem;  /* 34px: the founder pill's photo and phone discs */
 }
 
 /* Brief §9: no light mode, no theme toggle. The site is dark, full stop.

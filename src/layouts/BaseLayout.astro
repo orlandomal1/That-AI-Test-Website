@@ -12,6 +12,7 @@ import { buildTitle, canonical, ogPath, shouldNoindex } from '../lib/seo';
 import { site } from '../site.config';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import FounderPill from '../components/FounderPill.astro';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -84,5 +85,6 @@ const ogImage = new URL(ogPath(path), site.url).href;
     </main>
 
     {!bare && <SiteFooter />}
+    {!bare && <FounderPill />}
   </body>
 </html>
