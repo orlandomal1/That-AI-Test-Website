@@ -51,6 +51,7 @@ import { PALETTE } from './palette';
 import { createEnvironment, createFinish, type FinishName, type MarkPart } from './markMaterials';
 
 export type Density = 'coarse' | 'medium' | 'fine';
+export type Layout = 'split' | 'full';
 
 export interface OpenerConfig {
   finish: FinishName;

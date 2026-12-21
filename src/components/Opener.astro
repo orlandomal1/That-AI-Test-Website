@@ -45,9 +45,19 @@ import {
   SYMBOL_VIEWBOX,
 } from '../lib/logo-geometry';
 import type { FinishName } from '../lib/markMaterials';
-import type { Density } from '../lib/openerScene';
+import type { Density, Layout } from '../lib/openerScene';
 
 interface Props {
+  /**
+   * split: copy left, object right. full: no copy column; the mark is centred and the copy sits
+   * bottom-centre, arriving when the assembly completes.
+   */
+  layout?: Layout;
+  /**
+   * full layout only. When true the headline is on screen from the first frame, smaller, and grows
+   * to full size when the assembly completes. When false it fades in with the sub-line and CTA.
+   */
+  firstFrame?: boolean;
   headline: string;
   sub: string;
   cta: { label: string; href?: string };
@@ -72,6 +82,8 @@ interface Props {
 }
 
 const {
+  layout = 'split',
+  firstFrame = true,
   headline,
   sub,
   cta,
@@ -89,7 +101,14 @@ const {
 const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed, trails });
 ---
 
-<section class="opener" data-opener data-config={config} aria-labelledby="opener-heading">
+<section
+  class="opener"
+  data-opener
+  data-layout={layout}
+  data-first-frame={String(firstFrame)}
+  data-config={config}
+  aria-labelledby="opener-heading"
+>
   <div class="opener__stage" data-stage>
     <canvas class="opener__field" data-lanes aria-hidden="true"></canvas>
     <canvas class="opener__field" data-points aria-hidden="true"></canvas>
@@ -100,7 +119,9 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
       <div class="opener__copy">
         <h1 id="opener-heading" class="opener__headline">{headline}</h1>
         <p class="opener__sub">{sub}</p>
-        <Cta label={cta.label} href={cta.href} />
+        <div class="opener__cta">
+          <Cta label={cta.label} href={cta.href} />
+        </div>
       </div>
 
       <figure class="opener__figure">
@@ -441,16 +462,62 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
     }
   }
 
+  /* ── Full layout, flat: the finished mark centred, the copy under it, hotspots as a list ───── */
+
+  .opener[data-layout='full'] {
+    & .opener__grid {
+      grid-template-columns: none;
+      justify-items: center;
+      text-align: center;
+    }
+
+    & .opener__figure {
+      order: -1;
+    }
+
+    & .opener__copy {
+      display: grid;
+      justify-items: center;
+    }
+
+    & .opener__headline {
+      max-width: 16ch;
+    }
+
+    & .opener__sub {
+      max-width: 32rem;
+    }
+
+    & .opener__list {
+      justify-self: stretch;
+      text-align: start;
+    }
+
+    /* The finished mark, not the draw. */
+    & :is(.mark__arc, .mark__bar, .mark__dot, .mark__travel, .opener__word) {
+      animation: none;
+    }
+
+    & :is(.mark__arc, .mark__bar) {
+      stroke-dashoffset: 0;
+    }
+
+    & :is(.mark__dot, .opener__word) {
+      transform: none;
+    }
+  }
+
   /* ── Desktop: wire assembly. KEEP IN SYNC with DESKTOP in the script below. ───────────────── */
 
   @media (hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
     .opener:not(.is-flat) {
       height: 220vh;
 
+      /* --opener-top is the header's measured height; the header wraps to two rows below 1024px. */
       & .opener__stage {
         position: sticky;
-        top: var(--header-h);
-        height: calc(100svh - var(--header-h));
+        top: var(--opener-top, var(--header-h));
+        height: calc(100svh - var(--opener-top, var(--header-h)));
         min-height: 0;
         padding-block: 0;
         align-items: stretch;
@@ -548,6 +615,78 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
       & .opener__card[hidden] {
         display: none;
       }
+    }
+
+    /* Full layout: the mark centred on the stage, the copy bottom-centre. */
+    .opener[data-layout='full']:not(.is-flat) {
+      & .opener__grid {
+        grid-template-columns: none;
+        grid-template-rows: 1fr auto;
+        row-gap: var(--space-6);
+        padding-block: var(--space-6) var(--space-10);
+      }
+
+      & .opener__figure {
+        /* About 48vh wide, never more than 60vw, and never so tall the copy cannot fit under it. */
+        --mark: min(48svh, 60vw, calc(100svh - var(--opener-top, var(--header-h)) - 22rem));
+        align-self: center;
+      }
+
+      & .opener__copy {
+        align-self: end;
+        padding-block-start: 0;
+      }
+
+      & .opener__sub {
+        margin-block: var(--space-4) var(--space-6);
+      }
+
+      /* Headline, sub-line and CTA arrive when the assembly completes (data-step 3). */
+      & :is(.opener__headline, .opener__sub, .opener__cta) {
+        transition:
+          opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+          visibility 0s linear 0.7s;
+      }
+
+      & :is(.opener__sub, .opener__cta) {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(var(--space-4));
+      }
+
+      /* firstFrame: on screen from the start, smaller, at its final position. */
+      &[data-first-frame='true'] .opener__headline {
+        transform: scale(0.62);
+        transform-origin: 50% 100%;
+      }
+
+      &[data-first-frame='false'] .opener__headline {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      &[data-step='3'] :is(.opener__headline, .opener__sub, .opener__cta) {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-delay: 0s;
+      }
+
+      /* Bottom-left from the stage edge, sized to stay clear of the centred copy (up to 38rem). */
+      & .opener__card {
+        left: var(--gutter);
+        max-width: min(22rem, calc((100% - 38rem) / 2 - var(--gutter) - var(--space-4)));
+      }
+    }
+  }
+
+  /* Full layout below 1200px: no room beside the copy, so the card opens top-left instead. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) and (max-width: 1199px) and (prefers-reduced-motion: no-preference) {
+    .opener[data-layout='full']:not(.is-flat) .opener__card {
+      top: var(--space-6);
+      bottom: auto;
+      max-width: min(22rem, calc((100% - 48svh) / 2 - var(--gutter) - var(--space-4)));
     }
   }
 
@@ -651,6 +790,14 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
     const hotspots = new Map(buttons.map((b) => [b.dataset.anchor!, b as HTMLElement]));
 
     wireCards(root, buttons);
+
+    // Stick under the header as it actually renders, not as --header-h assumes.
+    const header = document.querySelector<HTMLElement>('body > header.header');
+    if (header) {
+      const setTop = () => root.style.setProperty('--opener-top', `${header.offsetHeight}px`);
+      setTop();
+      new ResizeObserver(setTop).observe(header);
+    }
 
     import('../lib/openerScene')
       .then(({ mountOpener }) => {
