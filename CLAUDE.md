@@ -95,6 +95,7 @@ If you are unsure whether a claim is publishable, it is not. Check the brief's "
 ## Hard Rules — from the brief §9
 - No light mode, no theme toggle.
 - No second accent colour, **no gradients on the cyan, no glow effects on the symbol.**
+- Glow is off on the opener; the lit dot is a plain white sphere.
 - No stock photography, no abstract "AI" imagery, no neural-network illustrations.
 - No hours-saved percentages, ROI figures, or "up to X%" claims anywhere.
 - No client logos until approved; even then, monochrome and small.
