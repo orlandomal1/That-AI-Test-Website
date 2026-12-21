@@ -135,7 +135,7 @@ export const site = {
  */
 export const contact = {
   bookingUrl: null as string | null,
-  email: 'hello@thataiconsultancy.com',
+  email: 'orlando@thataiconsultancy.com',
   linkedin: 'https://www.linkedin.com/company/that-ai-consultancy',
   companyReg: 'That AI Consultancy Ltd — registered in England & Wales, company no. TODO',
 } as const;
