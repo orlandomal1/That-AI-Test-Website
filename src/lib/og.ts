@@ -49,7 +49,7 @@ export async function ogPages(): Promise<OgPage[]> {
     // one line of the image that can say something specific.
     {
       route: 'index',
-      title: 'Working AI systems for operators with no tech team.',
+      title: 'We design bespoke systems tailored to your existing workflows, optimising your efficiency without disruption.',
     },
     { route: 'work', title: 'Work' },
     { route: 'services', title: 'Services' },
