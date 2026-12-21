@@ -1,0 +1,29 @@
+# The Work cards on / and /work, shown in `order`. One entry per card, not per case study: a
+# client can have more than one card, and a card can point at a case study that is not built yet.
+#
+# client: the approval key that names the client. Never write the name itself.
+# title: the big white line. description: the paragraph under it.
+- id: halcyon-itinerary
+  order: 1
+  client: client_halcyon
+  title: Automated Itinerary Creation
+  description: Every trip quote was built twice. Now it's one click and ten seconds.
+  href: /work/halcyon
+
+- id: purepadel-loyalty-app
+  order: 2
+  client: client_purepadel
+  title: Loyalty App Demo
+  description: >-
+    A feature list agencies would have padded. Now a clickable prototype and a brief they quote
+    against.
+  href: /work/purepadel
+
+# /work/image-library is built by a later prompt. Until then this link 404s; nothing in the build
+# checks internal links, so the build passes.
+- id: purepadel-image-library
+  order: 3
+  client: client_purepadel
+  title: Smart Image Library
+  description: 12,000 photos in 796 folders. Now any of them, found by describing it.
+  href: /work/image-library

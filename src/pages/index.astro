@@ -8,10 +8,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseCard from '../components/CaseCard.astro';
 import Cta from '../components/Cta.astro';
 import Opener from '../components/Opener.astro';
-import type { TokenContext } from '../lib/approvals';
 import { site } from '../site.config';
 
-const studies = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const cards = (await getCollection('workCards')).sort((a, b) => a.data.order - b.data.order);
 
 // Brief §7: three items, no icons, one sentence each, drawn from §1.
 const howWeWork = [
@@ -57,20 +56,7 @@ const howWeWork = [
     <div class="u-container u-container--wide">
       <h2 id="proof" class="u-visually-hidden">Selected work</h2>
       <div class="proof">
-        {
-          studies.map((entry) => {
-            const ctx: TokenContext = { client: entry.data.clientKey, ...entry.data.tokens };
-            return (
-              <CaseCard
-                href={`/work/${entry.id}`}
-                descriptor={entry.data.h1}
-                problem={entry.data.card.problem}
-                result={entry.data.card.result}
-                ctx={ctx}
-              />
-            );
-          })
-        }
+        {cards.map(({ data }) => <CaseCard {...data} />)}
       </div>
     </div>
   </section>
@@ -168,11 +154,13 @@ const howWeWork = [
     margin-block-end: var(--space-8);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 860px) {
     .proof {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
     }
+  }
 
+  @media (min-width: 1024px) {
     .how {
       grid-template-columns: repeat(3, 1fr);
       gap: var(--space-6);

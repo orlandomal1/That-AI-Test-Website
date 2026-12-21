@@ -1,11 +1,11 @@
 ---
-/** Brief §7: index of the two case studies, same cards as the proof strip at larger size. No filters. */
+/** Brief §7: index of the Work cards, same cards as the proof strip at larger size. No filters. */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseCard from '../../components/CaseCard.astro';
-import { clientTokens, interpolate, type TokenContext } from '../../lib/approvals';
+import { clientTokens, interpolate } from '../../lib/approvals';
 
-const studies = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const cards = (await getCollection('workCards')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout
@@ -25,21 +25,7 @@ const studies = (await getCollection('work')).sort((a, b) => a.data.order - b.da
     </header>
 
     <div class="grid">
-      {
-        studies.map((entry) => {
-          const ctx: TokenContext = { client: entry.data.clientKey, ...entry.data.tokens };
-          return (
-            <CaseCard
-              href={`/work/${entry.id}`}
-              descriptor={entry.data.h1}
-              problem={entry.data.card.problem}
-              result={entry.data.card.result}
-              ctx={ctx}
-              size="large"
-            />
-          );
-        })
-      }
+      {cards.map(({ data }) => <CaseCard {...data} size="large" />)}
     </div>
   </div>
 </BaseLayout>
@@ -63,9 +49,9 @@ const studies = (await getCollection('work')).sort((a, b) => a.data.order - b.da
     padding-block-end: var(--section-y);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 860px) {
     .grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>

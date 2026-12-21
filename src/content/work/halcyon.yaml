@@ -21,10 +21,6 @@ stack:
   - Postgres
   - Railway
 
-card:
-  problem: Every trip quote was built twice.
-  result: Now it's one click and ten seconds.
-
 seo:
   title: Operations automation for {client:lower}
   description: >-

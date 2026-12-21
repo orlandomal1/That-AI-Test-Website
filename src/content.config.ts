@@ -1,5 +1,5 @@
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { approvals, type ApprovalEntry, type ApprovalKey } from './site.config';
 
 /** Widening read — `as const satisfies` drops optional keys from the narrowed entry types. */
@@ -59,9 +59,6 @@ const work = defineCollection({
       h1: prose,
       meta: z.array(z.object({ label: z.string(), value: prose })).min(2).max(5),
       stack: z.array(z.string()).min(1).max(8),
-
-      // ── Card summary, used on / and /work ───────────────────────────
-      card: z.object({ problem: prose, result: prose }),
 
       // ── Metadata. Same tokens, same resolver as the prose. ──────────
       seo: z.object({ title: prose, description: prose, ogTitle: prose }),
@@ -137,4 +134,20 @@ const work = defineCollection({
     }),
 });
 
-export const collections = { work };
+/**
+ * The Work cards on / and /work, sorted by `order` (the file loader does not keep file order). Kept apart from the case studies because a card
+ * can exist before its case study does.
+ */
+const workCards = defineCollection({
+  loader: file('src/content/work-cards.yaml'),
+  schema: z.object({
+    order: z.number().int(),
+    /** The client line. Always an approval key, so the name follows the config. */
+    client: approvalKey,
+    title: prose,
+    description: prose,
+    href: z.string().startsWith('/'),
+  }),
+});
+
+export const collections = { work, workCards };

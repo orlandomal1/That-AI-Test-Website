@@ -1,27 +1,38 @@
 ---
 /**
- * The proof-strip card. Brief §7: "client descriptor, one-line problem, one-line result, link."
- * Used on / and, at larger size, on /work.
+ * A Work card: client (small mono line), title (the big white line), description, link.
+ * Used on / and, at larger size, on /work. Data: src/content/work-cards.yaml.
  */
-import { interpolate, type TokenContext } from '../lib/approvals';
+import { assertPublicSafe, interpolate, resolve } from '../lib/approvals';
+import type { ApprovalKey } from '../site.config';
 
 interface Props {
+  /** Sort key from the data file; not rendered. */
+  order?: number;
   href: string;
-  descriptor: string;
-  problem: string;
-  result: string;
-  ctx: TokenContext;
+  client: ApprovalKey;
+  title: string;
+  description: string;
   size?: 'default' | 'large';
 }
 
-const { href, descriptor, problem, result, ctx, size = 'default' } = Astro.props;
+const { href, client, title, description, size = 'default' } = Astro.props;
+
+// {client} works in the title and description too, and resolves the same way as the client line.
+const ctx = { client };
+const text = {
+  client: resolve(client, { case: 'sentence' }),
+  title: interpolate(title, ctx),
+  description: interpolate(description, ctx),
+};
+assertPublicSafe(Object.values(text).join(' '), `Work card ${href}`);
 ---
 
 <a href={href} class:list={['card', `card--${size}`]}>
-  <p class="card__descriptor u-label">{interpolate(descriptor, ctx)}</p>
-  <p class="card__problem">{interpolate(problem, ctx)}</p>
-  <p class="card__result">{interpolate(result, ctx)}</p>
-  <span class="card__link" aria-hidden="true">Read the case study &rarr;</span>
+  <p class="card__client u-label">{text.client}</p>
+  <p class="card__title">{text.title}</p>
+  <p class="card__description">{text.description}</p>
+  <span class="card__link" aria-hidden="true">Read the case study&nbsp;&rarr;</span>
 </a>
 
 <style>
@@ -45,7 +56,7 @@ const { href, descriptor, problem, result, ctx, size = 'default' } = Astro.props
     transform: translateY(-2px);
   }
 
-  .card__problem {
+  .card__title {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--step-2);
@@ -55,11 +66,11 @@ const { href, descriptor, problem, result, ctx, size = 'default' } = Astro.props
     text-wrap: balance;
   }
 
-  .card--large .card__problem {
+  .card--large .card__title {
     font-size: var(--step-3);
   }
 
-  .card__result {
+  .card__description {
     font-size: var(--step-0);
     color: var(--ink-dim);
   }
