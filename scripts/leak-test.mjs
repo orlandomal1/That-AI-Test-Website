@@ -79,6 +79,9 @@ for (const [key, entry] of Object.entries(approvals)) {
   if (!entry.approved) continue;
   if (!entry.default) continue;
   scan(entry.default, `stale placeholder for approved ${key}`);
+  for (const descriptor of entry.descriptors ?? []) {
+    scan(descriptor, `stale descriptor for approved ${key}`);
+  }
 }
 
 // ── 4. OG images ──────────────────────────────────────────────────────────

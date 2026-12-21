@@ -51,6 +51,15 @@ export function resolve(name: ApprovalKey, opts: ResolveOptions = {}): string {
 /** Token context: the token name used in prose → the approval key it resolves to. */
 export type TokenContext = Record<string, ApprovalKey>;
 
+/**
+ * For copy outside a case study that names both clients, e.g. "for {halcyon:lower}". Never write a
+ * client name or its anonymised descriptor as a literal; route it through one of these tokens.
+ */
+export const clientTokens: TokenContext = {
+  halcyon: 'client_halcyon',
+  purepadel: 'client_purepadel',
+};
+
 const TOKEN = /\{(\w+)(?::(sentence|lower))?\}/g;
 
 /**

@@ -5,6 +5,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Cta from '../components/Cta.astro';
+import { clientTokens, interpolate } from '../lib/approvals';
 
 const services = [
   {
@@ -20,7 +21,7 @@ const services = [
       'You have real revenue and no in-house technical team.',
     ],
     caseHref: '/work/halcyon',
-    caseLabel: 'See how this worked for a travel operator',
+    caseLabel: interpolate('See how this worked for {halcyon:lower}', clientTokens),
   },
   {
     id: 'prototype-to-rfp',
@@ -34,7 +35,7 @@ const services = [
       'You have no way to compare bids or push back on padding.',
     ],
     caseHref: '/work/purepadel',
-    caseLabel: 'See how this worked for a sport and leisure operator',
+    caseLabel: interpolate('See how this worked for {purepadel:lower}', clientTokens),
   },
 ];
 ---

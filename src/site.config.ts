@@ -31,6 +31,11 @@ export interface ApprovalEntry {
    * false → renders `default`.
    */
   hideWhenUnapproved?: boolean;
+  /**
+   * Other anonymised phrasings of this value. Once `approved` is true none of them may appear in
+   * the built site: the leak test fails on any it finds, as it does on a stale `default`.
+   */
+  descriptors?: readonly string[];
   /** Shown on the dev-only /approvals dashboard. */
   note?: string;
 }
@@ -40,12 +45,14 @@ export const approvals = {
     approved: true,
     default: 'A UK luxury golf travel operator',
     approvedValue: 'Halcyon Golf Travel',
+    descriptors: ['golf travel operator', 'travel operator'],
     note: 'Approved 21 Dec 2026. Gates noindex on /work/halcyon.',
   },
   client_purepadel: {
     approved: true,
     default: 'A UK padel club chain',
     approvedValue: 'Pure Padel',
+    descriptors: ['padel club chain', 'club chain', 'sport and leisure operator'],
     note: 'Approved 21 Dec 2026. Gates noindex on /work/purepadel.',
   },
   quote_wetravel: {

@@ -3,14 +3,17 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseCard from '../../components/CaseCard.astro';
-import type { TokenContext } from '../../lib/approvals';
+import { clientTokens, interpolate, type TokenContext } from '../../lib/approvals';
 
 const studies = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout
   title="Work"
-  description="Two engagements: operations automation for a travel operator, and prototype-to-RFP for a sport and leisure operator."
+  description={interpolate(
+    'Two engagements: operations automation for {halcyon:lower}, and prototype-to-RFP for {purepadel:lower}.',
+    clientTokens,
+  )}
 >
   <div class="u-container u-container--wide">
     <header class="page-header">
