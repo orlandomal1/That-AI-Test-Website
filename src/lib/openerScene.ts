@@ -68,6 +68,8 @@ export interface OpenerElements {
   stage: HTMLElement;
   /** The box the mark occupies. The 3D mark is fitted to it exactly, as the SVG is. */
   slot: HTMLElement;
+  /** The copy column. In the split layout the scatter stays right of its edge plus 24px. */
+  copy: HTMLElement;
   canvas: HTMLCanvasElement;
   /** Hotspot buttons, keyed by anchor: left-tip, centre, right-tip. */
   hotspots: Map<string, HTMLElement>;
@@ -96,6 +98,11 @@ const STAGGER = 1 - ARRIVE; // 0.68
 const DOT_GATHER = 0.05;
 const LIT_DOT_PERIOD = 2; // seconds, left dot to right dot
 const SOLID_FADE = 0.5; // seconds
+/** Upper bound of a segment's scattered displacement, in scene units. */
+const SPLIT_SCATTER = 3.0;
+const FULL_SCATTER = 3.7;
+/** Gap between the copy column's edge and the nearest scattered wire, CSS px. */
+const COPY_CLEARANCE = 24;
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
@@ -172,6 +179,16 @@ class WirePiece {
   private readonly h1: Float32Array;
   private readonly c0: Float32Array;
   private readonly h0: Float32Array;
+  /** Each segment's random displacement from its final centre; c0 = c1 + d, possibly mirrored. */
+  private readonly d: Float32Array;
+  /** Per segment, 0 to 1: how far past the edge a pushed start lands, so the edge feathers. */
+  private readonly feather: Float32Array;
+  /**
+   * Screen-space left bound, as world x = boundK * (cameraZ - z) at depth z. -Infinity when off
+   * (full layout). Keeps the scatter out of the copy column in the split layout.
+   */
+  private boundK = -Infinity;
+  private cameraZ = 0;
   /** Per segment: start within the step, duration, drift phase. */
   private readonly start: Float32Array;
   private readonly dur: Float32Array;
@@ -179,7 +196,7 @@ class WirePiece {
   private readonly position: BufferAttribute;
   private lastS = -1;
 
-  constructor(kinds: Kind[], density: [number, number], colour: string) {
+  constructor(kinds: Kind[], density: [number, number], colour: string, maxScatter: number) {
     const sources = kinds.map((kind) => {
       const solid = primitive(kind, density);
       const wire = new WireframeGeometry(solid);
@@ -193,6 +210,8 @@ class WirePiece {
     this.h1 = new Float32Array(n * 3);
     this.c0 = new Float32Array(n * 3);
     this.h0 = new Float32Array(n * 3);
+    this.d = new Float32Array(n * 3);
+    this.feather = Float32Array.from({ length: n }, () => Math.random());
     this.start = new Float32Array(n);
     this.dur = new Float32Array(n);
     this.phase = new Float32Array(n);
@@ -215,10 +234,11 @@ class WirePiece {
         c.toArray(this.c1, i * 3);
         half.toArray(this.h1, i * 3);
 
-        // Scattered start: centre displaced 1.3–3.7 units in a random direction…
-        dir.randomDirection();
-        c.addScaledVector(dir, 1.3 + Math.random() * 2.4).toArray(this.c0, i * 3);
-        // …and the segment itself randomly rotated and stretched up to 3×.
+        // Scattered start: centre displaced 1.3 to maxScatter units in a random direction...
+        dir.randomDirection().multiplyScalar(1.3 + Math.random() * (maxScatter - 1.3));
+        dir.toArray(this.d, i * 3);
+        c.add(dir).toArray(this.c0, i * 3);
+        // ...and the segment itself randomly rotated and stretched up to 3x.
         q.random();
         half.applyQuaternion(q).multiplyScalar(1 + Math.random() * 2).toArray(this.h0, i * 3);
 
@@ -253,6 +273,34 @@ class WirePiece {
   }
 
   /**
+   * Keep every start to the right of a screen-space edge. A start whose ends fall left of it has its
+   * x displacement mirrored to the right; if that is still not enough it is pushed right. boundK is
+   * the edge's offset from the view centre over the focal length in px, so at depth z the edge sits
+   * at world x = boundK * (cameraZ - z). Pass -Infinity to turn the bound off.
+   */
+  setBound(boundK: number, cameraZ: number) {
+    this.boundK = boundK;
+    this.cameraZ = cameraZ;
+    const { c0, c1, h0, d } = this;
+    const edge = (z: number) => boundK * (cameraZ - z);
+    for (let i = 0; i < this.count; i++) {
+      const k = i * 3;
+      const z = c1[k + 2] + d[k + 2];
+      const hz = h0[k + 2];
+      const reach = Math.abs(h0[k]);
+      // The ends' x must clear the edge at each end's depth.
+      const need = Math.max(edge(z - hz), edge(z + hz)) + reach;
+      let x = c1[k] + d[k];
+      if (x < need) x = c1[k] + Math.abs(d[k]);
+      if (x < need) x = need + this.feather[i] * 0.8;
+      c0[k] = x;
+      c0[k + 1] = c1[k + 1] + d[k + 1];
+      c0[k + 2] = z;
+    }
+    this.lastS = -1;
+  }
+
+  /**
    * s is this piece's progress through its own step, 0 → 1. time drives the drift of waiting
    * segments. Returns false when nothing moved (settled and unchanged), so the caller can skip work.
    */
@@ -261,7 +309,8 @@ class WirePiece {
     this.lastS = s;
 
     const out = this.position.array as Float32Array;
-    const { c0, c1, h0, h1, start, dur, phase } = this;
+    const { c0, c1, h0, h1, start, dur, phase, boundK, cameraZ } = this;
+    const bounded = boundK !== -Infinity;
 
     for (let i = 0; i < this.count; i++) {
       const t = clamp01((s - start[i]) / dur[i]);
@@ -299,6 +348,13 @@ class WirePiece {
       out[o + 3] = cx + hx;
       out[o + 4] = cy + hy;
       out[o + 5] = cz + hz;
+      // In flight the ends are not a straight line between two bounded points, so hold the edge.
+      if (bounded) {
+        const minA = boundK * (cameraZ - out[o + 2]);
+        const minB = boundK * (cameraZ - out[o + 5]);
+        if (out[o] < minA) out[o] = minA;
+        if (out[o + 3] < minB) out[o + 3] = minB;
+      }
     }
     this.position.needsUpdate = true;
     this.material.opacity = 0.55 + 0.4 * s;
@@ -378,10 +434,13 @@ export function mountOpener(el: OpenerElements, config: OpenerConfig) {
   scene.add(mark);
 
   const density = DENSITY[config.density];
+  // Read once at mount: the homepage's review switch sets data-layout before this runs.
+  const split = el.section.dataset.layout !== 'full';
+  const maxScatter = split ? SPLIT_SCATTER : FULL_SCATTER;
   const pieces = [
-    new WirePiece(['leftArc'], density, LOGO_COLOURS.human),
-    new WirePiece(['rightArc'], density, LOGO_COLOURS.system),
-    new WirePiece(['leftDot', 'bar', 'rightDot'], density, LOGO_COLOURS.bridge),
+    new WirePiece(['leftArc'], density, LOGO_COLOURS.human, maxScatter),
+    new WirePiece(['rightArc'], density, LOGO_COLOURS.system, maxScatter),
+    new WirePiece(['leftDot', 'bar', 'rightDot'], density, LOGO_COLOURS.bridge, maxScatter),
   ];
   for (const piece of pieces) mark.add(piece.lines);
 
@@ -454,6 +513,17 @@ export function mountOpener(el: OpenerElements, config: OpenerConfig) {
     // Shift the view so the origin lands on the slot's centre rather than the stage's.
     camera.setViewOffset(stageW, stageH, stageW / 2 - slotCx, stageH / 2 - slotCy, stageW, stageH);
     camera.updateProjectionMatrix();
+
+    // Split: no wire left of the copy column's edge plus 24px, at any depth or scroll position.
+    let boundK = -Infinity;
+    if (split) {
+      const copyRect = el.copy.getBoundingClientRect();
+      // +2px so a line's anti-aliasing stays on the right side of the edge too.
+      const edge = copyRect.right - stageRect.left + COPY_CLEARANCE + 2;
+      const focalPx = stageH / 2 / Math.tan((FOV * Math.PI) / 360);
+      boundK = (edge - slotCx) / focalPx;
+    }
+    for (const piece of pieces) piece.setBound(boundK, camera.position.z);
     dirty = true;
   }
 
