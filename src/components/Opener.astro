@@ -1,6 +1,6 @@
 ---
 /**
- * Opener — the homepage's first screen.
+ * Opener: the homepage's first screen.
  *
  * LAYERS, back to front
  *   1. Ambient field (canvas 2D, src/lib/ambientField.ts). Faint lanes with 10–12 points travelling
@@ -21,11 +21,12 @@
  *   JavaScript. three.js is a dynamic import inside the island and is fetched only when DESKTOP
  *   (below) matches; on every other device it is never requested.
  *
- * FALLBACK — phones, prefers-reduced-motion, no fine pointer, or WebGL unavailable
- *   The inline SVG is the whole experience. It draws itself in the same three steps with
+ * FALLBACK: phones, prefers-reduced-motion, no fine pointer, or WebGL unavailable
+ *   The inline SVG is the whole experience. On phones it draws itself in the same three steps with
  *   stroke-dashoffset (arcs 170, bar 92; 0.7 s each, in order), the dots scale in at the start and
  *   end of the bar, a white dot then travels the bar on a 2.2 s loop, and the words follow their
- *   curls. The hotspot cards render as a plain list. The section is an ordinary hero, not 220vh.
+ *   curls. Under reduced motion it shows the finished mark at once, words in place. The hotspot
+ *   cards render as a plain list. The section is an ordinary hero, not 220vh.
  *   The field is off on phones and a single still frame under reduced motion.
  *
  *   Which mode applies is decided by one media query, written twice because CSS cannot share it
@@ -393,10 +394,23 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
     }
   }
 
-  /* Reduced motion keeps the one-off draw but not the endless loop. */
+  /* Reduced motion: the finished mark at once, words already in place. No draw, no travelling dot. */
   @media (prefers-reduced-motion: reduce) {
-    .mark__travel {
+    .mark__arc,
+    .mark__bar,
+    .mark__dot,
+    .mark__travel,
+    .opener__word {
       animation: none;
+    }
+
+    .mark__arc,
+    .mark__bar {
+      stroke-dashoffset: 0;
+    }
+
+    .mark__dot {
+      transform: none;
     }
   }
 

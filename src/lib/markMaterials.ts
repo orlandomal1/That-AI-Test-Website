@@ -53,7 +53,7 @@ export type FinishName = (typeof FINISHES)[number];
 /** Left arc is the human side (white); everything else is the system side (cyan). §2.1. */
 export type MarkPart = 'human' | 'system';
 
-/** Rebuilds a part's geometry with its tube radius scaled — used for glow sleeves and outlines. */
+/** Rebuilds a part's geometry with its tube radius scaled, for glow sleeves and outlines. */
 export type GeometryAtScale = (tubeScale: number) => BufferGeometry;
 
 export interface MarkFinish {

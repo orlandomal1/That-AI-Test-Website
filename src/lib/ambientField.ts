@@ -1,6 +1,6 @@
 /**
  * The opener's ambient field: a faint grid of lanes with a handful of points travelling along them.
- * Ordered, not drifting — the points move like work moving through a system, and sometimes turn at a
+ * Ordered, not drifting: the points move like work moving through a system, and sometimes turn at a
  * crossing.
  *
  * Two canvases: the lanes are drawn once onto `lanes`, the points every frame onto `points`, so
@@ -16,7 +16,7 @@ export interface FieldOptions {
   speed: number;
   /** Leave a short fading trail behind each point. */
   trails: boolean;
-  /** Draw one frame and stop — used under prefers-reduced-motion. */
+  /** Draw one frame and stop; used under prefers-reduced-motion. */
   still: boolean;
 }
 
