@@ -534,8 +534,9 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
         padding-block-start: clamp(var(--space-8), 8svh, var(--space-20));
       }
 
+      /* Sized from the viewport height as well as the width, so short screens keep room for copy. */
       & .opener__figure {
-        --mark: min(100%, 46svh, 30rem);
+        --mark: min(100%, 44vw, 56svh);
       }
 
       & .opener__tagline {
@@ -606,6 +607,9 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
         left: max(var(--gutter), calc((100% - var(--container-wide)) / 2 + var(--gutter)));
         bottom: var(--space-10);
         max-width: 22rem;
+        max-height: 32svh;
+        overflow: auto;
+        overscroll-behavior: contain;
         padding: var(--space-6);
         background: var(--surface-2);
         border: var(--border-width) solid var(--border-strong);
@@ -614,6 +618,15 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
 
       & .opener__card[hidden] {
         display: none;
+      }
+
+      /* Set by the island when the card, bottom-left, would still overlap the copy. */
+      & .opener__card.is-under-mark {
+        left: var(--under-left);
+        top: var(--under-top);
+        bottom: auto;
+        width: var(--under-width);
+        max-width: none;
       }
     }
 
@@ -677,6 +690,19 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
       & .opener__card {
         left: var(--gutter);
         max-width: min(22rem, calc((100% - 38rem) / 2 - var(--gutter) - var(--space-4)));
+      }
+    }
+  }
+
+  /* Split layout on short screens: a slightly smaller headline and tighter rhythm in the copy. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) and (max-height: 760px) and (prefers-reduced-motion: no-preference) {
+    .opener[data-layout='split']:not(.is-flat) {
+      & .opener__headline {
+        font-size: var(--step-5);
+      }
+
+      & .opener__sub {
+        margin-block: var(--space-4) var(--space-6);
       }
     }
   }
@@ -823,7 +849,40 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
 
   function closeCards(root: HTMLElement, buttons: HTMLButtonElement[]) {
     for (const b of buttons) b.setAttribute('aria-expanded', 'false');
-    for (const c of root.querySelectorAll<HTMLElement>('[data-card]')) c.hidden = true;
+    for (const c of root.querySelectorAll<HTMLElement>('[data-card]')) {
+      c.hidden = true;
+      c.classList.remove('is-under-mark');
+      c.style.maxHeight = '';
+    }
+  }
+
+  /**
+   * Split layout: the card sits bottom-left (CSS, max-height 32svh). If that would overlap the
+   * headline, sub-line or CTA, it first shrinks to the room left under the copy and scrolls. Only
+   * when that room is too small to read in (under 10rem) does it move under the mark.
+   */
+  function placeSplitCard(root: HTMLElement, card: HTMLElement) {
+    card.classList.remove('is-under-mark');
+    card.style.maxHeight = '';
+    const copy = root.querySelector<HTMLElement>('.opener__copy')!.getBoundingClientRect();
+    const box = card.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(document.documentElement).fontSize); // 1rem
+    if (box.top >= copy.bottom + gap || box.left >= copy.right) return;
+
+    const room = box.bottom - (copy.bottom + gap);
+    if (room >= 10 * gap) {
+      card.style.maxHeight = `${room}px`;
+      return;
+    }
+
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!.getBoundingClientRect();
+    const figure = root.querySelector<HTMLElement>('.opener__figure')!.getBoundingClientRect();
+    card.style.setProperty('--under-top', `${figure.bottom - stage.top + gap}px`);
+    const mark = root.querySelector<HTMLElement>('[data-mark]')!.getBoundingClientRect();
+    card.style.setProperty('--under-left', `${mark.left - stage.left}px`);
+    card.style.setProperty('--under-width', `${mark.width}px`);
+    card.style.maxHeight = `${Math.max(stage.bottom - figure.bottom - 2 * gap, 4 * gap)}px`;
+    card.classList.add('is-under-mark');
   }
 
   /** Hover, focus or tap opens one card; Escape closes it. */
@@ -832,7 +891,9 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
       closeCards(root, buttons);
       button.setAttribute('aria-expanded', 'true');
       const card = root.querySelector<HTMLElement>(`[data-card="${button.dataset.anchor}"]`);
-      if (card) card.hidden = false;
+      if (!card) return;
+      card.hidden = false;
+      if (root.dataset.layout === 'split') placeSplitCard(root, card);
     };
 
     for (const button of buttons) {
