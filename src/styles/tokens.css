@@ -93,6 +93,20 @@
   --dur: 240ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* ── Service figures (src/components: DashboardFlow, RunLog, OneOutput, AppMockups,
+        Blueprint). Values from the Prompt B spec. The canvas figures read these at runtime. ── */
+  --surface-device: #0f1315; /* ground of the mockup phone, audit card and run log */
+  --fig-grid: rgb(255 255 255 / 0.06);   /* dot grid */
+  --fig-link: rgb(255 255 255 / 0.22);   /* links and connectors */
+  --fig-line: rgb(255 255 255 / 0.30);   /* rings, device and box borders */
+  --accent-halo: rgb(0 229 255 / 0.25);  /* the 9px halo round a travelling pulse */
+  --fig-label: 0.6875rem;    /* 11px: uppercase mono labels inside drawings */
+  --fig-grid-step: 1.5rem;   /* 24px: dot grid pitch */
+  --device-w: 14.375rem;     /* 230px: phone mockup width */
+  --device-w-compact: 12.5rem;
+  --device-radius: 1.875rem; /* 30px: phone mockup corner */
+  --panel-max: 32.5rem;      /* 520px: audit card max width */
+
   /* ── Chrome ──────────────────────────────────────────────────────────── */
   --header-h: 4.5rem;
   --founder-disc: 2.125rem;  /* 34px: the founder pill's photo and phone discs */
