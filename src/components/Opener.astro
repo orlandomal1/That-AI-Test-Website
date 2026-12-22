@@ -22,10 +22,11 @@
  *   (below) matches; on every other device it is never requested.
  *
  * FALLBACK: phones, prefers-reduced-motion, no fine pointer, or WebGL unavailable
- *   The inline SVG is the whole experience. On phones it draws itself in the same three steps with
- *   stroke-dashoffset (arcs 170, bar 92; 0.7 s each, in order), the dots scale in at the start and
- *   end of the bar, a white dot then travels the bar on a 2.2 s loop, and the words follow their
- *   curls. Under reduced motion it shows the finished mark at once, words in place. The hotspot
+ *   The inline SVG is the whole experience. Below desktop it draws itself in the same three steps
+ *   with stroke-dashoffset (arcs 170, bar 92; 0.7 s each, in order), the dots scale in at the start
+ *   and end of the bar, a white dot then travels the bar on a 2.2 s loop, and the words follow their
+ *   curls. On phones (under 640px) and under reduced motion it shows the finished mark at once,
+ *   words in place: on a phone nothing moves but the scroll (Prompt C step 8). The hotspot
  *   cards render as a plain list. The section is an ordinary hero, not 220vh.
  *   The field is off on phones and a single still frame under reduced motion.
  *
@@ -416,8 +417,9 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
     }
   }
 
-  /* Reduced motion: the finished mark at once, words already in place. No draw, no travelling dot. */
-  @media (prefers-reduced-motion: reduce) {
+  /* Reduced motion and phones: the finished mark at once, words already in place. No draw, no
+     travelling dot. On a phone nothing moves but the scroll (Prompt C step 8). */
+  @media (prefers-reduced-motion: reduce), (max-width: 639px) {
     .mark__arc,
     .mark__bar,
     .mark__dot,
@@ -614,7 +616,7 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
         padding: var(--space-6);
         background: var(--surface-2);
         border: var(--border-width) solid var(--border-strong);
-        border-radius: var(--radius-lg);
+        border-radius: var(--radius-md);
       }
 
       & .opener__card[hidden] {

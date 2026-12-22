@@ -4,7 +4,8 @@
  *
  * Every figure follows the same three rules, and these helpers are how:
  *   - it runs only while on screen (watchVisibility),
- *   - it honours prefers-reduced-motion, including a change while the page is open (watchMotion),
+ *   - it holds still under prefers-reduced-motion and on phones, where nothing moves but the scroll
+ *     (Prompt C step 8), including a change while the page is open (watchMotion),
  *   - it takes its colours and sizes from tokens.css (cssVar, remVar), never from literals.
  */
 
@@ -17,11 +18,17 @@ export function watchVisibility(el: Element, onChange: (visible: boolean) => voi
   return () => io.disconnect();
 }
 
-/** Calls onChange(reduced) now and whenever the reduced-motion preference changes. */
-export function watchMotion(onChange: (reduced: boolean) => void): void {
-  const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-  onChange(query.matches);
-  query.addEventListener('change', () => onChange(query.matches));
+/**
+ * Calls onChange(still) now and whenever it changes. still is true under prefers-reduced-motion and
+ * on phones (under 640px): a figure then shows its resting state.
+ */
+export function watchMotion(onChange: (still: boolean) => void): void {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = window.matchMedia('(max-width: 639px)');
+  const report = () => onChange(reduced.matches || phone.matches);
+  report();
+  reduced.addEventListener('change', report);
+  phone.addEventListener('change', report);
 }
 
 /** A custom property's computed value on el. Any var() inside it is already resolved. */

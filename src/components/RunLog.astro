@@ -95,7 +95,7 @@ const payload = JSON.stringify({ steps: runlog.steps, startSeconds, loopMs: LOOP
   .runlog__panel {
     background: var(--surface-device);
     border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     overflow: hidden;
   }
 
@@ -120,7 +120,7 @@ const payload = JSON.stringify({ steps: runlog.steps, startSeconds, loopMs: LOOP
     flex: none;
     padding: var(--space-1) var(--space-3);
     border: var(--border-width) solid var(--border-strong);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-md);
     font-size: var(--step--2);
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -223,7 +223,8 @@ const payload = JSON.stringify({ steps: runlog.steps, startSeconds, loopMs: LOOP
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  /* Still under reduced motion and on phones (nothing moves on a phone but the scroll). */
+  @media (prefers-reduced-motion: reduce), (max-width: 639px) {
     .runlog__lines :global(.is-active .runlog__label::after) {
       animation: none;
     }

@@ -9,7 +9,7 @@
  *
  * SITE-AUDIT CARD (max --panel-max): "<client> · site audit" with an "illustrative" pill until the
  * findings are approved, a segmented ring beside "N findings / before the rebuild starts", the
- * findings each with a short cyan note, and a footer line. Data: src/data/audit.json.
+ * findings each with a short mono note (neutral, not cyan: Prompt C step 8), and a footer line. Data: src/data/audit.json.
  *
  * Every number shown (stamps, the countdown, the findings count) comes from the figures registry in
  * src/site.config.ts. The buttons are part of the picture, not controls, so they are not focusable.
@@ -257,7 +257,7 @@ const gap = audit.findings.length > 1 ? 4 : 0;
     padding: var(--space-6);
     background: var(--surface-device);
     border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
   }
 
   .mockups--compact .audit {
@@ -283,7 +283,7 @@ const gap = audit.findings.length > 1 ? 4 : 0;
     flex: none;
     padding: var(--space-1) var(--space-3);
     border: var(--border-width) solid var(--border-strong);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-md);
     font-family: var(--font-mono);
     font-size: var(--step--2);
     letter-spacing: var(--track-mono);
@@ -314,7 +314,7 @@ const gap = audit.findings.length > 1 ? 4 : 0;
   }
 
   .audit__seg {
-    stroke: var(--accent);
+    stroke: var(--ink);
   }
 
   .audit__count {
@@ -358,7 +358,7 @@ const gap = audit.findings.length > 1 ? 4 : 0;
     font-family: var(--font-mono);
     font-size: var(--step--2);
     letter-spacing: var(--track-mono);
-    color: var(--accent);
+    color: var(--ink-muted);
     text-align: end;
   }
 
