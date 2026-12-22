@@ -1,0 +1,105 @@
+{
+  "$comment": "The eight services, in fan order. Used by the homepage services fan (ServicesFan.astro) and the /services page. Copy is from Prompt C, word for word. Numbers are {fig:key} from the figures list in src/site.config.ts; client names are {halcyon} / {purepadel} tokens from the approval config. figure names a Prompt B component, or null until one exists.",
+  "services": [
+    {
+      "id": "dashboards",
+      "name": "Dashboards",
+      "tag": "in development",
+      "sentence": "Centralised or specific dashboards for tracking any part of your business: competitor analysis, review tracking, or a tailored CRM.",
+      "expanded": [
+        "One screen that shows what you would otherwise chase across five logins. We pull from the tools you already run and lay it out around the questions you actually ask: who enquired this week, which reviews need a reply, what the competition changed, where each deal sits. Built in a tool you can edit, not a locked report."
+      ],
+      "bullets": [],
+      "figure": "DashboardFlow",
+      "href": "/services#dashboards"
+    },
+    {
+      "id": "integrations",
+      "name": "Integrations",
+      "tag": null,
+      "sentence": "Your systems collaborating efficiently. Never copy data from one piece of software to another again.",
+      "expanded": [
+        "We connect the software you have so a record entered once shows up everywhere it is needed: a booking raises the invoice, updates the spreadsheet and tells the team, without anyone retyping it. Manual processes get automated and one interface becomes your source of truth. Built on the tools you already pay for, documented so your team can run it."
+      ],
+      "bullets": [],
+      "figure": "RunLog",
+      "href": "/work/halcyon"
+    },
+    {
+      "id": "business-brain",
+      "name": "Business brain",
+      "tag": "in development",
+      "sentence": "One AI agent that knows your business as well as you do.",
+      "expanded": [
+        "A single agent with your CRM, inbox, calendar, documents and accounts connected. It answers the questions you would ask your best operations manager, takes the actions you have approved, and remembers what it learns. One memory, one place to ask, no tab-switching."
+      ],
+      "bullets": [],
+      "figure": "OneOutput",
+      "href": "/services#business-brain"
+    },
+    {
+      "id": "bespoke-apps",
+      "name": "Bespoke apps",
+      "tag": null,
+      "sentence": "Apps designed to make you and your team as efficient as possible.",
+      "expanded": [
+        "Where no off-the-shelf tool fits, we design and build the one that does: a loyalty app, a booking tool, a staff rota, a quote builder, a customer portal. It starts with a site audit and a clickable prototype you can put in front of real users, so the brief is right before the build begins."
+      ],
+      "bullets": [],
+      "figure": "AppMockups",
+      "href": "/work/purepadel"
+    },
+    {
+      "id": "lead-handling",
+      "name": "Lead handling",
+      "tag": null,
+      "sentence": "Never miss a lead again. Every enquiry qualified, owned and answered within minutes.",
+      "expanded": [
+        "Enquiries from your website, inbox, phone and WhatsApp land in one place. The system reads each one, scores fit and urgency, files it with an owner, tells the right person in the channel they use, and drafts a reply from templates you approved. If a lead goes quiet, a nudge on day {fig:followup_day_1}, another on day {fig:followup_day_2}, and on day {fig:followup_day_3} it comes back to you."
+      ],
+      "bullets": [],
+      "figure": "Blueprint",
+      "href": "/services#lead-handling"
+    },
+    {
+      "id": "smart-image-library",
+      "name": "Smart image library",
+      "tag": null,
+      "sentence": "A system that scans and tags your Dropbox, SharePoint or wherever you store images, so you can find any photo easily through a custom-built Claude connector.",
+      "expanded": [
+        "{purepadel} had {fig:library_photos} photos across {fig:library_folders} folders and no way to find the right one. Now their team asks for a photo in plain English inside Claude (\"three hero shots of the York terrace for a landlord deck\") and gets the best matches in seconds, with rights status and a download link. Every photo was read, described and tagged by AI for under a penny each, and new uploads are searchable within minutes."
+      ],
+      "bullets": [],
+      "figure": null,
+      "href": "/work/image-library"
+    },
+    {
+      "id": "geo-audit",
+      "name": "GEO audit",
+      "tag": null,
+      "sentence": "See how AI assistants answer questions about your business, and what to change so they recommend you.",
+      "expanded": [
+        "More of your customers now ask ChatGPT, Gemini, Perplexity and Google's AI Overviews for recommendations instead of searching. Our GEO agent puts the questions your customers actually ask to each of these engines, records every answer and source, and scores how often you appear, where you rank against competitors, and whether the facts quoted about you are right. You get a visual report, a page-by-page fix list for your website, and repeat scans so you can see the score move."
+      ],
+      "bullets": [],
+      "figure": null,
+      "href": "/services#geo-audit"
+    },
+    {
+      "id": "social-media-agent",
+      "name": "Social media agent",
+      "tag": null,
+      "sentence": "One upload, every platform. Drop in a photo and a few words; the agent writes it in your brand's voice for each network, you tick which locations and channels it goes to, approve, and it posts or schedules, for real.",
+      "expanded": [
+        "Social posting for businesses with more than one page to run. Upload a photo or video and a rough note, and the agent drafts a version for each network, Facebook, Instagram, X, LinkedIn and Google Business Profile, in a brand voice it learns from your website and your best past posts. A simple grid lets you tick exactly which locations and which platforms each post goes to, so an offer that only applies to three of your ten sites only reaches those three. Set the time, approve, done: it publishes or schedules through the official platform APIs, with an approval step so nothing goes out that a manager hasn't signed off. Built for hospitality groups, franchises and anyone running a dozen pages by hand."
+      ],
+      "bullets": [
+        "One upload, every network: platform-specific drafts in your brand's voice, including per-location detail and the right image crop for each channel.",
+        "The matrix: tick which locations and platforms a post goes to; no more all-or-nothing scheduling.",
+        "Approve, schedule, post: managers draft, head office approves, it publishes on time, Sunday morning included."
+      ],
+      "figure": null,
+      "href": "/services#social-media-agent"
+    }
+  ]
+}

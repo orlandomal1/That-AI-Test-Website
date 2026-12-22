@@ -116,7 +116,9 @@ export type FigureKey =
   | 'audit_findings_count'
   | 'followup_day_1'
   | 'followup_day_2'
-  | 'followup_day_3';
+  | 'followup_day_3'
+  | 'library_photos'
+  | 'library_folders';
 
 export interface Figure {
   value: string;
@@ -169,6 +171,16 @@ export const figures = {
     value: '7',
     status: 'illustrative',
     note: 'Blueprint follow-up ladder: the lead comes back to you.',
+  },
+  library_photos: {
+    value: '12,000',
+    status: 'confirmed',
+    note: 'Smart image library (Pure Padel): photos in the library. Confirmed in Prompt C.',
+  },
+  library_folders: {
+    value: '800',
+    status: 'confirmed',
+    note: 'Smart image library (Pure Padel): folders the photos sat in. Confirmed in Prompt C. The Work card says 796, its own copy.',
   },
 } as const satisfies Record<FigureKey, Figure>;
 

@@ -98,7 +98,8 @@ Logos stay monochrome and small (brief §9). The card data is `src/content/work-
   tags). No fourth typeface. Tight tracking on large headings, `1.6` line-height on body.
 - **Animations:** Only animate `transform` and `opacity`. Never `transition-all`.
   Exception: stroke-dashoffset is allowed on the inline mark SVG, to draw its own paths, and on the
-  Blueprint figure's dashed connectors (src/components/Blueprint.astro, Prompt B); nowhere else.
+  Blueprint figure's dashed connectors (src/components/Blueprint.astro, Prompt B) and the services
+  fan's hovered curve (src/components/ServicesFan.astro, Prompt C); nowhere else.
 - **Interactive states:** Every clickable element needs hover, focus-visible and active states.
 - **Spacing:** Use the token scale. Never a random value.
 - **Depth:** Layer surfaces (`--surface` → `--surface-2`), don't leave everything on one z-plane.
