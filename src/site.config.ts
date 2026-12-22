@@ -93,6 +93,40 @@ export const approvals = {
 } as const satisfies Record<ApprovalKey, ApprovalEntry>;
 
 /**
+ * Every number a service figure shows (src/components: DashboardFlow, RunLog, OneOutput,
+ * AppMockups, Blueprint). Prompt B: "Any number shown anywhere must come from the approval config."
+ * Figure copy refers to these as {fig:key}; src/lib/figures.ts fails the build on any other digit.
+ *
+ * confirmed: a real, publishable figure. illustrative: an example that shows the pattern; every
+ * figure that shows one carries an "illustrative" or "example figure" label next to it.
+ */
+export type FigureKey = 'quote_seconds' | 'runlog_clock_start' | 'runlog_records_example';
+
+export interface Figure {
+  value: string;
+  status: 'confirmed' | 'illustrative';
+  note: string;
+}
+
+export const figures = {
+  quote_seconds: {
+    value: '10 s',
+    status: 'confirmed',
+    note: 'Halcyon: one click and about ten seconds per trip quote. The only confirmed figure.',
+  },
+  runlog_clock_start: {
+    value: '09:41:07',
+    status: 'illustrative',
+    note: 'RunLog: where its fake clock starts. Not a real run.',
+  },
+  runlog_records_example: {
+    value: '1284',
+    status: 'illustrative',
+    note: 'RunLog: the counter\'s starting value, labelled "example figure". +1 per completed run.',
+  },
+} as const satisfies Record<FigureKey, Figure>;
+
+/**
  * Case-study routes and the approval key that gates them. Drives noindex, the sitemap filter and
  * robots.txt from one place. Brief §6: both case studies carry noindex until at least the
  * client-name variable is approved.

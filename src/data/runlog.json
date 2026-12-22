@@ -1,0 +1,12 @@
+{
+  "$comment": "RunLog sequence. delayMs is the wait before a step's line appears; it is never shown. Labels carry no digits: numbers shown in a figure come from src/site.config.ts.",
+  "name": "integration-bridge / entered once",
+  "steps": [
+    { "label": "new booking entered, booking tool, once", "delayMs": 900, "done": false },
+    { "label": "invoice raised in accounts, automatically", "delayMs": 1400, "done": false },
+    { "label": "spreadsheet row added, no copy-paste", "delayMs": 1300, "done": false },
+    { "label": "CRM record updated, same customer, same data", "delayMs": 1500, "done": false },
+    { "label": "team notified, in the channel they use", "delayMs": 1200, "done": false },
+    { "label": "dashboard refreshed, nothing retyped, four systems in step", "delayMs": 1600, "done": true }
+  ]
+}

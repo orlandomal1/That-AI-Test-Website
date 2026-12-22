@@ -1,3 +1,5 @@
+import { figures, type Figure, type FigureKey } from '../site.config';
+
 /**
  * Build-time guards for the copy inside the five service figures.
  *
@@ -13,4 +15,20 @@ export function assertNoBareNumbers(text: string, where: string): void {
         `from the approval config (src/site.config.ts), never from the data file.`,
     );
   }
+}
+
+export const figure = (key: FigureKey): Figure => figures[key];
+
+const FIG = /\{fig:(\w+)\}/g;
+
+/**
+ * Replaces {fig:key} tokens with values from the approval config. The template around the tokens
+ * may carry no digit of its own, and an unknown key fails the build.
+ */
+export function fillFigures(text: string, where: string): string {
+  assertNoBareNumbers(text.replace(FIG, ''), where);
+  return text.replace(FIG, (_match, key: string) => {
+    if (!(key in figures)) throw new Error(`[figures] Unknown figure {fig:${key}} in ${where}.`);
+    return figures[key as FigureKey].value;
+  });
 }
