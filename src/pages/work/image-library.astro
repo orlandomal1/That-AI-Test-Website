@@ -2,7 +2,8 @@
 /**
  * /work/image-library: the Pure Padel Smart Image Library case page (Prompt D step 4).
  *
- * The case-page header (h1 = the client, from the approval config), the client's logo and video
+ * The case-page header (h1 = the client, from the approval config, then the Sector / Engagement /
+ * Duration row), the client's logo and video
  * when their files exist, the ImageLibrary section in full, then the closing CTA.
  *
  * Optional client files; nothing renders for a slot until its file is there:
@@ -18,6 +19,7 @@ import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Close from '../../components/Close.astro';
 import ImageLibrary from '../../components/ImageLibrary.astro';
+import MetaRow from '../../components/MetaRow.astro';
 import { clientTokens, interpolate, resolve } from '../../lib/approvals';
 import { fillFigures } from '../../lib/figures';
 
@@ -31,6 +33,20 @@ const description = interpolate(
   clientTokens,
 );
 const client = resolve('client_purepadel', { case: 'sentence' });
+
+// Confirmed 22 Dec 2026, word for word. Numbers come from the figures config.
+const meta = [
+  { label: 'Sector', value: 'Sport and leisure, a padel club chain with {fig:library_clubs} clubs' },
+  {
+    label: 'Engagement',
+    value:
+      'Smart image library: {fig:library_photos} photos read, described and tagged by AI, searchable from inside Claude',
+  },
+  {
+    label: 'Duration',
+    value: 'About three weeks: pilot on day {fig:library_pilot_day}, full library on day {fig:library_live_day}',
+  },
+].map((item) => ({ ...item, value: fillFigures(item.value, where) }));
 
 const logos = import.meta.glob<{ default: ImageMetadata }>('../../assets/clients/pure-padel.svg', {
   eager: true,
@@ -52,6 +68,7 @@ const video = has(`${VIDEO}.mp4`)
   <article class="case">
     <header class="case__header u-container u-container--wide">
       <h1 class="case__title">{client}</h1>
+      <MetaRow meta={meta} ctx={clientTokens} />
       {logo && <img class="case__logo" src={logo.src} width={logo.width} height={logo.height} alt={client} />}
     </header>
 

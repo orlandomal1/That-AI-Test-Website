@@ -54,7 +54,9 @@ export const approvals = {
     approved: true,
     default: 'A UK padel club chain',
     approvedValue: 'Pure Padel',
-    descriptors: ['padel club chain', 'club chain', 'sport and leisure operator'],
+    // 'UK padel club chain', not 'padel club chain': the /work/image-library Sector row says
+    // "a padel club chain with 13 clubs" beside the name, by design (confirmed 22 Dec 2026).
+    descriptors: ['UK padel club chain', 'UK club chain', 'sport and leisure operator'],
     note: 'Approved 21 Dec 2026. Gates noindex on /work/purepadel.',
   },
   quote_wetravel: {
@@ -137,7 +139,8 @@ export type FigureKey =
   | 'library_pilot_day'
   | 'library_indexed'
   | 'library_tag_categories'
-  | 'library_demo_photos';
+  | 'library_demo_photos'
+  | 'library_clubs';
 
 export interface Figure {
   value: string;
@@ -250,6 +253,11 @@ export const figures = {
     value: '26',
     status: 'demo',
     note: 'Image library demo: placeholder photos in src/data/image-library.json. The build checks the count.',
+  },
+  library_clubs: {
+    value: '13',
+    status: 'confirmed',
+    note: 'Pure Padel: clubs in the chain. The Sector row on /work/image-library. Confirmed 22 Dec 2026.',
   },
 } as const satisfies Record<FigureKey, Figure>;
 
