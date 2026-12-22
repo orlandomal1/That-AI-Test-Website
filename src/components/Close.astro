@@ -1,0 +1,252 @@
+---
+/**
+ * The homepage close (Prompt C step 5): the line, the CTA, and the tagline drawn again with the
+ * opener's inline SVG sequence (left curl, right curl, then the bridge, the words arriving as their
+ * curls complete), over the opener's ambient field.
+ *
+ * The drawing plays once, when the block comes on screen. Its resting state is the finished mark:
+ * that is what no-JS, reduced motion and phones show (on phones nothing moves but the scroll). The
+ * field is off on phones and under reduced motion. stroke-dashoffset here is the inline mark SVG's
+ * own draw, which CLAUDE.md allows.
+ */
+import Cta from './Cta.astro';
+import {
+  ARC_PATH,
+  ARC_STROKE,
+  BAR_HALF_LENGTH,
+  BAR_STROKE,
+  DOT_RADIUS,
+  LOGO_COLOURS,
+  SYMBOL_VIEWBOX,
+} from '../lib/logo-geometry';
+
+interface Props {
+  word1?: string;
+  word2?: string;
+}
+
+const { word1 = 'Your System.', word2 = 'Streamlined.' } = Astro.props;
+---
+
+<section class="close u-section" aria-labelledby="close-heading" data-close>
+  <canvas class="close__field" data-lanes aria-hidden="true"></canvas>
+  <canvas class="close__field" data-points aria-hidden="true"></canvas>
+
+  <div class="close__inner u-container u-container--wide">
+    <div class="close__copy">
+      <h2 id="close-heading" class="close__heading">One call is enough to know whether this fits.</h2>
+      <Cta />
+    </div>
+
+    <figure class="close__figure">
+      <div class="close__mark">
+        <svg viewBox={SYMBOL_VIEWBOX} fill="none" aria-hidden="true" focusable="false">
+          <g stroke-linecap="round" fill="none" stroke-width={ARC_STROKE}>
+            <path class="draw__arc draw__arc--human" d={ARC_PATH.human} stroke={LOGO_COLOURS.human} />
+            <path class="draw__arc draw__arc--system" d={ARC_PATH.system} stroke={LOGO_COLOURS.system} />
+          </g>
+          <path
+            class="draw__bar"
+            d={`M ${-BAR_HALF_LENGTH} 0 H ${BAR_HALF_LENGTH}`}
+            stroke={LOGO_COLOURS.bridge}
+            stroke-width={BAR_STROKE}
+            stroke-linecap="butt"
+          />
+          <circle class="draw__dot" cx={-BAR_HALF_LENGTH} cy="0" r={DOT_RADIUS} fill={LOGO_COLOURS.bridge} />
+          <circle class="draw__dot draw__dot--right" cx={BAR_HALF_LENGTH} cy="0" r={DOT_RADIUS} fill={LOGO_COLOURS.bridge} />
+        </svg>
+      </div>
+      <figcaption class="close__tagline">
+        <span class="close__word close__word--1">{word1}</span>
+        <span class="close__word close__word--2">{word2}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .close {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-block-start: var(--border-width) solid var(--border);
+  }
+
+  .close__field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  .close__inner {
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .close__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-8);
+  }
+
+  .close__heading {
+    max-inline-size: 18ch;
+  }
+
+  .close__figure {
+    --mark: min(100%, 14rem);
+    display: grid;
+    justify-content: center;
+    gap: var(--space-5);
+    margin: 0;
+  }
+
+  .close__mark {
+    inline-size: var(--mark);
+    aspect-ratio: 1;
+  }
+
+  .close__mark svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .close__tagline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-4);
+    inline-size: var(--mark);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    letter-spacing: var(--track-snug);
+    line-height: var(--lead-tight);
+    white-space: nowrap;
+  }
+
+  .close__word--1 {
+    justify-self: start;
+    color: var(--ink);
+  }
+
+  .close__word--2 {
+    justify-self: end;
+    color: var(--accent);
+  }
+
+  @media (min-width: 900px) {
+    .close__inner {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  /* ── The draw. Armed by the script (so the resting state is the finished mark), played on view. */
+  .close.is-armed .draw__arc {
+    stroke-dasharray: 170;
+    stroke-dashoffset: 170;
+  }
+
+  .close.is-armed .draw__bar {
+    stroke-dasharray: 92;
+    stroke-dashoffset: 92;
+  }
+
+  .close.is-armed .draw__dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+  }
+
+  .close.is-armed .close__word {
+    opacity: 0;
+  }
+
+  .close.is-playing .draw__arc {
+    animation: close-draw 0.7s linear forwards;
+  }
+
+  .close.is-playing .draw__arc--system {
+    animation-delay: 0.7s;
+  }
+
+  .close.is-playing .draw__bar {
+    animation: close-draw 0.7s linear 1.4s forwards;
+  }
+
+  .close.is-playing .draw__dot {
+    animation: close-pop 0.24s var(--ease) 1.4s forwards;
+  }
+
+  .close.is-playing .draw__dot--right {
+    animation-delay: 2.1s;
+  }
+
+  .close.is-playing .close__word {
+    animation: close-word 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s forwards;
+  }
+
+  .close.is-playing .close__word--1 {
+    --from: calc(-1 * var(--space-10));
+  }
+
+  .close.is-playing .close__word--2 {
+    --from: var(--space-10);
+    animation-delay: 1.4s;
+  }
+
+  @keyframes close-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes close-pop {
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes close-word {
+    from {
+      opacity: 0;
+      transform: translateX(var(--from));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { watchVisibility } from '../lib/figureRuntime';
+
+  const section = document.querySelector<HTMLElement>('[data-close]');
+  // Phones and reduced motion keep the resting state: the finished mark, no field.
+  const still =
+    matchMedia('(max-width: 639px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (section && !still) {
+    section.classList.add('is-armed');
+    let played = false;
+    watchVisibility(section, (visible) => {
+      if (!visible || played) return;
+      played = true;
+      section.classList.add('is-playing');
+    });
+
+    const lanes = section.querySelector<HTMLCanvasElement>('[data-lanes]');
+    const points = section.querySelector<HTMLCanvasElement>('[data-points]');
+    if (lanes && points) {
+      import('../lib/ambientField').then(({ mountField }) =>
+        mountField(lanes, points, { nodes: 11, speed: 10, trails: false, still: false }),
+      );
+    }
+  }
+</script>

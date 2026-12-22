@@ -9,7 +9,7 @@ import CaseCard from '../components/CaseCard.astro';
 import Description from '../components/Description.astro';
 import ServicesFan from '../components/ServicesFan.astro';
 import HowWeWork from '../components/HowWeWork.astro';
-import Cta from '../components/Cta.astro';
+import Close from '../components/Close.astro';
 import Opener from '../components/Opener.astro';
 import { site } from '../site.config';
 
@@ -77,12 +77,7 @@ const howWeWork = [
     </div>
   </section>
 
-  <section class="u-section closing">
-    <div class="u-container u-container--wide">
-      <h2 class="closing__heading">One call is enough to know whether this fits.</h2>
-      <Cta />
-    </div>
-  </section>
+  <Close />
 </BaseLayout>
 
 <style>
@@ -118,16 +113,6 @@ const howWeWork = [
     color: var(--ink-dim);
   }
 
-  .closing {
-    border-block-start: var(--border-width) solid var(--border);
-  }
-
-  .closing__heading {
-    max-width: 18ch;
-    margin-block-end: var(--space-8);
-  }
-
-  /* Four cards, two per row. Cards in a row stretch to the taller one; height follows content. */
   @media (min-width: 860px) {
     .proof {
       grid-template-columns: repeat(2, 1fr);
