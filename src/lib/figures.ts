@@ -32,3 +32,32 @@ export function fillFigures(text: string, where: string): string {
     return figures[key as FigureKey].value;
   });
 }
+
+const digitRuns = (text: string): string[] => text.match(/\d+/g) ?? [];
+
+/**
+ * For a demo whose data file holds its numbers as the design did (GeoScan, SocialFlow): every
+ * number in the text the figure shows must be registered in the figures list under prefix, and
+ * every figure registered under prefix must be shown. shown is that text, built by the same
+ * helpers the browser uses. Fails the build on either mismatch.
+ */
+export function assertShownNumbersRegistered(shown: string[], prefix: string, where: string): void {
+  const registered = (Object.keys(figures) as FigureKey[]).filter((k) => k.startsWith(prefix));
+  const allowed = new Set(registered.flatMap((k) => digitRuns(figures[k].value)));
+  for (const text of shown) {
+    for (const run of digitRuns(text)) {
+      if (!allowed.has(run)) {
+        throw new Error(
+          `[figures] "${text}" in ${where} shows ${run}, which no ${prefix}* figure in ` +
+            `src/site.config.ts registers. Register it as illustrative, or remove it.`,
+        );
+      }
+    }
+  }
+  const all = shown.join('\n');
+  for (const k of registered) {
+    if (!all.includes(figures[k].value)) {
+      throw new Error(`[figures] ${k} ("${figures[k].value}") is registered but ${where} does not show it.`);
+    }
+  }
+}

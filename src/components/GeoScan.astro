@@ -1,0 +1,236 @@
+---
+/**
+ * GEO audit service figure (Fig 15), ported from design/figures/geo.html, geo.css and geo.js.
+ *
+ * One scan on a fictional garden centre: the questions on the left, the four engines' answers in
+ * the middle (named or not, where, the sources, the fact it gets wrong), and on the right the 0 to
+ * 100 score with its five parts, the league table, the fix list and the rescans. It plays once as
+ * it comes on screen: question by question, the engine cards filling in and the score ring counting
+ * up, then the bars, the fixes and the trend. Replay plays it again.
+ *
+ * The server renders the finished scan, which is what no-JS, reduced motion and phones show (on a
+ * phone nothing moves but the scroll, Prompt C step 8). If the figure leaves the screen mid-scan
+ * it jumps to the finished scan, so it only runs while on screen.
+ *
+ * Everything in it is fiction, and every number it shows is registered as illustrative in the
+ * figures list (src/site.config.ts, geo_*); the build fails on one that is not.
+ *
+ * Data: src/data/geo-demo.json. Markup: src/lib/geoScan.ts. Styles: src/styles/geo-scan.css.
+ * compact: true inside the homepage services fan row (engine grid stays two columns, the score
+ * panel drops below).
+ */
+import data from '../data/geo-demo.json';
+import { assertNoForbidden, assertPublicSafe } from '../lib/approvals';
+import { assertShownNumbersRegistered, fillFigures } from '../lib/figures';
+import {
+  bandLabel,
+  barsHTML,
+  enginesHTML,
+  fixesHTML,
+  leagueHTML,
+  questionsHTML,
+  shownText,
+  trendHTML,
+  type GeoData,
+} from '../lib/geoScan';
+import '../styles/geo-scan.css';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const d = data as unknown as GeoData;
+const where = 'src/components/GeoScan.astro';
+
+const note = fillFigures(
+  '{fig:geo_questions_per_scan} questions a scan, drafted from your site and the competitors the engines name, then frozen so every rescan asks the same thing.',
+  where,
+);
+const scoreHead = fillFigures('Score · {fig:geo_scale}', where);
+
+assertShownNumbersRegistered([...shownText(d), note, scoreHead], 'geo_', where);
+const json = JSON.stringify(d);
+assertPublicSafe(json, 'src/data/geo-demo.json');
+assertNoForbidden(json, 'src/data/geo-demo.json');
+---
+
+<figure class:list={['geo', { 'geo--compact': compact }]} data-geo={json}>
+  <figcaption class="geo-fig">GEO audit · a scan running on a fictional business</figcaption>
+  <div class="geo-grid">
+    <div class="geo-q">
+      <div class="gk">The questions your customers ask <span class="gpill">illustrative</span></div>
+      <ol class="gqs" data-qs set:html={questionsHTML(d, 'done')} />
+      <p class="gnote">{note}</p>
+    </div>
+    <div class="geo-engines" data-engines set:html={enginesHTML(d, true)} />
+    <div class="geo-score">
+      <div class="gk">{scoreHead}</div>
+      <div class="gring">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="34" class="track"></circle>
+          <circle cx="40" cy="40" r="34" class="arc" pathLength="100" stroke-dashoffset={100 - d.final} data-arc
+          ></circle>
+        </svg>
+        <div><b data-num>{d.final}</b><span data-band>{bandLabel(d.final, d.final)}</span></div>
+      </div>
+      <ul class="gbars" data-bars set:html={barsHTML(d, true)} />
+      <div class="gk">Named more often than you</div>
+      <ol class="gleague" set:html={leagueHTML(d)} />
+      <div class="gk">Facts the engines get wrong</div>
+      <ul class="gfix" data-fixes set:html={fixesHTML(d)} />
+      <div class="gk">Rescans</div>
+      <div class="gtrend" data-trend set:html={trendHTML(d, true)} />
+    </div>
+  </div>
+  <div class="geo-ctrls">
+    <button type="button" class="geo-btn" data-replay hidden>Replay the scan</button>
+  </div>
+</figure>
+
+<script>
+  import { watchMotion, watchVisibility } from '../lib/figureRuntime';
+  import {
+    bandLabel,
+    barsHTML,
+    engineInner,
+    enginesHTML,
+    fixesHTML,
+    questionsHTML,
+    trendHTML,
+    type GeoData,
+  } from '../lib/geoScan';
+
+  const PER_Q = 2300; // ms per question
+  const FIRST = 450; // first engine answers this long after its question lights
+  const NEXT = 420; // then one engine every this
+
+  function mount(root: HTMLElement) {
+    const d = JSON.parse(root.dataset.geo ?? '{}') as GeoData;
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+    const qs = $<HTMLOListElement>('[data-qs]');
+    const engines = $<HTMLElement>('[data-engines]');
+    const num = $<HTMLElement>('[data-num]');
+    const band = $<HTMLElement>('[data-band]');
+    const arc = $<SVGCircleElement>('[data-arc]');
+    const bars = $<HTMLElement>('[data-bars]');
+    const fixes = $<HTMLElement>('[data-fixes]');
+    const trend = $<HTMLElement>('[data-trend]');
+    const replay = $<HTMLButtonElement>('[data-replay]');
+
+    let timers: number[] = [];
+    let still = true;
+    let visible = false;
+    let played = false;
+    let playing = false;
+
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const clear = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+
+    // The ring steps with each answer, like the number beside it; it has no CSS transition.
+    function setScore(s: number) {
+      num.textContent = String(Math.round(s));
+      band.textContent = bandLabel(s, d.final);
+      arc.setAttribute('stroke-dashoffset', String(100 - s));
+    }
+
+    function finished() {
+      clear();
+      playing = false;
+      qs.innerHTML = questionsHTML(d, 'done');
+      engines.innerHTML = enginesHTML(d, true);
+      bars.innerHTML = barsHTML(d, true);
+      fixes.innerHTML = fixesHTML(d);
+      trend.innerHTML = trendHTML(d, true);
+      setScore(d.final);
+    }
+
+    function play() {
+      clear();
+      playing = true;
+      qs.innerHTML = questionsHTML(d, 'idle');
+      engines.innerHTML = enginesHTML(d, false);
+      bars.innerHTML = barsHTML(d, false);
+      fixes.innerHTML = '';
+      trend.innerHTML = trendHTML(d, false);
+      setScore(0);
+
+      const items = [...qs.children];
+      const cards = [...engines.children] as HTMLElement[];
+      const total = d.questions.length * d.engines.length;
+      let step = 0;
+      d.questions.forEach((x, qi) => {
+        later(() => {
+          items.forEach((li, j) => {
+            li.classList.toggle('on', j === qi);
+            li.classList.toggle('done', j < qi);
+          });
+          cards.forEach((c, ei) => {
+            c.classList.add('wait');
+            c.innerHTML = engineInner(d, ei, 'thinking');
+          });
+        }, qi * PER_Q);
+        x.a.forEach((a, ei) => {
+          later(() => {
+            cards[ei].classList.remove('wait');
+            cards[ei].innerHTML = engineInner(d, ei, a);
+            step++;
+            setScore((d.final * step) / total);
+          }, qi * PER_Q + FIRST + ei * NEXT);
+        });
+      });
+      // Bars, fixes and trend arrive together; a frame later the bars' fill can transition.
+      later(() => {
+        items.forEach((li) => {
+          li.classList.remove('on');
+          li.classList.add('done');
+        });
+        fixes.innerHTML = fixesHTML(d);
+        trend.innerHTML = trendHTML(d, true);
+        bars.querySelectorAll('li').forEach((li, i) => {
+          const b = d.bars[i];
+          li.querySelector('i')!.style.setProperty('--w', String(b[1] / b[2]));
+          li.querySelector('em')!.textContent = `${b[1]} / ${b[2]}`;
+        });
+        setScore(d.final);
+        playing = false;
+      }, d.questions.length * PER_Q + 300);
+    }
+
+    function update() {
+      replay.hidden = still;
+      if (still || (!visible && playing)) {
+        finished();
+        return;
+      }
+      if (visible && !played) {
+        played = true;
+        play();
+      }
+    }
+
+    replay.addEventListener('click', () => (still ? finished() : play()));
+    watchMotion((s) => {
+      still = s;
+      // Waiting to play: show the empty scan, so it fills in when it comes on screen.
+      if (!still && !played) {
+        qs.innerHTML = questionsHTML(d, 'idle');
+        engines.innerHTML = enginesHTML(d, false);
+        bars.innerHTML = barsHTML(d, false);
+        fixes.innerHTML = '';
+        trend.innerHTML = trendHTML(d, false);
+        setScore(0);
+      }
+      update();
+    });
+    watchVisibility(root, (v) => {
+      visible = v;
+      update();
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-geo]').forEach(mount);
+</script>

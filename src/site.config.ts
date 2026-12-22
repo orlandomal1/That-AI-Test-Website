@@ -140,7 +140,33 @@ export type FigureKey =
   | 'library_indexed'
   | 'library_tag_categories'
   | 'library_demo_photos'
-  | 'library_clubs';
+  | 'library_clubs'
+  | 'geo_scale'
+  | 'geo_questions_per_scan'
+  | 'geo_share_chatgpt'
+  | 'geo_share_gemini'
+  | 'geo_share_perplexity'
+  | 'geo_named_2_of_5'
+  | 'geo_named_1_of_4'
+  | 'geo_named_3_of_3'
+  | 'geo_named_1_of_6'
+  | 'geo_named_2_of_4'
+  | 'geo_named_1st'
+  | 'geo_hours_said'
+  | 'geo_hours_site'
+  | 'geo_card_year'
+  | 'geo_visibility'
+  | 'geo_authority'
+  | 'geo_accuracy'
+  | 'geo_sources'
+  | 'geo_readiness'
+  | 'geo_score'
+  | 'geo_band'
+  | 'geo_scan_1'
+  | 'geo_league_1'
+  | 'geo_league_2'
+  | 'geo_league_you'
+  | 'geo_league_4';
 
 export interface Figure {
   value: string;
@@ -258,6 +284,136 @@ export const figures = {
     value: '13',
     status: 'confirmed',
     note: 'Pure Padel: clubs in the chain. The Sector row on /work/image-library. Confirmed 22 Dec 2026.',
+  },
+  geo_scale: {
+    value: '0 to 100',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): the score\'s scale.',
+  },
+  geo_questions_per_scan: {
+    value: '30',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): "30 questions a scan", the note under the question list.',
+  },
+  geo_share_chatgpt: {
+    value: '80%',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine card: ChatGPT\'s share of UK use.',
+  },
+  geo_share_gemini: {
+    value: '10%',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine card: Gemini\'s share.',
+  },
+  geo_share_perplexity: {
+    value: '3%',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine card: Perplexity\'s share.',
+  },
+  geo_named_2_of_5: {
+    value: '2nd of 5',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine answer: named 2nd of 5.',
+  },
+  geo_named_1_of_4: {
+    value: '1st of 4',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine answer: named 1st of 4.',
+  },
+  geo_named_3_of_3: {
+    value: '3rd of 3',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine answer: named 3rd of 3.',
+  },
+  geo_named_1_of_6: {
+    value: '1st of 6',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine answer: named 1st of 6.',
+  },
+  geo_named_2_of_4: {
+    value: '2nd of 4',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine answer: named 2nd of 4.',
+  },
+  geo_named_1st: {
+    value: '1st',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): engine answer: named 1st, the only business named.',
+  },
+  geo_hours_said: {
+    value: '4pm',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): the closing time the engines give.',
+  },
+  geo_hours_site: {
+    value: '5pm',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): the closing time the site gives.',
+  },
+  geo_card_year: {
+    value: '2024',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): fix list: the year the card machine arrived.',
+  },
+  geo_visibility: {
+    value: '19 / 40',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): score part: visibility, of its maximum (the agent\'s model).',
+  },
+  geo_authority: {
+    value: '7 / 15',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): score part: authority.',
+  },
+  geo_accuracy: {
+    value: '9 / 15',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): score part: accuracy.',
+  },
+  geo_sources: {
+    value: '4 / 10',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): score part: sources.',
+  },
+  geo_readiness: {
+    value: '8 / 20',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): score part: readiness.',
+  },
+  geo_score: {
+    value: '47',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): the score, and the second rescan.',
+  },
+  geo_band: {
+    value: '40 to 60',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): the score\'s band, contested.',
+  },
+  geo_scan_1: {
+    value: '31',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): the first rescan.',
+  },
+  geo_league_1: {
+    value: '71%',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): league table: first competitor.',
+  },
+  geo_league_2: {
+    value: '58%',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): league table: second competitor.',
+  },
+  geo_league_you: {
+    value: '42%',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): league table: the business.',
+  },
+  geo_league_4: {
+    value: '33%',
+    status: 'illustrative',
+    note: 'GeoScan (fictional garden centre): league table: fourth competitor.',
   },
 } as const satisfies Record<FigureKey, Figure>;
 

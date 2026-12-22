@@ -1,0 +1,73 @@
+{
+  "$comment": "GeoScan (Fig 15): one scan on a fictional garden centre. Every value is fiction, ported exactly from design/figures/geo.js; a real scan's score.json replaces it. Every number shown is registered as illustrative in the figures list (src/site.config.ts, geo_*); the build fails on one that is not. you is the league row that is the business; own is its domain, marked among the sources.",
+  "engines": [
+    { "n": "ChatGPT", "w": "80% of UK use" },
+    { "n": "Gemini", "w": "10%" },
+    { "n": "Perplexity", "w": "3%" },
+    { "n": "Google AI Overviews", "w": "on search" }
+  ],
+  "questions": [
+    {
+      "q": "Which garden centres near Bath have a good café?",
+      "a": [
+        { "m": 2, "of": 5, "src": ["tripadvisor", "greenfield.co.uk", "bathlive"] },
+        { "m": 0, "src": ["rhs.org.uk", "reddit"] },
+        { "m": 1, "of": 4, "src": ["greenfield.co.uk", "tripadvisor", "google maps"] },
+        { "m": 3, "of": 3, "src": ["yell", "bathlive"] }
+      ]
+    },
+    {
+      "q": "Where can I buy a real Christmas tree in Somerset?",
+      "a": [
+        { "m": 0, "src": ["bctga.co.uk", "facebook"] },
+        { "m": 1, "of": 6, "src": ["greenfield.co.uk", "bctga.co.uk"] },
+        { "m": 0, "src": ["reddit", "somersetlive"] },
+        { "m": 2, "of": 4, "src": ["bctga.co.uk", "google maps"] }
+      ]
+    },
+    {
+      "q": "Is Greenfield Garden Centre open on Sundays?",
+      "a": [
+        { "m": 1, "of": 1, "src": ["yell", "facebook"], "wrong": "says it closes at 4pm; the site says 5pm" },
+        { "m": 1, "of": 1, "src": ["google maps"], "wrong": "says 4pm" },
+        { "m": 1, "of": 1, "src": ["greenfield.co.uk"] },
+        { "m": 1, "of": 1, "src": ["google business profile"], "wrong": "says 4pm" }
+      ]
+    },
+    {
+      "q": "Who delivers compost and turf around Bath?",
+      "a": [
+        { "m": 0, "src": ["bathstone.co.uk", "checkatrade"] },
+        { "m": 0, "src": ["compostdirect", "rolawn"] },
+        { "m": 2, "of": 5, "src": ["greenfield.co.uk", "checkatrade"] },
+        { "m": 0, "src": ["rolawn", "bathstone.co.uk"] }
+      ]
+    }
+  ],
+  "bars": [
+    ["Visibility", 19, 40],
+    ["Authority", 7, 15],
+    ["Accuracy", 9, 15],
+    ["Sources", 4, 10],
+    ["Readiness", 8, 20]
+  ],
+  "league": [
+    ["Riverside Nurseries", "71%"],
+    ["Bath Plant Barn", "58%"],
+    ["Greenfield (you)", "42%"],
+    ["Cleeve Garden Centre", "33%"]
+  ],
+  "you": 2,
+  "own": "greenfield.co.uk",
+  "fixes": [
+    "<b>Opening hours.</b> Three engines say 4pm; the site says 5pm in two places and 4pm in a third.",
+    "<b>Payments.</b> One engine says cash only; the card machine arrived in 2024 and no page says so.",
+    "<b>The café.</b> No engine mentions it; there is no café page to cite."
+  ],
+  "trend": [
+    ["scan 1", 31],
+    ["scan 2", 47],
+    ["scan 3", null]
+  ],
+  "final": 47
+}
