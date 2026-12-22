@@ -2,11 +2,11 @@
 /**
  * The homepage close (Prompt C step 5): the line, the CTA, and the tagline drawn again with the
  * opener's inline SVG sequence (left curl, right curl, then the bridge, the words arriving as their
- * curls complete), over the opener's ambient field.
+ * curls complete), over the site-wide ambient field (AmbientField.astro).
  *
  * The drawing plays once, when the block comes on screen. Its resting state is the finished mark:
- * that is what no-JS, reduced motion and phones show (on phones nothing moves but the scroll). The
- * field is off on phones and under reduced motion. stroke-dashoffset here is the inline mark SVG's
+ * that is what no-JS, reduced motion and phones show (on phones nothing moves but the scroll).
+ * stroke-dashoffset here is the inline mark SVG's
  * own draw, which CLAUDE.md allows.
  */
 import Cta from './Cta.astro';
@@ -29,8 +29,6 @@ const { word1 = 'Your System.', word2 = 'Streamlined.' } = Astro.props;
 ---
 
 <section class="close u-section" aria-labelledby="close-heading" data-close>
-  <canvas class="close__field" data-lanes aria-hidden="true"></canvas>
-  <canvas class="close__field" data-points aria-hidden="true"></canvas>
 
   <div class="close__inner u-container u-container--wide">
     <div class="close__copy">
@@ -70,15 +68,6 @@ const { word1 = 'Your System.', word2 = 'Streamlined.' } = Astro.props;
     overflow: hidden;
     isolation: isolate;
     border-block-start: var(--border-width) solid var(--border);
-  }
-
-  .close__field {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    inline-size: 100%;
-    block-size: 100%;
-    pointer-events: none;
   }
 
   .close__inner {
@@ -228,7 +217,7 @@ const { word1 = 'Your System.', word2 = 'Streamlined.' } = Astro.props;
   import { watchVisibility } from '../lib/figureRuntime';
 
   const section = document.querySelector<HTMLElement>('[data-close]');
-  // Phones and reduced motion keep the resting state: the finished mark, no field.
+  // Phones and reduced motion keep the resting state: the finished mark.
   const still =
     matchMedia('(max-width: 639px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -240,13 +229,5 @@ const { word1 = 'Your System.', word2 = 'Streamlined.' } = Astro.props;
       played = true;
       section.classList.add('is-playing');
     });
-
-    const lanes = section.querySelector<HTMLCanvasElement>('[data-lanes]');
-    const points = section.querySelector<HTMLCanvasElement>('[data-points]');
-    if (lanes && points) {
-      import('../lib/ambientField').then(({ mountField }) =>
-        mountField(lanes, points, { nodes: 11, speed: 10, trails: false, still: false }),
-      );
-    }
   }
 </script>

@@ -49,6 +49,7 @@ import {
 } from './logo-geometry';
 import { PALETTE } from './palette';
 import { createEnvironment, createFinish, type FinishName, type MarkPart } from './markMaterials';
+import { onFrame } from './frameLoop';
 
 export type Density = 'coarse' | 'medium' | 'fine';
 export type Layout = 'split' | 'full';
@@ -547,8 +548,8 @@ export function mountOpener(el: OpenerElements, config: OpenerConfig) {
     }
   }
 
-  // ── Frame loop, only while the section is on screen ──
-  let raf = 0;
+  // ── Frames from the page's one loop (frameLoop.ts), only while the section is on screen ──
+  let stopFrames: (() => void) | null = null;
   let lastP = -1;
   let lastStep = -1;
   let lastTime = 0;
@@ -608,13 +609,13 @@ export function mountOpener(el: OpenerElements, config: OpenerConfig) {
 
     placeHotspots(done);
     if (changed) renderer.render(scene, camera);
-    raf = requestAnimationFrame(frame);
   };
 
   const io = new IntersectionObserver(([entry]) => {
-    cancelAnimationFrame(raf);
+    stopFrames?.();
+    stopFrames = null;
     lastTime = 0;
-    if (entry.isIntersecting) raf = requestAnimationFrame(frame);
+    if (entry.isIntersecting) stopFrames = onFrame(frame);
   });
 
   const resize = new ResizeObserver(layout);
@@ -626,7 +627,7 @@ export function mountOpener(el: OpenerElements, config: OpenerConfig) {
   return () => {
     io.disconnect();
     resize.disconnect();
-    cancelAnimationFrame(raf);
+    stopFrames?.();
     for (const piece of pieces) piece.dispose();
     solid?.finish.dispose();
     renderer.dispose();

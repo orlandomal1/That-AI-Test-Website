@@ -1,23 +1,28 @@
 /**
- * The opener's ambient field: a faint grid of lanes with a handful of points travelling along them.
- * Ordered, not drifting: the points move like work moving through a system, and sometimes turn at a
- * crossing.
+ * The site-wide ambient field: a faint grid of lanes with points travelling along them, on one fixed
+ * full-viewport layer behind every page (src/components/AmbientField.astro). Ordered, not drifting:
+ * the points move like work moving through a system, and sometimes turn at a crossing.
  *
  * Two canvases: the lanes are drawn once onto `lanes`, the points every frame onto `points`, so
  * trails can fade the points layer without darkening the grid.
  *
+ * Frames come from the page's one loop (src/lib/frameLoop.ts), which runs only while the tab is
+ * visible. Phones and prefers-reduced-motion get one still frame (watchMotion), and the field
+ * follows a change to either while the page is open.
+ *
  * Colours are read from the CSS tokens at mount, never written here.
  */
 
+import { onFrame } from './frameLoop';
+import { cappedDpr, watchMotion } from './figureRuntime';
+
 export interface FieldOptions {
-  /** Number of travelling points. Spec: 10 to 12. */
+  /** Number of travelling points. */
   nodes: number;
   /** Travel speed in CSS px per second. */
   speed: number;
   /** Leave a short fading trail behind each point. */
   trails: boolean;
-  /** Draw one frame and stop; used under prefers-reduced-motion. */
-  still: boolean;
 }
 
 interface Point {
@@ -35,7 +40,6 @@ interface Point {
 
 const LANE_ALPHA = 0.055;
 const TURN_CHANCE = 0.3;
-const DPR_CAP = 2;
 
 export function mountField(lanes: HTMLCanvasElement, points: HTMLCanvasElement, opts: FieldOptions) {
   const lanesCtx = lanes.getContext('2d');
@@ -55,7 +59,7 @@ export function mountField(lanes: HTMLCanvasElement, points: HTMLCanvasElement, 
   const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
   function layout() {
-    const dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+    const dpr = cappedDpr(2);
     w = lanes.clientWidth;
     h = lanes.clientHeight;
     for (const canvas of [lanes, points]) {
@@ -146,40 +150,34 @@ export function mountField(lanes: HTMLCanvasElement, points: HTMLCanvasElement, 
 
   layout();
   draw();
-  if (opts.still) return () => {};
 
-  let raf = 0;
   let last = 0;
-  let visible = false;
+  let stop: (() => void) | null = null;
 
   const frame = (now: number) => {
-    // Clamp dt so a backgrounded tab does not teleport the points when it returns.
+    // Clamp dt so a tab returning from the background does not teleport the points.
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
     step(dt);
     draw();
-    raf = requestAnimationFrame(frame);
   };
 
-  // Render only while on screen.
-  const io = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    cancelAnimationFrame(raf);
+  watchMotion((still) => {
+    stop?.();
+    stop = null;
     last = 0;
-    if (visible) raf = requestAnimationFrame(frame);
+    if (!still) stop = onFrame(frame);
   });
-  io.observe(lanes);
 
+  // The layer is 100lvh tall, so a phone's browser bar showing or hiding does not resize it; only
+  // a real change of size lays the field out again.
   let resizeTimer = 0;
-  const onResize = () => {
+  window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => (layout(), draw()), 150);
-  };
-  window.addEventListener('resize', onResize);
-
-  return () => {
-    io.disconnect();
-    cancelAnimationFrame(raf);
-    window.removeEventListener('resize', onResize);
-  };
+    resizeTimer = window.setTimeout(() => {
+      if (lanes.clientWidth === w && lanes.clientHeight === h) return;
+      layout();
+      draw();
+    }, 150);
+  });
 }

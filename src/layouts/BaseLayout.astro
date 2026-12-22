@@ -13,6 +13,7 @@ import { site } from '../site.config';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import FounderPill from '../components/FounderPill.astro';
+import AmbientField from '../components/AmbientField.astro';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -77,6 +78,7 @@ const ogImage = new URL(ogPath(path), site.url).href;
   </head>
 
   <body>
+    {!bare && <AmbientField />}
     {!bare && <a class="u-skip-link" href="#main">Skip to content</a>}
     {!bare && <SiteHeader />}
 

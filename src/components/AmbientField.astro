@@ -1,0 +1,42 @@
+---
+/**
+ * The ambient field behind every page: one fixed, full-viewport layer (z-index 0, no pointer
+ * events) that every page's sections sit over, transparent. Cards, panels and figures keep their
+ * solid surfaces; body text sits straight on the field. See src/lib/ambientField.ts.
+ *
+ * Settings: 17 points at 10px/s, no trails; lanes at 0.055 alpha, points 0.3 to 0.45, every fifth
+ * point cyan. Phones and reduced motion: one still frame.
+ */
+---
+
+<div class="ambient" aria-hidden="true" data-ambient>
+  <canvas class="ambient__layer" data-lanes></canvas>
+  <canvas class="ambient__layer" data-points></canvas>
+</div>
+
+<style>
+  /* 100lvh, not 100%: on a phone the browser bar can come and go without resizing the field. */
+  .ambient {
+    position: fixed;
+    inset: 0 0 auto;
+    block-size: 100lvh;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .ambient__layer {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+</style>
+
+<script>
+  import { mountField } from '../lib/ambientField';
+
+  const root = document.querySelector<HTMLElement>('[data-ambient]');
+  const lanes = root?.querySelector<HTMLCanvasElement>('[data-lanes]');
+  const points = root?.querySelector<HTMLCanvasElement>('[data-points]');
+  if (lanes && points) mountField(lanes, points, { nodes: 17, speed: 10, trails: false });
+</script>

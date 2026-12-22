@@ -107,6 +107,7 @@ const label = `${flow.left.join(', ')} flowing through That AI into one ${flow.r
     watchVisibility,
     type Point,
   } from '../lib/figureRuntime';
+  import { onFrame } from '../lib/frameLoop';
 
   interface Flow {
     left: string[];
@@ -159,7 +160,8 @@ const label = `${flow.left.join(', ')} flowing through That AI into one ${flow.r
     let flashAt = -Infinity;
     let visible = false;
     let reduced = false;
-    let raf = 0;
+    /** Unsubscribes from the page's one frame loop; null while still. */
+    let stopFrames: (() => void) | null = null;
 
     function readTokens() {
       colours = {
@@ -461,14 +463,13 @@ const label = `${flow.left.join(', ')} flowing through That AI into one ${flow.r
       }
 
       draw(now);
-      raf = requestAnimationFrame(frame);
     }
 
     function update() {
-      cancelAnimationFrame(raf);
-      raf = 0;
+      stopFrames?.();
+      stopFrames = null;
       if (visible && !reduced) {
-        raf = requestAnimationFrame(frame);
+        stopFrames = onFrame(frame);
       } else {
         pulses = [];
         if (reduced) {
@@ -494,11 +495,11 @@ const label = `${flow.left.join(', ')} flowing through That AI into one ${flow.r
     resize();
     new ResizeObserver(() => {
       resize();
-      if (!raf) draw(performance.now());
+      if (!stopFrames) draw(performance.now());
     }).observe(canvas);
     document.fonts.ready.then(() => {
       readTokens();
-      if (!raf) draw(performance.now());
+      if (!stopFrames) draw(performance.now());
     });
     watchMotion((r) => {
       reduced = r;

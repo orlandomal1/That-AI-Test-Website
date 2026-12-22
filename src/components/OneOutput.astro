@@ -263,6 +263,7 @@ const labelBox = `--top: ${pct((MID + BRAIN.r + 14) / H)}; --left: ${pct((2 * BR
 
 <script>
   import { easeInOut, watchMotion, watchVisibility } from '../lib/figureRuntime';
+  import { onFrame } from '../lib/frameLoop';
 
   type P = [number, number];
   const PLAY_MS = 2800;
@@ -297,24 +298,27 @@ const labelBox = `--top: ${pct((MID + BRAIN.r + 14) / H)}; --left: ${pct((2 * BR
     }
 
     let played = false;
-    let raf = 0;
+    /** Unsubscribes the autoplay from the page's one frame loop; null when not playing. */
+    let stopPlay: (() => void) | null = null;
+    const cancelPlay = () => {
+      stopPlay?.();
+      stopPlay = null;
+    };
 
     function play() {
       played = true;
       const start = performance.now();
-      const step = (now: number) => {
+      stopPlay = onFrame((now) => {
         const v = Math.min(100, ((now - start) / PLAY_MS) * 100);
         slider!.value = String(v);
         render(v);
-        raf = v < 100 ? requestAnimationFrame(step) : 0;
-      };
-      raf = requestAnimationFrame(step);
+        if (v >= 100) cancelPlay();
+      });
     }
 
     // Any touch from the reader ends the autoplay; from then on the slider is theirs.
     slider.addEventListener('input', () => {
-      cancelAnimationFrame(raf);
-      raf = 0;
+      cancelPlay();
       played = true;
       render(Number(slider.value));
     });
@@ -324,7 +328,7 @@ const labelBox = `--top: ${pct((MID + BRAIN.r + 14) / H)}; --left: ${pct((2 * BR
       reduced = r;
       if (reduced && !played) {
         played = true;
-        cancelAnimationFrame(raf);
+        cancelPlay();
         slider.value = '100';
         render(100);
       }
@@ -336,10 +340,9 @@ const labelBox = `--top: ${pct((MID + BRAIN.r + 14) / H)}; --left: ${pct((2 * BR
       render(0);
       watchVisibility(figure, (visible) => {
         if (visible && !played && !reduced) play();
-        if (!visible && raf) {
+        if (!visible && stopPlay) {
           // Left the screen mid-play: finish at once rather than animate off screen.
-          cancelAnimationFrame(raf);
-          raf = 0;
+          cancelPlay();
           slider.value = '100';
           render(100);
         }
