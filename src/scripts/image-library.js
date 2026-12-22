@@ -9,7 +9,9 @@
    - the folder view's counts come from the root's data-files and data-folders, which the
      component fills from the figures list in src/site.config.ts;
    - no colour literals: the placeholder fallback and the SVG label colours are CSS (tokens);
-   - a portrait photo in the drawer is sized from the --lib-portrait token. */
+   - a portrait photo in the drawer is sized from the --lib-portrait token;
+   - the cards and the drawer are moved in the DOM as well as given a CSS order, so Tab follows
+     the ranking a search shows and moves from the drawer on to the next card (WCAG 2.4.3). */
 (function () {
   'use strict';
   var root = document.querySelector('.lib[data-lib]');
@@ -178,12 +180,14 @@
     res.forEach(function (r, pos) {
       var li = cards[r.i], badge = li.querySelector('.lib-badge'), tags = li.querySelector('.lib-tags');
       li.style.order = pos * 10;
+      grid.appendChild(li); /* DOM order = shown order, so keyboard order matches */
       if (!q) { li.classList.remove('dim'); badge.hidden = true; tags.innerHTML = tagChips(state.photos[r.i]); return; }
       if (r.s) { counts[r.s]++; badge.textContent = r.s; badge.setAttribute('data-s', r.s); badge.hidden = false; li.classList.remove('dim'); }
       else { badge.hidden = true; li.classList.add('dim'); }
       tags.innerHTML = tagChips(state.photos[r.i], r.matched);
       r.matched.forEach(function (v) { matchedAll[v] = (matchedAll[v] || 0) + 1; });
     });
+    grid.appendChild(drawer);
     if (!q) {
       status.innerHTML = '<b>' + state.photos.length + ' photos</b> in page order. Type what you need, or try a suggestion, then click a card.';
     } else {
@@ -323,6 +327,11 @@
     var pos = state.order.indexOf(state.open), cols = COLS();
     var rowEnd = Math.min(state.order.length - 1, pos - (pos % cols) + cols - 1);
     drawer.style.order = rowEnd * 10 + 5;
+    /* Also in the DOM, straight after the row's last card; keep focus if it was inside. */
+    var held = drawer.contains(document.activeElement) ? document.activeElement : null;
+    var after = cards[state.order[rowEnd]];
+    if (after.nextSibling !== drawer) grid.insertBefore(drawer, after.nextSibling);
+    if (held) held.focus({ preventScroll: true });
   }
   function openCard(i) {
     if (state.open !== null) closeCard(false);
