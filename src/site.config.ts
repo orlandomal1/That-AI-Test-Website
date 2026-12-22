@@ -15,7 +15,8 @@ export type ApprovalKey =
   | 'quote_halcyon'
   | 'quote_purepadel'
   | 'screenshots_purepadel'
-  | 'member_count_purepadel';
+  | 'member_count_purepadel'
+  | 'audit_findings_purepadel';
 
 export interface ApprovalEntry {
   /** Flip to true only on written client approval. */
@@ -90,6 +91,12 @@ export const approvals = {
     hideWhenUnapproved: true,
     note: 'Brief: “Do not state the member count.” No prose fallback — any softer figure would itself be an unapproved claim.',
   },
+  audit_findings_purepadel: {
+    approved: false,
+    default: '',
+    approvedValue: '',
+    note: 'Site audit card in AppMockups: the findings in src/data/audit.json show with an "illustrative" pill until approved. Approving removes the pill; it renders no text of its own.',
+  },
 } as const satisfies Record<ApprovalKey, ApprovalEntry>;
 
 /**
@@ -100,7 +107,13 @@ export const approvals = {
  * confirmed: a real, publishable figure. illustrative: an example that shows the pattern; every
  * figure that shows one carries an "illustrative" or "example figure" label next to it.
  */
-export type FigureKey = 'quote_seconds' | 'runlog_clock_start' | 'runlog_records_example';
+export type FigureKey =
+  | 'quote_seconds'
+  | 'runlog_clock_start'
+  | 'runlog_records_example'
+  | 'loyalty_stamps_total'
+  | 'loyalty_stamps_earned'
+  | 'audit_findings_count';
 
 export interface Figure {
   value: string;
@@ -123,6 +136,21 @@ export const figures = {
     value: '1284',
     status: 'illustrative',
     note: 'RunLog: the counter\'s starting value, labelled "example figure". +1 per completed run.',
+  },
+  loyalty_stamps_total: {
+    value: '10',
+    status: 'illustrative',
+    note: 'AppMockups phone: stamps on the loyalty card (a 5 x 2 grid). Mockup, not the client app.',
+  },
+  loyalty_stamps_earned: {
+    value: '7',
+    status: 'illustrative',
+    note: 'AppMockups phone: stamps that fill when the mockup comes on screen.',
+  },
+  audit_findings_count: {
+    value: '4',
+    status: 'illustrative',
+    note: 'AppMockups audit card: "N findings". Must equal the findings in src/data/audit.json; the build checks.',
   },
 } as const satisfies Record<FigureKey, Figure>;
 
