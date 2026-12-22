@@ -49,17 +49,63 @@ const hasBooking = contact.bookingUrl !== null;
         <form class="form" action={`mailto:${contact.email}`} method="post" enctype="text/plain">
           <p class="field">
             <label class="field__label" for="name">Name</label>
-            <input class="field__input" type="text" id="name" name="name" required />
+            <input
+              class="field__input"
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+            />
           </p>
 
           <p class="field">
             <label class="field__label" for="email">Email</label>
-            <input class="field__input" type="email" id="email" name="email" required />
+            <input
+              class="field__input"
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+          </p>
+
+          <p class="field">
+            <label class="field__label" for="company">Company name</label>
+            <input
+              class="field__input"
+              type="text"
+              id="company"
+              name="company"
+              autocomplete="organization"
+              required
+            />
+          </p>
+
+          <p class="field">
+            <label class="field__label" for="website">Company website</label>
+            <input
+              class="field__input"
+              type="url"
+              id="website"
+              name="website"
+              autocomplete="url"
+              inputmode="url"
+              data-scheme-optional
+            />
           </p>
 
           <p class="field">
             <label class="field__label" for="project">What you're working on</label>
             <textarea class="field__input" id="project" name="project" rows="5" required></textarea>
+          </p>
+
+          {/* Honeypot: off screen, out of the tab order and hidden from assistive tech. People
+              never see it; form-filling bots do. The server rejects any submission that fills it. */}
+          <p class="u-visually-hidden" aria-hidden="true">
+            <label for="nickname">Leave this empty</label>
+            <input type="text" id="nickname" name="nickname" tabindex="-1" autocomplete="off" />
           </p>
 
           <button class="form__submit" type="submit">Send</button>
@@ -68,6 +114,20 @@ const hasBooking = contact.bookingUrl !== null;
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  // type="url" refuses "example.com". Add the scheme before the browser validates, so the field
+  // accepts a bare domain as well as a full URL.
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[data-scheme-optional]')) {
+    const fix = () => {
+      const v = input.value.trim();
+      if (v && !/^[a-z][a-z\d+.-]*:\/\//i.test(v)) input.value = `https://${v}`;
+    };
+    input.addEventListener('change', fix);
+    // Validation runs before 'submit' fires; the button's click (Enter included) comes first.
+    input.form?.querySelector('button[type="submit"]')?.addEventListener('click', fix);
+  }
+</script>
 
 <style>
   .page-header {
