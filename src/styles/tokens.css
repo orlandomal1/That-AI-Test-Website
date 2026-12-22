@@ -109,7 +109,7 @@
   --panel-max: 32.5rem;      /* 520px: audit card max width */
 
   /* ── Image library demo (src/components/ImageLibrary.astro) ─────────── */
-  --ink-faint: rgb(255 255 255 / 0.4);  /* hints, file paths, struck-through tags: below --ink-muted */
+  --ink-faint: rgb(255 255 255 / 0.5);  /* hints, file paths, struck-through tags; 0.5 keeps 4.5:1 on --surface-2 */
   --lib-portrait: 22.5rem;   /* 360px: height of a portrait photo in the drawer */
   --lib-list-max: 27rem;     /* 430px: the folder view's scrolling list */
   --lib-col-date: 7rem;      /* folder view: Modified column */
