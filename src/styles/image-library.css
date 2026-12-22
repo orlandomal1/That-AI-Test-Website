@@ -119,6 +119,11 @@
   border-radius: var(--radius-md);
 }
 
+/* App only (the Services page): the section's own text sits above it. */
+.lib--app .lib-app {
+  margin-top: 0;
+}
+
 .lib-bar {
   display: grid;
   grid-template-columns: auto 1fr;

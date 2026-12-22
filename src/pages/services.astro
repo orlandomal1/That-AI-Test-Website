@@ -4,6 +4,10 @@
  * homepage fan's order, each with its caps heading (and tag), the sentence, the longer text, a
  * "You're a fit if" block, its Prompt B figure at full width where one exists, and the case study
  * where one exists. Section ids match the fan's links. Copy: src/data/services.json.
+ *
+ * Smart image library (Prompt D step 5): the image library demo's app part (toolbar, grid,
+ * drawer and its "Simplified demo" note) at full width under the text. Here only, not in the
+ * homepage fan, so it is mounted by id rather than as the service's figure.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Cta from '../components/Cta.astro';
@@ -13,6 +17,7 @@ import RunLog from '../components/RunLog.astro';
 import OneOutput from '../components/OneOutput.astro';
 import AppMockups from '../components/AppMockups.astro';
 import Blueprint from '../components/Blueprint.astro';
+import ImageLibrary from '../components/ImageLibrary.astro';
 import { clientTokens, interpolate } from '../lib/approvals';
 import { services } from '../lib/services';
 
@@ -70,6 +75,12 @@ const lead = 'Eight ways in. Every one starts by measuring what your platforms a
               <div class="service__figure">
                 {/* Blueprint's heading repeats the lead-handling sentence just above; drop it here. */}
                 {s.figure === 'Blueprint' ? <Blueprint heading={false} /> : <Figure />}
+              </div>
+            )}
+
+            {s.id === 'smart-image-library' && (
+              <div class="service__figure">
+                <ImageLibrary part="app" />
               </div>
             )}
 
