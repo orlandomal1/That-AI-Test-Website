@@ -62,7 +62,8 @@ export interface OpenerConfig {
 }
 
 export interface OpenerElements {
-  /** The 220vh section. Scroll progress is measured against it. */
+  /** The 220vh track holding the sticky stage, inside an element carrying data-layout. Scroll
+   * progress is measured against it. */
   section: HTMLElement;
   /** The sticky 100vh stage. The canvas fills it. */
   stage: HTMLElement;
@@ -434,8 +435,8 @@ export function mountOpener(el: OpenerElements, config: OpenerConfig) {
   scene.add(mark);
 
   const density = DENSITY[config.density];
-  // Read once at mount: the homepage's review switch sets data-layout before this runs.
-  const split = el.section.dataset.layout !== 'full';
+  // Read once at mount.
+  const split = el.section.closest<HTMLElement>('[data-layout]')?.dataset.layout !== 'full';
   const maxScatter = split ? SPLIT_SCATTER : FULL_SCATTER;
   const pieces = [
     new WirePiece(['leftArc'], density, LOGO_COLOURS.human, maxScatter),

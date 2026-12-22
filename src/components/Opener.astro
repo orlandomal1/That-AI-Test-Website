@@ -17,6 +17,9 @@
  *   4. Tagline. Two words on a line the width of the mark, each arriving as its curl completes.
  *
  * FIRST FRAME
+ *   Full layout: the first screen is the field and the scattered wires, no text. The headline (h1),
+ *   sub-line and CTA follow the 220vh track in normal flow, never hidden, so they come into view as
+ *   the stage releases at p = 1. On phones that reads as the finished mark, then the copy beneath.
  *   The headline, sub, CTA, tagline and the lockup SVG are server-rendered, so LCP never waits on
  *   JavaScript. three.js is a dynamic import inside the island and is fetched only when DESKTOP
  *   (below) matches; on every other device it is never requested.
@@ -51,13 +54,15 @@ import type { Density, Layout } from '../lib/openerScene';
 
 interface Props {
   /**
-   * split: copy left, object right. full: no copy column; the mark is centred and the copy sits
-   * bottom-centre, arriving when the assembly completes.
+   * split: copy left, object right. full: no copy column; the mark is centred on the stage and the
+   * copy follows the 220vh section in normal flow, coming into view as the assembly completes.
    */
   layout?: Layout;
   /**
-   * full layout only. When true the headline is on screen from the first frame, smaller, and grows
-   * to full size when the assembly completes. When false it fades in with the sub-line and CTA.
+   * full layout only. false (default): the first screen is the field and the scattered wires, no
+   * text; headline, sub-line and CTA sit below the stage, always rendered and visible. true: the
+   * copy overlays the stage bottom-centre, the headline on screen from the first frame, smaller,
+   * growing to full size as the sub-line and CTA arrive with the completed assembly.
    */
   firstFrame?: boolean;
   headline: string;
@@ -85,7 +90,7 @@ interface Props {
 
 const {
   layout = 'full',
-  firstFrame = true,
+  firstFrame = false,
   headline,
   sub,
   cta,
@@ -100,6 +105,9 @@ const {
   glow = false,
 } = Astro.props;
 
+/** The copy sits inside the stage in the split layout and in full with firstFrame; else below it. */
+const copyInStage = layout === 'split' || firstFrame;
+
 const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed, trails });
 ---
 
@@ -111,90 +119,125 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
   data-config={config}
   aria-labelledby="opener-heading"
 >
-  <div class="opener__stage" data-stage>
-    <canvas class="opener__field" data-lanes aria-hidden="true"></canvas>
-    <canvas class="opener__field" data-points aria-hidden="true"></canvas>
-    {glow && <div class="opener__glow" aria-hidden="true" />}
-    <canvas class="opener__gl" data-gl aria-hidden="true"></canvas>
+  <div class="opener__track" data-track>
+    <div class="opener__stage" data-stage>
+      <canvas class="opener__field" data-lanes aria-hidden="true"></canvas>
+      <canvas class="opener__field" data-points aria-hidden="true"></canvas>
+      {glow && <div class="opener__glow" aria-hidden="true" />}
+      <canvas class="opener__gl" data-gl aria-hidden="true"></canvas>
 
-    <div class="opener__grid u-container u-container--wide">
-      <div class="opener__copy">
-        <h1 id="opener-heading" class="opener__headline">{headline}</h1>
-        <p class="opener__sub">{sub}</p>
-        <div class="opener__cta">
-          <Cta label={cta.label} href={cta.href} />
-        </div>
+      <div class="opener__grid u-container u-container--wide">
+        {
+          copyInStage && (
+            <div class="opener__copy">
+              <h1 id="opener-heading" class="opener__headline">{headline}</h1>
+              <p class="opener__sub">{sub}</p>
+              <div class="opener__cta">
+                <Cta label={cta.label} href={cta.href} />
+              </div>
+            </div>
+          )
+        }
+
+        <figure class="opener__figure">
+          <div class="opener__mark" data-mark>
+            <svg viewBox={SYMBOL_VIEWBOX} fill="none" aria-hidden="true" focusable="false">
+              <g stroke-linecap="round" fill="none" stroke-width={ARC_STROKE}>
+                <path class="mark__arc mark__arc--human" d={ARC_PATH.human} stroke={LOGO_COLOURS.human} />
+                <path class="mark__arc mark__arc--system" d={ARC_PATH.system} stroke={LOGO_COLOURS.system} />
+              </g>
+              <path
+                class="mark__bar"
+                d={`M ${-BAR_HALF_LENGTH} 0 H ${BAR_HALF_LENGTH}`}
+                stroke={LOGO_COLOURS.bridge}
+                stroke-width={BAR_STROKE}
+                stroke-linecap="butt"
+              />
+              <circle class="mark__dot mark__dot--left" cx={-BAR_HALF_LENGTH} cy="0" r={DOT_RADIUS} fill={LOGO_COLOURS.bridge} />
+              <circle class="mark__dot mark__dot--right" cx={BAR_HALF_LENGTH} cy="0" r={DOT_RADIUS} fill={LOGO_COLOURS.bridge} />
+              <circle class="mark__travel" cx={-BAR_HALF_LENGTH} cy="0" r={BAR_STROKE / 2} fill={LOGO_COLOURS.human} />
+            </svg>
+          </div>
+          <figcaption class="opener__tagline">
+            <span class="opener__word opener__word--1">{word1}</span>
+            <span class="opener__word opener__word--2">{word2}</span>
+          </figcaption>
+        </figure>
+
+        {
+          copyInStage && (
+            <ul class="opener__list">
+              {
+                hotspots.map((spot) => (
+                  <li class="opener__list-item">
+                    <h2 class="opener__card-title">{spot.title}</h2>
+                    <p class="opener__card-body">{spot.body}</p>
+                    <a class="opener__card-link" href={spot.link.href}>{spot.link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          )
+        }
       </div>
 
-      <figure class="opener__figure">
-        <div class="opener__mark" data-mark>
-          <svg viewBox={SYMBOL_VIEWBOX} fill="none" aria-hidden="true" focusable="false">
-            <g stroke-linecap="round" fill="none" stroke-width={ARC_STROKE}>
-              <path class="mark__arc mark__arc--human" d={ARC_PATH.human} stroke={LOGO_COLOURS.human} />
-              <path class="mark__arc mark__arc--system" d={ARC_PATH.system} stroke={LOGO_COLOURS.system} />
-            </g>
-            <path
-              class="mark__bar"
-              d={`M ${-BAR_HALF_LENGTH} 0 H ${BAR_HALF_LENGTH}`}
-              stroke={LOGO_COLOURS.bridge}
-              stroke-width={BAR_STROKE}
-              stroke-linecap="butt"
-            />
-            <circle class="mark__dot mark__dot--left" cx={-BAR_HALF_LENGTH} cy="0" r={DOT_RADIUS} fill={LOGO_COLOURS.bridge} />
-            <circle class="mark__dot mark__dot--right" cx={BAR_HALF_LENGTH} cy="0" r={DOT_RADIUS} fill={LOGO_COLOURS.bridge} />
-            <circle class="mark__travel" cx={-BAR_HALF_LENGTH} cy="0" r={BAR_STROKE / 2} fill={LOGO_COLOURS.human} />
-          </svg>
-        </div>
-        <figcaption class="opener__tagline">
-          <span class="opener__word opener__word--1">{word1}</span>
-          <span class="opener__word opener__word--2">{word2}</span>
-        </figcaption>
-      </figure>
-
-      <ul class="opener__list">
+      <div class="opener__hotspots" data-hotspots>
         {
           hotspots.map((spot) => (
-            <li class="opener__list-item">
-              <h2 class="opener__card-title">{spot.title}</h2>
-              <p class="opener__card-body">{spot.body}</p>
-              <a class="opener__card-link" href={spot.link.href}>{spot.link.label}</a>
-            </li>
+            <button
+              type="button"
+              class="hotspot"
+              data-anchor={spot.anchor}
+              aria-label={spot.title}
+              aria-expanded="false"
+              aria-controls={`opener-card-${spot.anchor}`}
+            >
+              <span class="hotspot__ring" aria-hidden="true" />
+            </button>
           ))
         }
-      </ul>
-    </div>
+      </div>
 
-    <div class="opener__hotspots" data-hotspots>
       {
         hotspots.map((spot) => (
-          <button
-            type="button"
-            class="hotspot"
-            data-anchor={spot.anchor}
-            aria-label={spot.title}
-            aria-expanded="false"
-            aria-controls={`opener-card-${spot.anchor}`}
-          >
-            <span class="hotspot__ring" aria-hidden="true" />
-          </button>
+          <div class="opener__card" id={`opener-card-${spot.anchor}`} data-card={spot.anchor} hidden>
+            <p class="opener__card-title">{spot.title}</p>
+            <p class="opener__card-body">{spot.body}</p>
+            <a class="opener__card-link" href={spot.link.href}>{spot.link.label}</a>
+          </div>
         ))
       }
     </div>
-
-    {
-      hotspots.map((spot) => (
-        <div class="opener__card" id={`opener-card-${spot.anchor}`} data-card={spot.anchor} hidden>
-          <p class="opener__card-title">{spot.title}</p>
-          <p class="opener__card-body">{spot.body}</p>
-          <a class="opener__card-link" href={spot.link.href}>{spot.link.label}</a>
-        </div>
-      ))
-    }
   </div>
+
+  {
+    !copyInStage && (
+      <div class="opener__after u-container u-container--wide">
+          <div class="opener__copy">
+            <h1 id="opener-heading" class="opener__headline">{headline}</h1>
+            <p class="opener__sub">{sub}</p>
+            <div class="opener__cta">
+              <Cta label={cta.label} href={cta.href} />
+            </div>
+          </div>
+          <ul class="opener__list">
+            {
+              hotspots.map((spot) => (
+                <li class="opener__list-item">
+                  <h2 class="opener__card-title">{spot.title}</h2>
+                  <p class="opener__card-body">{spot.body}</p>
+                  <a class="opener__card-link" href={spot.link.href}>{spot.link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+      </div>
+    )
+  }
 
   <noscript>
     <style is:inline>
-      .opener { height: auto !important; }
+      .opener__track { height: auto !important; }
       .opener__mark svg, .opener__word { visibility: visible !important; opacity: 1 !important; transform: none !important; }
     </style>
   </noscript>
@@ -468,7 +511,7 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
   /* ── Full layout, flat: the finished mark centred, the copy under it, hotspots as a list ───── */
 
   .opener[data-layout='full'] {
-    & .opener__grid {
+    & :is(.opener__grid, .opener__after) {
       grid-template-columns: none;
       justify-items: center;
       text-align: center;
@@ -496,6 +539,18 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
       text-align: start;
     }
 
+    /* Copy below the stage: the stage holds the mark alone and the copy follows straight under it. */
+    &[data-first-frame='false'] .opener__stage {
+      min-height: 0;
+      padding-block-end: 0;
+    }
+
+    & .opener__after {
+      display: grid;
+      gap: var(--space-12);
+      padding-block: var(--space-12) var(--space-16);
+    }
+
     /* The finished mark, not the draw. */
     & :is(.mark__arc, .mark__bar, .mark__dot, .mark__travel, .opener__word) {
       animation: none;
@@ -514,7 +569,9 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
 
   @media (hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
     .opener:not(.is-flat) {
-      height: 220vh;
+      & .opener__track {
+        height: 220vh;
+      }
 
       /* --opener-top is the header's measured height; the header wraps to two rows below 1024px. */
       & .opener__stage {
@@ -633,19 +690,40 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
       }
     }
 
-    /* Full layout: the mark centred on the stage, the copy bottom-centre. */
+    /* Full layout: the mark centred on the stage. */
     .opener[data-layout='full']:not(.is-flat) {
       & .opener__grid {
         grid-template-columns: none;
-        grid-template-rows: 1fr auto;
-        row-gap: var(--space-6);
         padding-block: var(--space-6) var(--space-10);
       }
 
       & .opener__figure {
-        /* About 48vh wide, never more than 60vw, and never so tall the copy cannot fit under it. */
-        --mark: min(48svh, 60vw, calc(100svh - var(--opener-top, var(--header-h)) - 22rem));
+        /* About half the stage height, never more than 60vw, with room for the tagline under it. */
+        --mark: min(52svh, 60vw, calc(100svh - var(--opener-top, var(--header-h)) - 12rem));
         align-self: center;
+      }
+
+      & .opener__card {
+        left: var(--gutter);
+        max-width: min(22rem, calc((100% - 52svh) / 2 - var(--gutter) - var(--space-4)));
+      }
+
+      /* The copy below the stage, reached as the stage releases at p = 1. */
+      & .opener__after {
+        padding-block: var(--space-8) var(--space-20);
+      }
+    }
+
+    /* firstFrame: the copy overlays the stage bottom-centre, the headline on screen from the start. */
+    .opener[data-layout='full'][data-first-frame='true']:not(.is-flat) {
+      & .opener__grid {
+        grid-template-rows: 1fr auto;
+        row-gap: var(--space-6);
+      }
+
+      & .opener__figure {
+        /* Never so tall the copy cannot fit under it. */
+        --mark: min(48svh, 60vw, calc(100svh - var(--opener-top, var(--header-h)) - 22rem));
       }
 
       & .opener__copy {
@@ -657,7 +735,7 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
         margin-block: var(--space-4) var(--space-6);
       }
 
-      /* Headline, sub-line and CTA arrive when the assembly completes (data-step 3). */
+      /* Smaller at first; full size with the sub-line and CTA when the assembly completes. */
       & :is(.opener__headline, .opener__sub, .opener__cta) {
         transition:
           opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -665,21 +743,15 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
           visibility 0s linear 0.7s;
       }
 
-      & :is(.opener__sub, .opener__cta) {
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(var(--space-4));
-      }
-
-      /* firstFrame: on screen from the start, smaller, at its final position. */
-      &[data-first-frame='true'] .opener__headline {
+      & .opener__headline {
         transform: scale(0.62);
         transform-origin: 50% 100%;
       }
 
-      &[data-first-frame='false'] .opener__headline {
+      & :is(.opener__sub, .opener__cta) {
         opacity: 0;
         visibility: hidden;
+        transform: translateY(var(--space-4));
       }
 
       &[data-step='3'] :is(.opener__headline, .opener__sub, .opener__cta) {
@@ -691,7 +763,6 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
 
       /* Bottom-left from the stage edge, sized to stay clear of the centred copy (up to 38rem). */
       & .opener__card {
-        left: var(--gutter);
         max-width: min(22rem, calc((100% - 38rem) / 2 - var(--gutter) - var(--space-4)));
       }
     }
@@ -715,7 +786,7 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
     .opener[data-layout='full']:not(.is-flat) .opener__card {
       top: var(--space-6);
       bottom: auto;
-      max-width: min(22rem, calc((100% - 48svh) / 2 - var(--gutter) - var(--space-4)));
+      max-width: min(22rem, calc((100% - 52svh) / 2 - var(--gutter) - var(--space-4)));
     }
   }
 
@@ -832,7 +903,7 @@ const config = JSON.stringify({ finish, density, solidAtEnd, glow, nodes, speed,
       .then(({ mountOpener }) => {
         mountOpener(
           {
-            section: root,
+            section: root.querySelector<HTMLElement>('[data-track]')!,
             stage,
             slot,
             copy: root.querySelector<HTMLElement>('.opener__copy')!,
