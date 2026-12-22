@@ -1,0 +1,4914 @@
+{
+ "note": "Demo data in the format the library returns. Replace each photo with an approved one: keep the ids, set demo.src to the image URL, and the rest comes from the library (get_image).",
+ "vocabulary": [
+  "club",
+  "shot_type",
+  "venue_area",
+  "theme",
+  "event_type",
+  "season",
+  "mood",
+  "pose",
+  "style",
+  "people",
+  "group_mix",
+  "age",
+  "skill_level",
+  "branding",
+  "partner_brands",
+  "visible_brands",
+  "composition",
+  "setting",
+  "lighting",
+  "quality",
+  "hero",
+  "rights",
+  "orientation",
+  "crop_fit",
+  "stage",
+  "child_present"
+ ],
+ "synonyms": {
+  "junior": [
+   "kids",
+   "children",
+   "child",
+   "juniors",
+   "youth",
+   "young"
+  ],
+  "older adult": [
+   "seniors",
+   "older",
+   "retired",
+   "over 60s"
+  ],
+  "night": [
+   "dusk",
+   "evening",
+   "dark",
+   "lights"
+  ],
+  "golden hour": [
+   "sunset",
+   "late sun",
+   "dusk"
+  ],
+  "day": [
+   "daylight",
+   "daytime"
+  ],
+  "no people": [
+   "empty",
+   "nobody",
+   "unoccupied",
+   "quiet"
+  ],
+  "small group": [
+   "group",
+   "friends",
+   "three",
+   "four",
+   "players"
+  ],
+  "large group": [
+   "crowd",
+   "team",
+   "everyone",
+   "group"
+  ],
+  "laughing": [
+   "smiling",
+   "fun",
+   "happy",
+   "joking"
+  ],
+  "celebrating": [
+   "winners",
+   "trophy",
+   "celebration",
+   "confetti"
+  ],
+  "high energy": [
+   "action",
+   "fast",
+   "smash",
+   "volley",
+   "dynamic"
+  ],
+  "terrace": [
+   "outside seating",
+   "patio",
+   "balcony"
+  ],
+  "court": [
+   "courts",
+   "on court",
+   "match",
+   "game"
+  ],
+  "bar": [
+   "drinks",
+   "beer",
+   "pub"
+  ],
+  "cafe": [
+   "coffee",
+   "food",
+   "breakfast"
+  ],
+  "partner branding visible": [
+   "sponsor",
+   "sponsors",
+   "sponsorship",
+   "branding",
+   "logo",
+   "brand"
+  ],
+  "pure padel logo visible": [
+   "logo",
+   "club branding",
+   "signage"
+  ],
+  "hero": [
+   "best",
+   "headline",
+   "cover",
+   "banner",
+   "lead image"
+  ],
+  "cleared": [
+   "approved",
+   "usable",
+   "rights cleared"
+  ],
+  "winter": [
+   "frost",
+   "frosty",
+   "cold",
+   "ice",
+   "icy"
+  ],
+  "summer": [
+   "sunny",
+   "warm"
+  ],
+  "drone": [
+   "aerial",
+   "from the air",
+   "overhead"
+  ],
+  "headshot": [
+   "portrait",
+   "face",
+   "profile photo"
+  ],
+  "kit": [
+   "racket",
+   "rackets",
+   "equipment",
+   "gear",
+   "balls"
+  ],
+  "construction": [
+   "build",
+   "site",
+   "steel",
+   "cranes"
+  ],
+  "corporate": [
+   "company",
+   "business",
+   "work event",
+   "colleagues"
+  ],
+  "coaching": [
+   "coach",
+   "lesson",
+   "academy",
+   "training"
+  ],
+  "landscape": [
+   "wide",
+   "horizontal"
+  ],
+  "portrait": [
+   "tall",
+   "vertical"
+  ]
+ },
+ "photos": [
+  {
+   "id": 1,
+   "description": "Empty terrace at dusk, string lights on, the courts glowing blue behind the glass, no people.",
+   "tags": {
+    "season": [
+     "summer"
+    ],
+    "shot_type": [
+     "venue detail"
+    ],
+    "venue_area": [
+     "terrace"
+    ],
+    "theme": [
+     "social"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "outdoor"
+    ],
+    "lighting": [
+     "night"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "york"
+    ],
+    "hero": [
+     "web"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "york"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "venue detail"
+     ],
+     "venue_area": [
+      "terrace"
+     ],
+     "theme": [
+      "social"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "outdoor"
+     ],
+     "lighting": [
+      "night"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {
+     "hero": [
+      "web"
+     ]
+    },
+    "file": {
+     "season": [
+      "summer"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 3
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2026-06-14",
+   "taken_date_from": "exif",
+   "duplicate_count": 3,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.08,
+    "y": 0.22,
+    "w": 0.84,
+    "h": 0.62
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.52
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 433,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC03596-HDR.jpg",
+    "folder": "Clubs Live/York/Assets/Images/Terrace (Pro)",
+    "caption": "terrace at dusk",
+    "placeholder": {
+     "from": "#1a2440",
+     "to": "#5a4a6a"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "description": "Wide shot of the terrace in late afternoon sun, tables set, a few members chatting, club signage above the doors.",
+   "tags": {
+    "season": [
+     "summer"
+    ],
+    "shot_type": [
+     "venue wide"
+    ],
+    "venue_area": [
+     "terrace"
+    ],
+    "theme": [
+     "social"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "small group"
+    ],
+    "setting": [
+     "outdoor"
+    ],
+    "lighting": [
+     "golden hour"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "branding": [
+     "pure padel logo visible"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "york"
+    ],
+    "hero": [
+     "web"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "york"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "venue wide"
+     ],
+     "venue_area": [
+      "terrace"
+     ],
+     "theme": [
+      "social"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "small group"
+     ],
+     "setting": [
+      "outdoor"
+     ],
+     "lighting": [
+      "golden hour"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "branding": [
+      "pure padel logo visible"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {
+     "hero": [
+      "web"
+     ]
+    },
+    "file": {
+     "season": [
+      "summer"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2026-06-14",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.05,
+    "y": 0.3,
+    "w": 0.9,
+    "h": 0.55
+   },
+   "focal_point": {
+    "x": 0.52,
+    "y": 0.56
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 613,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "IMG_7169.JPG",
+    "folder": "Clubs Live/York/Assets/Images/Terrace (Pro)",
+    "caption": "terrace, late sun",
+    "placeholder": {
+     "from": "#3a2a1c",
+     "to": "#7a5230"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "description": "Three men shake hands and laugh at the net on a blue indoor court, one holding a racket and a ball, sponsor branding on the net band.",
+   "tags": {
+    "season": [
+     "autumn"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "corporate",
+     "social"
+    ],
+    "mood": [
+     "laughing",
+     "relaxed"
+    ],
+    "people": [
+     "small group"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "branding": [
+     "partner branding visible"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "stockport"
+    ],
+    "event_type": [
+     "corporate event"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "stockport"
+     ],
+     "event_type": [
+      "corporate event"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "corporate",
+      "social"
+     ],
+     "mood": [
+      "laughing",
+      "relaxed"
+     ],
+     "people": [
+      "small group"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "branding": [
+      "partner branding visible"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "autumn"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2025-09-03",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 4000,
+   "height": 2668,
+   "subject_box": {
+    "x": 0.03,
+    "y": 0.15,
+    "w": 0.94,
+    "h": 0.8
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1250,
+     "y": 0,
+     "w": 1501,
+     "h": 2668,
+     "fits": false
+    },
+    "4:5": {
+     "x": 933,
+     "y": 0,
+     "w": 2134,
+     "h": 2668,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1000,
+     "y": 0,
+     "w": 2001,
+     "h": 2668,
+     "fits": false
+    },
+    "1:1": {
+     "x": 666,
+     "y": 0,
+     "w": 2668,
+     "h": 2668,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 342,
+     "w": 4000,
+     "h": 2250,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 1,
+     "w": 4000,
+     "h": 2667,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "35MM5503.jpg",
+    "folder": "Clubs Live/Stockport/Corporate Events/Action shots",
+    "caption": "handshake at the net",
+    "placeholder": {
+     "from": "#0e2a3f",
+     "to": "#17587a"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "description": "Seven adults chat and laugh around the net on an outdoor court at a launch night, most holding rackets, two in orange tops.",
+   "tags": {
+    "season": [
+     "summer"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "social",
+     "coaching"
+    ],
+    "mood": [
+     "laughing",
+     "relaxed"
+    ],
+    "people": [
+     "large group"
+    ],
+    "setting": [
+     "outdoor"
+    ],
+    "lighting": [
+     "day"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "branding": [
+     "pure padel logo visible"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "solihull"
+    ],
+    "event_type": [
+     "launch night"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "solihull"
+     ],
+     "event_type": [
+      "launch night"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "social",
+      "coaching"
+     ],
+     "mood": [
+      "laughing",
+      "relaxed"
+     ],
+     "people": [
+      "large group"
+     ],
+     "setting": [
+      "outdoor"
+     ],
+     "lighting": [
+      "day"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "branding": [
+      "pure padel logo visible"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "summer"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-06-11",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 8192,
+   "height": 5461,
+   "subject_box": {
+    "x": 0.19,
+    "y": 0.32,
+    "w": 0.58,
+    "h": 0.62
+   },
+   "focal_point": {
+    "x": 0.48,
+    "y": 0.63
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 2396,
+     "y": 0,
+     "w": 3072,
+     "h": 5461,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1748,
+     "y": 0,
+     "w": 4369,
+     "h": 5461,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1884,
+     "y": 0,
+     "w": 4096,
+     "h": 5461,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1202,
+     "y": 0,
+     "w": 5461,
+     "h": 5461,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 853,
+     "w": 8192,
+     "h": 4608,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 8192,
+     "h": 5461,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "ALPH6431.jpg",
+    "folder": "Clubs Live/Solihull/Assets/Images/Launch Party (Pro)",
+    "caption": "launch night, at the net",
+    "placeholder": {
+     "from": "#1c3a2c",
+     "to": "#3f7a52"
+    }
+   }
+  },
+  {
+   "id": 5,
+   "description": "Junior academy session: a coach feeds balls to four children at the net on an indoor court.",
+   "tags": {
+    "season": [
+     "spring"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "coaching"
+    ],
+    "mood": [
+     "focused"
+    ],
+    "people": [
+     "small group"
+    ],
+    "age": [
+     "junior"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "portrait"
+    ],
+    "child_present": [
+     "true"
+    ],
+    "club": [
+     "manchester"
+    ],
+    "event_type": [
+     "academy session"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "manchester"
+     ],
+     "event_type": [
+      "academy session"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "coaching"
+     ],
+     "mood": [
+      "focused"
+     ],
+     "people": [
+      "small group"
+     ],
+     "age": [
+      "junior"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "portrait"
+     ],
+     "child_present": [
+      "possible"
+     ]
+    },
+    "human": {
+     "child_present": [
+      "true"
+     ]
+    },
+    "file": {
+     "season": [
+      "spring"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "9:16",
+      "4:5",
+      "3:4"
+     ],
+     "duplicate_count": 4
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-03-22",
+   "taken_date_from": "exif",
+   "duplicate_count": 4,
+   "width": 4000,
+   "height": 6000,
+   "subject_box": {
+    "x": 0.12,
+    "y": 0.2,
+    "w": 0.76,
+    "h": 0.7
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 313,
+     "y": 0,
+     "w": 3375,
+     "h": 6000,
+     "fits": true
+    },
+    "4:5": {
+     "x": 0,
+     "y": 800,
+     "w": 4000,
+     "h": 5000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 0,
+     "y": 634,
+     "w": 4000,
+     "h": 5333,
+     "fits": true
+    },
+    "1:1": {
+     "x": 0,
+     "y": 1300,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 2175,
+     "w": 4000,
+     "h": 2250,
+     "fits": false
+    },
+    "3:2": {
+     "x": 0,
+     "y": 1967,
+     "w": 4000,
+     "h": 2667,
+     "fits": false
+    }
+   },
+   "crop_fits": [
+    "9:16",
+    "4:5",
+    "3:4"
+   ],
+   "demo": {
+    "file": "DSC01122.jpg",
+    "folder": "Clubs Live/Manchester/Academy/Juniors",
+    "caption": "junior academy",
+    "placeholder": {
+     "from": "#0e2a3f",
+     "to": "#17587a"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "description": "Rackets on the pro shop wall with price tags, two brands of racket and a row of balls on the shelf below.",
+   "tags": {
+    "season": [
+     "autumn"
+    ],
+    "shot_type": [
+     "product"
+    ],
+    "venue_area": [
+     "pro shop"
+    ],
+    "theme": [
+     "kit"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "branding": [
+     "partner branding visible"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "portrait"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "alderley_park"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "alderley_park"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "product"
+     ],
+     "venue_area": [
+      "pro shop"
+     ],
+     "theme": [
+      "kit"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "branding": [
+      "partner branding visible"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "portrait"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "autumn"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "9:16",
+      "4:5",
+      "3:4"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2025-10-02",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 4000,
+   "height": 6000,
+   "subject_box": {
+    "x": 0.1,
+    "y": 0.1,
+    "w": 0.8,
+    "h": 0.8
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 313,
+     "y": 0,
+     "w": 3375,
+     "h": 6000,
+     "fits": true
+    },
+    "4:5": {
+     "x": 0,
+     "y": 500,
+     "w": 4000,
+     "h": 5000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 0,
+     "y": 334,
+     "w": 4000,
+     "h": 5333,
+     "fits": true
+    },
+    "1:1": {
+     "x": 0,
+     "y": 1000,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 1875,
+     "w": 4000,
+     "h": 2250,
+     "fits": false
+    },
+    "3:2": {
+     "x": 0,
+     "y": 1667,
+     "w": 4000,
+     "h": 2667,
+     "fits": false
+    }
+   },
+   "crop_fits": [
+    "9:16",
+    "4:5",
+    "3:4"
+   ],
+   "demo": {
+    "file": "_MG_0042.jpg",
+    "folder": "Clubs Live/Alderley Park/Pro Shop",
+    "caption": "rackets on the wall",
+    "placeholder": {
+     "from": "#26262b",
+     "to": "#4a4a55"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "description": "Drone view of the Nottingham site at golden hour, six courts, the car park and the city skyline beyond.",
+   "tags": {
+    "season": [
+     "autumn"
+    ],
+    "shot_type": [
+     "drone",
+     "venue wide"
+    ],
+    "venue_area": [
+     "court",
+     "parking"
+    ],
+    "theme": [
+     "community"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "outdoor"
+    ],
+    "lighting": [
+     "golden hour"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "nottingham"
+    ],
+    "hero": [
+     "web"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "nottingham"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "drone",
+      "venue wide"
+     ],
+     "venue_area": [
+      "court",
+      "parking"
+     ],
+     "theme": [
+      "community"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "outdoor"
+     ],
+     "lighting": [
+      "golden hour"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {
+     "hero": [
+      "web"
+     ]
+    },
+    "file": {
+     "season": [
+      "autumn"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2025-09-28",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 8000,
+   "height": 4500,
+   "subject_box": {
+    "x": 0.15,
+    "y": 0.25,
+    "w": 0.7,
+    "h": 0.5
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 2735,
+     "y": 0,
+     "w": 2531,
+     "h": 4500,
+     "fits": false
+    },
+    "4:5": {
+     "x": 2200,
+     "y": 0,
+     "w": 3600,
+     "h": 4500,
+     "fits": false
+    },
+    "3:4": {
+     "x": 2313,
+     "y": 0,
+     "w": 3375,
+     "h": 4500,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1750,
+     "y": 0,
+     "w": 4500,
+     "h": 4500,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 0,
+     "w": 8000,
+     "h": 4500,
+     "fits": true
+    },
+    "3:2": {
+     "x": 625,
+     "y": 0,
+     "w": 6750,
+     "h": 4500,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DJI_0417.jpg",
+    "folder": "Clubs Live/Nottingham/Drone",
+    "caption": "site from the air",
+    "placeholder": {
+     "from": "#1a2440",
+     "to": "#5a4a6a"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "description": "Ribbon cut at the Lightwater launch night, two staff and a local councillor, a crowd behind in reception.",
+   "tags": {
+    "season": [
+     "winter"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "reception"
+    ],
+    "theme": [
+     "community"
+    ],
+    "mood": [
+     "celebrating"
+    ],
+    "people": [
+     "large group",
+     "staff"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "lightwater"
+    ],
+    "event_type": [
+     "launch night"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "lightwater"
+     ],
+     "event_type": [
+      "launch night"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "reception"
+     ],
+     "theme": [
+      "community"
+     ],
+     "mood": [
+      "celebrating"
+     ],
+     "people": [
+      "large group",
+      "staff"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "winter"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "4:5",
+      "3:4",
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 2
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-01-17",
+   "taken_date_from": "exif",
+   "duplicate_count": 2,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.25,
+    "y": 0.15,
+    "w": 0.5,
+    "h": 0.75
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": true
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 413,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "4:5",
+    "3:4",
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC_8820.jpg",
+    "folder": "Clubs Live/Lightwater/Launch",
+    "caption": "ribbon cut",
+    "placeholder": {
+     "from": "#1f2a33",
+     "to": "#4a6373"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "description": "Bar counter with taps and sponsor beer branding, a bartender pouring, warm light.",
+   "tags": {
+    "season": [
+     "winter"
+    ],
+    "shot_type": [
+     "venue detail"
+    ],
+    "venue_area": [
+     "bar"
+    ],
+    "theme": [
+     "food and drink"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "single",
+     "staff"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "branding": [
+     "partner branding visible"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "portrait"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "croydon"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "croydon"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "venue detail"
+     ],
+     "venue_area": [
+      "bar"
+     ],
+     "theme": [
+      "food and drink"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "single",
+      "staff"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "branding": [
+      "partner branding visible"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "portrait"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "winter"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "9:16",
+      "4:5",
+      "3:4"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-02-06",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 4000,
+   "height": 6000,
+   "subject_box": {
+    "x": 0.2,
+    "y": 0.15,
+    "w": 0.6,
+    "h": 0.7
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 313,
+     "y": 0,
+     "w": 3375,
+     "h": 6000,
+     "fits": true
+    },
+    "4:5": {
+     "x": 0,
+     "y": 500,
+     "w": 4000,
+     "h": 5000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 0,
+     "y": 334,
+     "w": 4000,
+     "h": 5333,
+     "fits": true
+    },
+    "1:1": {
+     "x": 0,
+     "y": 1000,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 1875,
+     "w": 4000,
+     "h": 2250,
+     "fits": false
+    },
+    "3:2": {
+     "x": 0,
+     "y": 1667,
+     "w": 4000,
+     "h": 2667,
+     "fits": false
+    }
+   },
+   "crop_fits": [
+    "9:16",
+    "4:5",
+    "3:4"
+   ],
+   "demo": {
+    "file": "IMG_2201.JPG",
+    "folder": "Clubs Live/Croydon/Bar",
+    "caption": "pouring at the bar",
+    "placeholder": {
+     "from": "#3a2a1c",
+     "to": "#7a5230"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "description": "Mixed doubles point at the net, a woman stretching for a volley, a crowd watching through the glass.",
+   "tags": {
+    "season": [
+     "spring"
+    ],
+    "shot_type": [
+     "action"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "competitive"
+    ],
+    "mood": [
+     "high energy"
+    ],
+    "people": [
+     "small group"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "darlington"
+    ],
+    "event_type": [
+     "tournament"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "darlington"
+     ],
+     "event_type": [
+      "tournament"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "action"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "competitive"
+     ],
+     "mood": [
+      "high energy"
+     ],
+     "people": [
+      "small group"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "spring"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "1:1",
+      "3:2"
+     ],
+     "duplicate_count": 6
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2026-04-12",
+   "taken_date_from": "exif",
+   "duplicate_count": 6,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.2,
+    "y": 0.1,
+    "w": 0.55,
+    "h": 0.85
+   },
+   "focal_point": {
+    "x": 0.45,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1725,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1250,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1350,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 850,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 413,
+     "w": 6000,
+     "h": 3375,
+     "fits": false
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "1:1",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC07734.jpg",
+    "folder": "Clubs Live/Darlington/Tournament",
+    "caption": "volley at the net",
+    "placeholder": {
+     "from": "#0e2a3f",
+     "to": "#17587a"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "description": "Winners hold the trophy on court in front of a sponsor backdrop, confetti in the air.",
+   "tags": {
+    "season": [
+     "spring"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "competitive",
+     "sponsor activation"
+    ],
+    "mood": [
+     "celebrating"
+    ],
+    "people": [
+     "small group"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "branding": [
+     "partner branding visible"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "darlington"
+    ],
+    "event_type": [
+     "tournament"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "darlington"
+     ],
+     "event_type": [
+      "tournament"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "competitive",
+      "sponsor activation"
+     ],
+     "mood": [
+      "celebrating"
+     ],
+     "people": [
+      "small group"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "branding": [
+      "partner branding visible"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "spring"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-04-12",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.22,
+    "y": 0.12,
+    "w": 0.56,
+    "h": 0.8
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 393,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC07790.jpg",
+    "folder": "Clubs Live/Darlington/Tournament",
+    "caption": "trophy on court",
+    "placeholder": {
+     "from": "#0e2a3f",
+     "to": "#17587a"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "description": "Business lounge with laptops open, four colleagues at a long table, the courts visible through the glass.",
+   "tags": {
+    "season": [
+     "autumn"
+    ],
+    "shot_type": [
+     "lifestyle"
+    ],
+    "venue_area": [
+     "business lounge"
+    ],
+    "theme": [
+     "corporate"
+    ],
+    "mood": [
+     "focused"
+    ],
+    "people": [
+     "small group"
+    ],
+    "group_mix": [
+     "colleagues"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "day"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "manchester"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "manchester"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "lifestyle"
+     ],
+     "venue_area": [
+      "business lounge"
+     ],
+     "theme": [
+      "corporate"
+     ],
+     "mood": [
+      "focused"
+     ],
+     "people": [
+      "small group"
+     ],
+     "group_mix": [
+      "colleagues"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "day"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "autumn"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2025-11-05",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.1,
+    "y": 0.25,
+    "w": 0.8,
+    "h": 0.6
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 513,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "IMG_5500.JPG",
+    "folder": "Clubs Live/Manchester/Business Lounge",
+    "caption": "laptops in the lounge",
+    "placeholder": {
+     "from": "#1f2a33",
+     "to": "#4a6373"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "description": "Flat white and a croissant on a cafe table, a racket leaning against the chair.",
+   "tags": {
+    "season": [
+     "spring"
+    ],
+    "shot_type": [
+     "product"
+    ],
+    "venue_area": [
+     "cafe"
+    ],
+    "theme": [
+     "food and drink"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "day"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "square"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "stockport"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "stockport"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "product"
+     ],
+     "venue_area": [
+      "cafe"
+     ],
+     "theme": [
+      "food and drink"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "day"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "square"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "spring"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "4:5",
+      "3:4",
+      "1:1",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2026-05-02",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 5000,
+   "height": 5000,
+   "subject_box": {
+    "x": 0.15,
+    "y": 0.2,
+    "w": 0.7,
+    "h": 0.6
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1094,
+     "y": 0,
+     "w": 2813,
+     "h": 5000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 500,
+     "y": 0,
+     "w": 4000,
+     "h": 5000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 625,
+     "y": 0,
+     "w": 3750,
+     "h": 5000,
+     "fits": true
+    },
+    "1:1": {
+     "x": 0,
+     "y": 0,
+     "w": 5000,
+     "h": 5000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 1094,
+     "w": 5000,
+     "h": 2813,
+     "fits": false
+    },
+    "3:2": {
+     "x": 0,
+     "y": 834,
+     "w": 5000,
+     "h": 3333,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "4:5",
+    "3:4",
+    "1:1",
+    "3:2"
+   ],
+   "demo": {
+    "file": "P1040991.JPG",
+    "folder": "Clubs Live/Stockport/Cafe",
+    "caption": "coffee and a croissant",
+    "placeholder": {
+     "from": "#3a2a1c",
+     "to": "#7a5230"
+    }
+   }
+  },
+  {
+   "id": 14,
+   "description": "Court frames going up on the North Leeds site, cranes and bare steel, pre-launch.",
+   "tags": {
+    "season": [
+     "winter"
+    ],
+    "shot_type": [
+     "exterior",
+     "venue wide"
+    ],
+    "theme": [
+     "community"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "outdoor"
+    ],
+    "lighting": [
+     "day"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "north_leeds"
+    ],
+    "stage": [
+     "construction"
+    ],
+    "rights": [
+     "internal only"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "north_leeds"
+     ],
+     "stage": [
+      "construction"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "exterior",
+      "venue wide"
+     ],
+     "theme": [
+      "community"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "outdoor"
+     ],
+     "lighting": [
+      "day"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {
+     "rights": [
+      "internal only"
+     ]
+    },
+    "file": {
+     "season": [
+      "winter"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "9:16",
+      "4:5",
+      "3:4",
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "internal only",
+   "taken_date": "2026-01-30",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": null,
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": true
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": true
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 313,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "9:16",
+    "4:5",
+    "3:4",
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC02210.jpg",
+    "folder": "Clubs Live/North Leeds/Construction",
+    "caption": "steel going up",
+    "placeholder": {
+     "from": "#2a2b2d",
+     "to": "#5c5f63"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "description": "Head coach portrait against the black back wall, the club logo over the shoulder.",
+   "tags": {
+    "season": [
+     "autumn"
+    ],
+    "shot_type": [
+     "headshot"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "coaching"
+    ],
+    "mood": [
+     "focused"
+    ],
+    "people": [
+     "single",
+     "staff"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "branding": [
+     "pure padel logo visible"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "portrait"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "manchester"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "manchester"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "headshot"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "coaching"
+     ],
+     "mood": [
+      "focused"
+     ],
+     "people": [
+      "single",
+      "staff"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "branding": [
+      "pure padel logo visible"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "portrait"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "autumn"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "9:16",
+      "4:5",
+      "3:4",
+      "1:1"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2025-10-14",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 4000,
+   "height": 6000,
+   "subject_box": {
+    "x": 0.25,
+    "y": 0.1,
+    "w": 0.5,
+    "h": 0.6
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.35
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 313,
+     "y": 0,
+     "w": 3375,
+     "h": 6000,
+     "fits": true
+    },
+    "4:5": {
+     "x": 0,
+     "y": 0,
+     "w": 4000,
+     "h": 5000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 0,
+     "y": 0,
+     "w": 4000,
+     "h": 5333,
+     "fits": true
+    },
+    "1:1": {
+     "x": 0,
+     "y": 400,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 1275,
+     "w": 4000,
+     "h": 2250,
+     "fits": false
+    },
+    "3:2": {
+     "x": 0,
+     "y": 1067,
+     "w": 4000,
+     "h": 2667,
+     "fits": false
+    }
+   },
+   "crop_fits": [
+    "9:16",
+    "4:5",
+    "3:4",
+    "1:1"
+   ],
+   "demo": {
+    "file": "DSC03001.jpg",
+    "folder": "Clubs Live/Manchester/Headshots",
+    "caption": "head coach",
+    "placeholder": {
+     "from": "#161616",
+     "to": "#3a3a3a"
+    }
+   }
+  },
+  {
+   "id": 16,
+   "description": "Social mixer: two couples laughing on the viewing area sofas, drinks in hand.",
+   "tags": {
+    "season": [
+     "summer"
+    ],
+    "shot_type": [
+     "lifestyle"
+    ],
+    "venue_area": [
+     "viewing area"
+    ],
+    "theme": [
+     "social"
+    ],
+    "mood": [
+     "laughing"
+    ],
+    "people": [
+     "small group"
+    ],
+    "group_mix": [
+     "friends"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "solihull"
+    ],
+    "event_type": [
+     "social mixer"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "solihull"
+     ],
+     "event_type": [
+      "social mixer"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "lifestyle"
+     ],
+     "venue_area": [
+      "viewing area"
+     ],
+     "theme": [
+      "social"
+     ],
+     "mood": [
+      "laughing"
+     ],
+     "people": [
+      "small group"
+     ],
+     "group_mix": [
+      "friends"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "summer"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-07-19",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.1,
+    "y": 0.2,
+    "w": 0.8,
+    "h": 0.65
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 413,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "IMG_8832.JPG",
+    "folder": "Clubs Live/Solihull/Social Mixer",
+    "caption": "sofas, drinks, laughing",
+    "placeholder": {
+     "from": "#1f2a33",
+     "to": "#4a6373"
+    }
+   }
+  },
+  {
+   "id": 17,
+   "description": "Frost on the outdoor courts at Alderley Park, early morning, nets still up, nobody about.",
+   "tags": {
+    "season": [
+     "winter"
+    ],
+    "shot_type": [
+     "venue wide"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "community"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "outdoor"
+    ],
+    "lighting": [
+     "day"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "alderley_park"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "alderley_park"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "venue wide"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "community"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "outdoor"
+     ],
+     "lighting": [
+      "day"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "winter"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "9:16",
+      "4:5",
+      "3:4",
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2026-01-08",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": null,
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": true
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": true
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 513,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "9:16",
+    "4:5",
+    "3:4",
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC09120.jpg",
+    "folder": "Clubs Live/Alderley Park/Winter",
+    "caption": "frost on the courts",
+    "placeholder": {
+     "from": "#243846",
+     "to": "#7f9aa8"
+    }
+   }
+  },
+  {
+   "id": 18,
+   "description": "Corporate team in matching branded t-shirts posing on court, a trophy in front.",
+   "tags": {
+    "season": [
+     "autumn"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "corporate"
+    ],
+    "mood": [
+     "celebrating"
+    ],
+    "people": [
+     "large group"
+    ],
+    "group_mix": [
+     "colleagues"
+    ],
+    "pose": [
+     "posed"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "stockport"
+    ],
+    "event_type": [
+     "corporate event"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "stockport"
+     ],
+     "event_type": [
+      "corporate event"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "corporate"
+     ],
+     "mood": [
+      "celebrating"
+     ],
+     "people": [
+      "large group"
+     ],
+     "group_mix": [
+      "colleagues"
+     ],
+     "pose": [
+      "posed"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "autumn"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2025-09-03",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.08,
+    "y": 0.15,
+    "w": 0.84,
+    "h": 0.75
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 413,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "35MM6002.jpg",
+    "folder": "Clubs Live/Stockport/Corporate Events/Team photos",
+    "caption": "team in matching shirts",
+    "placeholder": {
+     "from": "#0e2a3f",
+     "to": "#17587a"
+    }
+   }
+  },
+  {
+   "id": 19,
+   "description": "Close-up of a racket face and a ball on the blue court surface, shallow focus.",
+   "tags": {
+    "season": [
+     "spring"
+    ],
+    "shot_type": [
+     "product"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "kit"
+    ],
+    "mood": [
+     "focused"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "style": [
+     "close-up"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "square"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "manchester"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "manchester"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "product"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "kit"
+     ],
+     "mood": [
+      "focused"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "style": [
+      "close-up"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "square"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "spring"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "4:5",
+      "3:4",
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2026-04-03",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 5000,
+   "height": 5000,
+   "subject_box": {
+    "x": 0.2,
+    "y": 0.25,
+    "w": 0.6,
+    "h": 0.55
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1094,
+     "y": 0,
+     "w": 2813,
+     "h": 5000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 500,
+     "y": 0,
+     "w": 4000,
+     "h": 5000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 625,
+     "y": 0,
+     "w": 3750,
+     "h": 5000,
+     "fits": true
+    },
+    "1:1": {
+     "x": 0,
+     "y": 0,
+     "w": 5000,
+     "h": 5000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 1219,
+     "w": 5000,
+     "h": 2813,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 959,
+     "w": 5000,
+     "h": 3333,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "4:5",
+    "3:4",
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC04455.jpg",
+    "folder": "Clubs Live/Manchester/Kit",
+    "caption": "racket and ball",
+    "placeholder": {
+     "from": "#0e2a3f",
+     "to": "#17587a"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "description": "Illuminated club sign on the Nottingham exterior at night, wet car park reflecting it.",
+   "tags": {
+    "season": [
+     "autumn"
+    ],
+    "shot_type": [
+     "signage",
+     "exterior"
+    ],
+    "theme": [
+     "community"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "outdoor"
+    ],
+    "lighting": [
+     "night"
+    ],
+    "branding": [
+     "pure padel logo visible"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "nottingham"
+    ],
+    "hero": [
+     "web"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "nottingham"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "signage",
+      "exterior"
+     ],
+     "theme": [
+      "community"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "outdoor"
+     ],
+     "lighting": [
+      "night"
+     ],
+     "branding": [
+      "pure padel logo visible"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {
+     "hero": [
+      "web"
+     ]
+    },
+    "file": {
+     "season": [
+      "autumn"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2025-11-20",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.2,
+    "y": 0.2,
+    "w": 0.6,
+    "h": 0.4
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "IMG_0099.JPG",
+    "folder": "Clubs Live/Nottingham/Signage",
+    "caption": "sign at night",
+    "placeholder": {
+     "from": "#0a0f1c",
+     "to": "#213052"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "description": "A coaching group of six older adults listening to the coach on the outdoor courts.",
+   "tags": {
+    "season": [
+     "spring"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "coaching",
+     "wellness"
+    ],
+    "mood": [
+     "focused"
+    ],
+    "people": [
+     "small group"
+    ],
+    "age": [
+     "older adult"
+    ],
+    "setting": [
+     "outdoor"
+    ],
+    "lighting": [
+     "day"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "lightwater"
+    ],
+    "event_type": [
+     "academy session"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "lightwater"
+     ],
+     "event_type": [
+      "academy session"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "coaching",
+      "wellness"
+     ],
+     "mood": [
+      "focused"
+     ],
+     "people": [
+      "small group"
+     ],
+     "age": [
+      "adult"
+     ],
+     "setting": [
+      "outdoor"
+     ],
+     "lighting": [
+      "day"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {
+     "age": [
+      "older adult"
+     ]
+    },
+    "file": {
+     "season": [
+      "spring"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-05-16",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.1,
+    "y": 0.2,
+    "w": 0.8,
+    "h": 0.7
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 513,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC06611.jpg",
+    "folder": "Clubs Live/Lightwater/Academy",
+    "caption": "coaching group, outdoors",
+    "placeholder": {
+     "from": "#1c3a2c",
+     "to": "#3f7a52"
+    }
+   }
+  },
+  {
+   "id": 22,
+   "description": "Smash at the net, the player airborne, the ball blurred, a moody grade.",
+   "tags": {
+    "season": [
+     "summer"
+    ],
+    "shot_type": [
+     "action"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "competitive"
+    ],
+    "mood": [
+     "high energy"
+    ],
+    "people": [
+     "single"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "style": [
+     "moody",
+     "cinematic"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "portrait"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "solihull"
+    ],
+    "hero": [
+     "social"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "solihull"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "action"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "competitive"
+     ],
+     "mood": [
+      "high energy"
+     ],
+     "people": [
+      "single"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "style": [
+      "moody",
+      "cinematic"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "portrait"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {
+     "hero": [
+      "social"
+     ]
+    },
+    "file": {
+     "season": [
+      "summer"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "9:16",
+      "4:5",
+      "3:4"
+     ],
+     "duplicate_count": 2
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2026-08-02",
+   "taken_date_from": "exif",
+   "duplicate_count": 2,
+   "width": 4000,
+   "height": 6000,
+   "subject_box": {
+    "x": 0.15,
+    "y": 0.1,
+    "w": 0.7,
+    "h": 0.75
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 313,
+     "y": 0,
+     "w": 3375,
+     "h": 6000,
+     "fits": true
+    },
+    "4:5": {
+     "x": 0,
+     "y": 350,
+     "w": 4000,
+     "h": 5000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 0,
+     "y": 184,
+     "w": 4000,
+     "h": 5333,
+     "fits": true
+    },
+    "1:1": {
+     "x": 0,
+     "y": 850,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 1725,
+     "w": 4000,
+     "h": 2250,
+     "fits": false
+    },
+    "3:2": {
+     "x": 0,
+     "y": 1517,
+     "w": 4000,
+     "h": 2667,
+     "fits": false
+    }
+   },
+   "crop_fits": [
+    "9:16",
+    "4:5",
+    "3:4"
+   ],
+   "demo": {
+    "file": "DSC05230.jpg",
+    "folder": "Clubs Live/Solihull/Action",
+    "caption": "smash, airborne",
+    "placeholder": {
+     "from": "#0a0f1c",
+     "to": "#213052"
+    }
+   }
+  },
+  {
+   "id": 23,
+   "description": "Reception desk with the booking screen, a staff member greeting a member who is checking in.",
+   "tags": {
+    "season": [
+     "winter"
+    ],
+    "shot_type": [
+     "lifestyle"
+    ],
+    "venue_area": [
+     "reception"
+    ],
+    "theme": [
+     "community"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "couple",
+     "staff"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "croydon"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "croydon"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "lifestyle"
+     ],
+     "venue_area": [
+      "reception"
+     ],
+     "theme": [
+      "community"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "couple",
+      "staff"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "winter"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-02-06",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.2,
+    "y": 0.15,
+    "w": 0.6,
+    "h": 0.75
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 413,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "P1050120.JPG",
+    "folder": "Clubs Live/Croydon/Reception",
+    "caption": "welcome at reception",
+    "placeholder": {
+     "from": "#1f2a33",
+     "to": "#4a6373"
+    }
+   }
+  },
+  {
+   "id": 24,
+   "description": "Changing rooms, lockers and showers, empty, daylight from a high window.",
+   "tags": {
+    "season": [
+     "summer"
+    ],
+    "shot_type": [
+     "venue detail"
+    ],
+    "venue_area": [
+     "changing rooms"
+    ],
+    "theme": [
+     "community"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "no people"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "day"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "portrait"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "york"
+    ],
+    "rights": [
+     "cleared"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "york"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "venue detail"
+     ],
+     "venue_area": [
+      "changing rooms"
+     ],
+     "theme": [
+      "community"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "no people"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "day"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "portrait"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "summer"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "9:16",
+      "4:5",
+      "3:4",
+      "1:1",
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "cleared",
+   "taken_date": "2026-06-14",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 4000,
+   "height": 6000,
+   "subject_box": null,
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 313,
+     "y": 0,
+     "w": 3375,
+     "h": 6000,
+     "fits": true
+    },
+    "4:5": {
+     "x": 0,
+     "y": 500,
+     "w": 4000,
+     "h": 5000,
+     "fits": true
+    },
+    "3:4": {
+     "x": 0,
+     "y": 334,
+     "w": 4000,
+     "h": 5333,
+     "fits": true
+    },
+    "1:1": {
+     "x": 0,
+     "y": 1000,
+     "w": 4000,
+     "h": 4000,
+     "fits": true
+    },
+    "16:9": {
+     "x": 0,
+     "y": 1875,
+     "w": 4000,
+     "h": 2250,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 1667,
+     "w": 4000,
+     "h": 2667,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "9:16",
+    "4:5",
+    "3:4",
+    "1:1",
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC00310.jpg",
+    "folder": "Clubs Live/York/Assets/Images/Interiors",
+    "caption": "changing rooms",
+    "placeholder": {
+     "from": "#2a2b2d",
+     "to": "#5c5f63"
+    }
+   }
+  },
+  {
+   "id": 25,
+   "description": "Sponsor activation stand with a car on the concourse, visitors looking at it, branding on the stand.",
+   "tags": {
+    "season": [
+     "autumn"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "viewing area"
+    ],
+    "theme": [
+     "sponsor activation"
+    ],
+    "mood": [
+     "relaxed"
+    ],
+    "people": [
+     "large group"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "branding": [
+     "partner branding visible"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "manchester"
+    ],
+    "event_type": [
+     "sponsor activation"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "manchester"
+     ],
+     "event_type": [
+      "sponsor activation"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "viewing area"
+     ],
+     "theme": [
+      "sponsor activation"
+     ],
+     "mood": [
+      "relaxed"
+     ],
+     "people": [
+      "large group"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "branding": [
+      "partner branding visible"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "autumn"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2025-10-25",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.1,
+    "y": 0.2,
+    "w": 0.8,
+    "h": 0.65
+   },
+   "focal_point": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 413,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "IMG_3310.JPG",
+    "folder": "Clubs Live/Manchester/Sponsor Activation",
+    "caption": "sponsor stand",
+    "placeholder": {
+     "from": "#26262b",
+     "to": "#4a4a55"
+    }
+   }
+  },
+  {
+   "id": 26,
+   "description": "A TV crew films a pro exhibition match, the camera on a tripod courtside, players mid-rally behind.",
+   "tags": {
+    "season": [
+     "spring"
+    ],
+    "shot_type": [
+     "event"
+    ],
+    "venue_area": [
+     "court"
+    ],
+    "theme": [
+     "media",
+     "celebrity"
+    ],
+    "mood": [
+     "focused"
+    ],
+    "people": [
+     "small group"
+    ],
+    "skill_level": [
+     "pro"
+    ],
+    "setting": [
+     "indoor"
+    ],
+    "lighting": [
+     "artificial"
+    ],
+    "quality": [
+     "sharp"
+    ],
+    "orientation": [
+     "landscape"
+    ],
+    "child_present": [
+     "false"
+    ],
+    "club": [
+     "stockport"
+    ],
+    "event_type": [
+     "tournament"
+    ],
+    "rights": [
+     "unknown"
+    ]
+   },
+   "tags_by_source": {
+    "locked": {
+     "club": [
+      "stockport"
+     ],
+     "event_type": [
+      "tournament"
+     ]
+    },
+    "observed": {
+     "shot_type": [
+      "event"
+     ],
+     "venue_area": [
+      "court"
+     ],
+     "theme": [
+      "media",
+      "celebrity"
+     ],
+     "mood": [
+      "focused"
+     ],
+     "people": [
+      "small group"
+     ],
+     "skill_level": [
+      "pro"
+     ],
+     "setting": [
+      "indoor"
+     ],
+     "lighting": [
+      "artificial"
+     ],
+     "quality": [
+      "sharp"
+     ],
+     "orientation": [
+      "landscape"
+     ],
+     "child_present": [
+      "false"
+     ]
+    },
+    "human": {},
+    "file": {
+     "season": [
+      "spring"
+     ]
+    },
+    "computed": {
+     "crop_fit": [
+      "16:9",
+      "3:2"
+     ],
+     "duplicate_count": 0
+    }
+   },
+   "rights": "unknown",
+   "taken_date": "2026-03-14",
+   "taken_date_from": "exif",
+   "duplicate_count": 0,
+   "width": 6000,
+   "height": 4000,
+   "subject_box": {
+    "x": 0.05,
+    "y": 0.15,
+    "w": 0.9,
+    "h": 0.75
+   },
+   "focal_point": {
+    "x": 0.45,
+    "y": 0.5
+   },
+   "crop_boxes": {
+    "9:16": {
+     "x": 1875,
+     "y": 0,
+     "w": 2250,
+     "h": 4000,
+     "fits": false
+    },
+    "4:5": {
+     "x": 1400,
+     "y": 0,
+     "w": 3200,
+     "h": 4000,
+     "fits": false
+    },
+    "3:4": {
+     "x": 1500,
+     "y": 0,
+     "w": 3000,
+     "h": 4000,
+     "fits": false
+    },
+    "1:1": {
+     "x": 1000,
+     "y": 0,
+     "w": 4000,
+     "h": 4000,
+     "fits": false
+    },
+    "16:9": {
+     "x": 0,
+     "y": 413,
+     "w": 6000,
+     "h": 3375,
+     "fits": true
+    },
+    "3:2": {
+     "x": 0,
+     "y": 0,
+     "w": 6000,
+     "h": 4000,
+     "fits": true
+    }
+   },
+   "crop_fits": [
+    "16:9",
+    "3:2"
+   ],
+   "demo": {
+    "file": "DSC08801.jpg",
+    "folder": "Clubs Live/Stockport/Media",
+    "caption": "TV crew courtside",
+    "placeholder": {
+     "from": "#0e2a3f",
+     "to": "#17587a"
+    }
+   }
+  }
+ ]
+}
