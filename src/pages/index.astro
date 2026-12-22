@@ -40,17 +40,6 @@ const howWeWork = [
     word1="Your System."
     word2="Streamlined."
   />
-  {/*
-    TEMPORARY review switch: ?layout=full or ?layout=split (default split). The page is static, so
-    this sets the opener's data-layout before first paint. Remove before merge; the prop stays.
-  */}
-  <script is:inline>
-    (function () {
-      var layout = new URLSearchParams(location.search).get('layout');
-      var opener = document.querySelector('[data-opener]');
-      if (opener && (layout === 'full' || layout === 'split')) opener.dataset.layout = layout;
-    })();
-  </script>
 
   <section class="u-section" aria-labelledby="proof">
     <div class="u-container u-container--wide">
