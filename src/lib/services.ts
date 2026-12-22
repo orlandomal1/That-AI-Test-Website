@@ -7,8 +7,23 @@ import data from '../data/services.json';
 import { assertPublicSafe, clientTokens, interpolate } from './approvals';
 import { fillFigures } from './figures';
 
-export type FigureName = 'DashboardFlow' | 'RunLog' | 'OneOutput' | 'AppMockups' | 'Blueprint';
-const FIGURES: readonly string[] = ['DashboardFlow', 'RunLog', 'OneOutput', 'AppMockups', 'Blueprint'];
+export type FigureName =
+  | 'DashboardFlow'
+  | 'RunLog'
+  | 'OneOutput'
+  | 'AppMockups'
+  | 'Blueprint'
+  | 'GeoScan'
+  | 'SocialFlow';
+const FIGURES: readonly string[] = [
+  'DashboardFlow',
+  'RunLog',
+  'OneOutput',
+  'AppMockups',
+  'Blueprint',
+  'GeoScan',
+  'SocialFlow',
+];
 
 export interface Service {
   id: string;

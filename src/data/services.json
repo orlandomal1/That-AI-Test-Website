@@ -117,7 +117,7 @@
         "A competitor is named where you are not.",
         "The facts quoted about you are out of date and you have no way to measure the fix."
       ],
-      "figure": null,
+      "figure": "GeoScan",
       "href": "/services#geo-audit"
     },
     {
@@ -138,7 +138,7 @@
         "An offer that applies to three sites goes out to all ten, or to none.",
         "Head office has to approve before anything goes out, and the approval happens on WhatsApp."
       ],
-      "figure": null,
+      "figure": "SocialFlow",
       "href": "/services#social-media-agent"
     }
   ]
