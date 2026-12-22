@@ -18,7 +18,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { approvals, forbiddenStrings, routeGates, site } from '../src/site.config.ts';
+import { approvals, forbiddenPattern, forbiddenStrings, routeGates, site } from '../src/site.config.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, '..', 'dist');
@@ -44,14 +44,17 @@ function walk(dir) {
 const files = walk(DIST);
 const failures = [];
 
-/** Report every file containing `needle`, with a little context. */
-function scan(needle, label) {
+/**
+ * Report every file containing `needle`, with a little context. `pattern`, when given, decides the
+ * match instead of a plain case-insensitive substring (forbidden terms: see forbiddenPattern).
+ */
+function scan(needle, label, pattern) {
   if (!needle || needle.length < 3) return;
   const lower = needle.toLowerCase();
 
   for (const file of files) {
     const text = fs.readFileSync(file, 'utf8');
-    const at = text.toLowerCase().indexOf(lower);
+    const at = pattern ? text.search(pattern) : text.toLowerCase().indexOf(lower);
     if (at === -1) continue;
 
     failures.push({
@@ -71,7 +74,7 @@ for (const [key, entry] of Object.entries(approvals)) {
 
 // ── 2. Forbidden terms ────────────────────────────────────────────────────
 for (const term of forbiddenStrings) {
-  scan(term, 'forbidden term');
+  scan(term, 'forbidden term', forbiddenPattern(term));
 }
 
 // ── 3. Inverse: approved keys must not leave their placeholder behind ─────
@@ -122,7 +125,7 @@ if (!fs.existsSync(MANIFEST)) {
     }
 
     for (const term of forbiddenStrings) {
-      if (title.includes(term.toLowerCase())) {
+      if (forbiddenPattern(term).test(page.title)) {
         failures.push({
           label: 'forbidden term rasterised into OG image',
           needle: term,

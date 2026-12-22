@@ -14,6 +14,7 @@ export type ApprovalKey =
   | 'quote_wetravel'
   | 'quote_halcyon'
   | 'quote_purepadel'
+  | 'quote_purepadel_library'
   | 'screenshots_purepadel'
   | 'member_count_purepadel'
   | 'audit_findings_purepadel';
@@ -77,6 +78,13 @@ export const approvals = {
     hideWhenUnapproved: true,
     note: 'None yet — everything on file is paraphrased, so nothing is quotable.',
   },
+  quote_purepadel_library: {
+    approved: false,
+    default: '',
+    approvedValue: '',
+    hideWhenUnapproved: true,
+    note: 'Prompt D: the quote slot on the image library section. Until approved it shows a dashed "Client quote, shown once approved" box, never a quote.',
+  },
   screenshots_purepadel: {
     approved: false,
     default: '',
@@ -105,7 +113,8 @@ export const approvals = {
  * Figure copy refers to these as {fig:key}; src/lib/figures.ts fails the build on any other digit.
  *
  * confirmed: a real, publishable figure. illustrative: an example that shows the pattern; every
- * figure that shows one carries an "illustrative" or "example figure" label next to it.
+ * figure that shows one carries an "illustrative" or "example figure" label next to it. demo: a
+ * property of a demo's own data (the image library's placeholder photo set), labelled as a demo.
  */
 export type FigureKey =
   | 'quote_seconds'
@@ -118,11 +127,22 @@ export type FigureKey =
   | 'followup_day_2'
   | 'followup_day_3'
   | 'library_photos'
-  | 'library_folders';
+  | 'library_folders'
+  | 'library_files'
+  | 'library_folders_exact'
+  | 'library_distinct'
+  | 'library_cost_per_photo'
+  | 'library_model_cost'
+  | 'library_hosting'
+  | 'library_live_day'
+  | 'library_pilot_day'
+  | 'library_indexed'
+  | 'library_tag_categories'
+  | 'library_demo_photos';
 
 export interface Figure {
   value: string;
-  status: 'confirmed' | 'illustrative';
+  status: 'confirmed' | 'illustrative' | 'demo';
   note: string;
 }
 
@@ -180,7 +200,62 @@ export const figures = {
   library_folders: {
     value: '800',
     status: 'confirmed',
-    note: 'Smart image library (Pure Padel): folders the photos sat in. Confirmed in Prompt C. The Work card says 796, its own copy.',
+    note: 'Smart image library (Pure Padel): folders the photos sat in. Confirmed in Prompt C, used by the Services copy. Prompt D confirms 796 (library_folders_exact); the two disagree.',
+  },
+  library_files: {
+    value: '12,011',
+    status: 'confirmed',
+    note: 'Image library section (Prompt D): files read.',
+  },
+  library_folders_exact: {
+    value: '796',
+    status: 'confirmed',
+    note: 'Image library section (Prompt D): folders, exact count. See library_folders (800).',
+  },
+  library_distinct: {
+    value: '6,900',
+    status: 'confirmed',
+    note: 'Image library section (Prompt D): distinct photographs once duplicates were folded.',
+  },
+  library_cost_per_photo: {
+    value: '<1p',
+    status: 'confirmed',
+    note: 'Image library stat tile, from the section copy; not in Prompt D\'s list. About $70 over 6,900 photos.',
+  },
+  library_model_cost: {
+    value: '$70',
+    status: 'confirmed',
+    note: 'Image library section (Prompt D): model cost for the whole library, about.',
+  },
+  library_hosting: {
+    value: '£15',
+    status: 'confirmed',
+    note: 'Image library section (Prompt D): hosting a month, around.',
+  },
+  library_live_day: {
+    value: '18',
+    status: 'confirmed',
+    note: 'Image library section (Prompt D): full library in use on this day.',
+  },
+  library_pilot_day: {
+    value: '12',
+    status: 'confirmed',
+    note: 'Image library section (Prompt D): pilot demonstrated on this day.',
+  },
+  library_indexed: {
+    value: '8,350',
+    status: 'confirmed',
+    note: 'Image library demo note (Prompt D): photos the real library searches, its count on 10 Dec 2026.',
+  },
+  library_tag_categories: {
+    value: '30',
+    status: 'confirmed',
+    note: 'Image library section copy: "around 30 tag categories". Not in Prompt D\'s list; the demo data has 26.',
+  },
+  library_demo_photos: {
+    value: '26',
+    status: 'demo',
+    note: 'Image library demo: placeholder photos in src/data/image-library.json. The build checks the count.',
   },
 } as const satisfies Record<FigureKey, Figure>;
 
@@ -213,6 +288,18 @@ export const forbiddenStrings: readonly string[] = [
   'hours saved',
   'ROI',
 ];
+
+/**
+ * How a forbidden term is matched, case-insensitively. A short term (four characters or fewer,
+ * such as ROI) must stand as a whole word, so "croissant" does not trip it; a longer term matches
+ * anywhere, so "referrals" still trips "referral". Used by the build guard and the leak test.
+ */
+export function forbiddenPattern(term: string): RegExp {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return term.length <= 4
+    ? new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'iu')
+    : new RegExp(escaped, 'iu');
+}
 
 export const site = {
   name: 'That AI Consultancy',

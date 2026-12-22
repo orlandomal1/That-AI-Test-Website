@@ -1,5 +1,6 @@
 import {
   approvals,
+  forbiddenPattern,
   forbiddenStrings,
   type ApprovalEntry,
   type ApprovalKey,
@@ -105,9 +106,8 @@ export function assertPublicSafe(text: string, where: string): void {
 
 /** Same guard for the non-variable forbidden terms. */
 export function assertNoForbidden(text: string, where: string): void {
-  const haystack = text.toLowerCase();
   for (const term of forbiddenStrings) {
-    if (haystack.includes(term.toLowerCase())) {
+    if (forbiddenPattern(term).test(text)) {
       throw new Error(`[approvals] Forbidden term "${term}" appears in ${where}.`);
     }
   }
