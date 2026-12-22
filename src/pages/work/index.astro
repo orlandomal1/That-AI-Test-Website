@@ -11,17 +11,14 @@ const cards = (await getCollection('workCards')).sort((a, b) => a.data.order - b
 <BaseLayout
   title="Work"
   description={interpolate(
-    'Two engagements: operations automation for {halcyon:lower}, and prototype-to-RFP for {purepadel:lower}.',
+    'Four projects for two clients, all delivered.',
     clientTokens,
   )}
 >
   <div class="u-container u-container--wide">
     <header class="page-header">
       <h1>Work</h1>
-      <p class="page-header__lead">
-        Two engagements. Both start the same way: measure what the platforms actually do, then build
-        only what survives that.
-      </p>
+      <p class="page-header__lead">Four projects for two clients, all delivered.</p>
     </header>
 
     <div class="grid">
