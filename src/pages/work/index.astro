@@ -46,14 +46,10 @@ const cards = (await getCollection('workCards')).sort((a, b) => a.data.order - b
     padding-block-end: var(--section-y);
   }
 
-  /* Four cards: two per row, each card square, so the row reads as a pair of squares. */
+  /* Four cards, two per row. Cards in a row stretch to the taller one; height follows content. */
   @media (min-width: 860px) {
     .grid {
       grid-template-columns: repeat(2, 1fr);
-    }
-
-    .grid > :global(.card) {
-      aspect-ratio: 1;
     }
   }
 </style>

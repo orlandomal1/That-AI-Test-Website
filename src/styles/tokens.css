@@ -12,7 +12,7 @@
  *     1024px  — nav collapses, multi-column grids become single column
  * Two more come from the brief:
  *     480px: the founder pill hides while the on-screen keyboard is open below this width
- *     860px: the Work cards go three across from this width
+ *     860px: the Work cards go two across from this width
  */
 
 :root {

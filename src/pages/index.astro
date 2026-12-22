@@ -154,14 +154,10 @@ const howWeWork = [
     margin-block-end: var(--space-8);
   }
 
-  /* Four cards: two per row, each card square, so the row reads as a pair of squares. */
+  /* Four cards, two per row. Cards in a row stretch to the taller one; height follows content. */
   @media (min-width: 860px) {
     .proof {
       grid-template-columns: repeat(2, 1fr);
-    }
-
-    .proof > :global(.card) {
-      aspect-ratio: 1;
     }
   }
 
