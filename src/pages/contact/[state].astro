@@ -1,0 +1,18 @@
+---
+/**
+ * Where a form post without JavaScript lands: the contact page again, with the message. The
+ * endpoint answers 303 to one of these. Noindexed, and kept out of the sitemap and robots.txt by
+ * RESULT_ROUTES in src/lib/seo.ts.
+ */
+import type { GetStaticPaths } from 'astro';
+import ContactPage, { type ContactState } from '../../components/ContactPage.astro';
+
+export const getStaticPaths = (() =>
+  (['sent', 'error', 'invalid'] as const).map((state) => ({
+    params: { state },
+  }))) satisfies GetStaticPaths;
+
+const state = Astro.params.state as ContactState;
+---
+
+<ContactPage state={state} />

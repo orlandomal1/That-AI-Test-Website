@@ -1,0 +1,401 @@
+---
+/**
+ * The contact page, in four states. Brief §7: email, a calendar link if one exists, and a minimal
+ * form. If a calendar link exists, the form is secondary.
+ *
+ * The form posts to /api/contact. With JavaScript it sends in place and swaps the form for the
+ * result. Without it, the browser does a normal POST and the endpoint answers 303 to one of the
+ * prerendered copies of this page (src/pages/contact/[state].astro), which show the message.
+ * Post, redirect, get: a refresh cannot send the enquiry twice.
+ *
+ *   form     /contact          the page as it was
+ *   sent     /contact/sent     the thanks line in place of the form
+ *   error    /contact/error    the send failed: the plain error with the address, and the form
+ *   invalid  /contact/invalid  the server refused a field: a note, and the form
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cta from './Cta.astro';
+import { contact } from '../site.config';
+import { TRAP } from '../lib/contact';
+
+export type ContactState = 'form' | 'sent' | 'error' | 'invalid';
+
+interface Props {
+  state?: ContactState;
+}
+
+const { state = 'form' } = Astro.props;
+const hasBooking = contact.bookingUrl !== null;
+---
+
+<BaseLayout
+  title="Contact"
+  description="Book a first call, or send a line about what you're working on."
+  noindex={state === 'form' ? undefined : true}
+>
+  <div class="u-container">
+    <header class="page-header">
+      <h1>Contact</h1>
+      <p class="page-header__lead">
+        One call is enough to work out whether this fits. If it doesn't, we'll say so.
+      </p>
+    </header>
+
+    <div class="contact">
+      <section class="contact__primary" aria-labelledby="book">
+        <h2 id="book" class="contact__heading">Book a call</h2>
+        <p class="contact__body">
+          {
+            hasBooking
+              ? 'Pick a time that suits you. Thirty minutes, no preparation needed.'
+              : 'Email is the fastest way to reach us. Thirty minutes, no preparation needed.'
+          }
+        </p>
+        <Cta />
+
+        <p class="contact__direct">
+          Or write directly: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </p>
+      </section>
+
+      <section class="contact__secondary" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="contact__heading">Send a line</h2>
+
+        {
+          state === 'sent' ? (
+            <p class="form__thanks" role="status">Thanks, I will reply within one working day.</p>
+          ) : (
+            <Fragment>
+              {state === 'invalid' && (
+                <p class="form__note" role="alert">
+                  Something in the form was missing or not in the right shape. Please check it and
+                  send again, or write to{' '}
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+                </p>
+              )}
+              <form class="form" action="/api/contact" method="post" data-contact-form>
+                <input type="hidden" name="page" value="/contact" />
+
+                <p class="field">
+                  <label class="field__label" for="name">Name</label>
+                  <input
+                    class="field__input"
+                    type="text"
+                    id="name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  />
+                </p>
+
+                <p class="field">
+                  <label class="field__label" for="email">Email</label>
+                  <input
+                    class="field__input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                  />
+                </p>
+
+                <p class="field">
+                  <label class="field__label" for="company">Company name</label>
+                  <input
+                    class="field__input"
+                    type="text"
+                    id="company"
+                    name="company"
+                    autocomplete="organization"
+                    required
+                  />
+                </p>
+
+                <p class="field">
+                  <label class="field__label" for="website">Company website</label>
+                  <input
+                    class="field__input"
+                    type="url"
+                    id="website"
+                    name="website"
+                    autocomplete="url"
+                    inputmode="url"
+                    data-scheme-optional
+                  />
+                </p>
+
+                <p class="field">
+                  <label class="field__label" for="project">What you're working on</label>
+                  <textarea class="field__input" id="project" name="project" rows="5" required></textarea>
+                </p>
+
+                {/* Honeypot: off screen, out of the tab order and hidden from assistive tech. People
+                    never see it; form-filling bots do. The server rejects any submission that fills it. */}
+                <p class="u-visually-hidden" aria-hidden="true">
+                  <label for={TRAP}>Leave this empty</label>
+                  <input type="text" id={TRAP} name={TRAP} tabindex="-1" autocomplete="off" />
+                </p>
+
+                <p class="form__error" role="alert" data-contact-error hidden={state !== 'error'}>
+                  That didn't send. Please write to{' '}
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>{' '}instead.
+                </p>
+
+                <button class="form__submit" type="submit">Send</button>
+              </form>
+            </Fragment>
+          )
+        }
+        {
+          state !== 'sent' && (
+            <p class="form__thanks" role="status" tabindex="-1" data-contact-thanks hidden>
+              Thanks, I will reply within one working day.
+            </p>
+          )
+        }
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Longer than the server's own 10 s wait on Resend, so the server answers first.
+  const RESULT_TIMEOUT_MS = 15_000;
+
+  // type="url" refuses "example.com". Add the scheme before the browser validates, so the field
+  // accepts a bare domain as well as a full URL.
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[data-scheme-optional]')) {
+    const fix = () => {
+      const v = input.value.trim();
+      if (v && !/^[a-z][a-z\d+.-]*:\/\//i.test(v)) input.value = `https://${v}`;
+    };
+    input.addEventListener('change', fix);
+    // Validation runs before 'submit' fires; the button's click (Enter included) comes first.
+    input.form?.querySelector('button[type="submit"]')?.addEventListener('click', fix);
+  }
+
+  // Send without leaving the page. Without this script the form still posts, and the endpoint
+  // redirects to /contact/sent, /contact/error or /contact/invalid.
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact-form]')) {
+    const error = form.querySelector<HTMLElement>('[data-contact-error]');
+    const thanks = document.querySelector<HTMLElement>('[data-contact-thanks]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    const clearFieldErrors = () => {
+      for (const el of form.querySelectorAll('.field__error')) el.remove();
+      for (const el of form.querySelectorAll('[aria-invalid]')) {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
+    };
+
+    const showFieldErrors = (fields: Record<string, string>) => {
+      let first: HTMLElement | null = null;
+      for (const [name, message] of Object.entries(fields)) {
+        const input = form.elements.namedItem(name);
+        if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) continue;
+        const note = document.createElement('span');
+        note.className = 'field__error';
+        note.id = `${name}-error`;
+        note.textContent = message;
+        input.after(note);
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', note.id);
+        first ??= input;
+      }
+      first?.focus();
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button?.getAttribute('aria-busy') === 'true') return;
+      clearFieldErrors();
+      if (error) error.hidden = true;
+      button?.setAttribute('aria-busy', 'true');
+
+      const body = new URLSearchParams();
+      for (const [key, value] of new FormData(form)) if (typeof value === 'string') body.append(key, value);
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+          signal: AbortSignal.timeout(RESULT_TIMEOUT_MS),
+        });
+        const data: { ok?: boolean; error?: string; fields?: Record<string, string> } = await res
+          .json()
+          .catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          form.parentElement?.querySelector('.form__note')?.remove();
+          form.remove();
+          if (thanks) {
+            thanks.hidden = false;
+            thanks.focus();
+          }
+          return;
+        }
+        if (data.error === 'invalid' && data.fields) {
+          showFieldErrors(data.fields);
+          return;
+        }
+        if (error) error.hidden = false;
+      } catch {
+        if (error) error.hidden = false;
+      } finally {
+        button?.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>
+
+<style>
+  .page-header {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-20) var(--space-12);
+    max-width: var(--measure-wide);
+  }
+
+  .page-header__lead {
+    font-size: var(--step-1);
+    color: var(--ink-dim);
+  }
+
+  .contact {
+    display: grid;
+    gap: var(--space-16);
+    padding-block-end: var(--section-y);
+  }
+
+  .contact__heading {
+    font-size: var(--step-2);
+    margin-block-end: var(--space-4);
+  }
+
+  .contact__body {
+    color: var(--ink-dim);
+    margin-block-end: var(--space-6);
+    max-width: var(--measure);
+  }
+
+  .contact__direct {
+    margin-block-start: var(--space-6);
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--measure);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .field__label {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--track-mono);
+    color: var(--ink-muted);
+  }
+
+  .field__input {
+    width: 100%;
+    padding: var(--space-3);
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--dur-fast) var(--ease);
+  }
+
+  .field__input:hover {
+    border-color: var(--border-strong);
+  }
+
+  .field__input:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .form__submit {
+    justify-self: start;
+    padding: var(--space-3) var(--space-6);
+    font-weight: 500;
+    color: var(--ink);
+    background: transparent;
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .form__submit:hover {
+    color: var(--accent);
+    border-color: var(--border-accent);
+  }
+
+  .form__submit:active {
+    color: var(--accent-deep);
+    border-color: var(--accent-deep);
+  }
+
+  .form__submit[aria-busy='true'] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .field__input[aria-invalid='true'] {
+    border-color: var(--ink);
+  }
+
+  /* Messages stay in the neutral palette: no second accent, no red. A rule on the leading edge
+     marks them; the words carry the meaning. */
+  .form__error,
+  .form__note,
+  :global(.field__error) {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--ink);
+  }
+
+  .form__error,
+  .form__note {
+    max-width: var(--measure);
+    padding-inline-start: var(--space-3);
+    border-inline-start: var(--border-width) solid var(--border-strong);
+  }
+
+  .form__note {
+    margin-block-end: var(--space-5);
+  }
+
+  .form__thanks {
+    max-width: var(--measure);
+    padding: var(--space-6);
+    font-size: var(--step-1);
+    color: var(--ink);
+    background: var(--surface-2);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .form__thanks:focus {
+    outline: none;
+  }
+
+  @media (min-width: 1024px) {
+    .contact {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+    }
+  }
+</style>
