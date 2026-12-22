@@ -50,9 +50,11 @@ interface Props {
   /** Definition path relative to src/data/blueprints, without .json. */
   drawing?: string;
   compact?: boolean;
+  /** Show the definition's section heading. Off where the page already says it (/services). */
+  heading?: boolean;
 }
 
-const { drawing = 'lead-handling', compact = false } = Astro.props;
+const { drawing = 'lead-handling', compact = false, heading: showHeading = true } = Astro.props;
 
 const files = import.meta.glob<Definition>('../data/blueprints/*.json', { eager: true, import: 'default' });
 const def = files[`../data/blueprints/${drawing}.json`];
@@ -186,7 +188,7 @@ const summary = `${title}. ${Object.values(def.boxes)
 ---
 
 <figure class:list={['bp', { 'bp--compact': compact }]} data-blueprint>
-  {!compact && <h3 class="bp__heading">{heading}</h3>}
+  {!compact && showHeading && <h3 class="bp__heading">{heading}</h3>}
   {
     layouts.map(({ name, L, shapes, texts, ticks, axes, hticks, vaxes, connectors }) => (
       <svg

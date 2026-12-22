@@ -1,5 +1,5 @@
 {
-  "$comment": "Link targets /#how-we-work, /services#integrations and /services#dashboards do not exist yet; Prompt C adds them. Until then the links land on the right page without scrolling to a section. Nothing in the build checks fragment targets, so this cannot fail the build.",
+  "$comment": "Link targets: /#how-we-work (homepage, how we work), /services#integrations and /services#dashboards (services page sections).",
   "hotspots": [
     {
       "anchor": "left-tip",

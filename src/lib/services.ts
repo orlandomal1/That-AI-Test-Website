@@ -49,7 +49,7 @@ export const services: Service[] = data.services.map((s) => {
       const at = text.indexOf(':');
       return at > 0 ? { lead: text.slice(0, at + 1), rest: text.slice(at + 1) } : { lead: '', rest: text };
     }),
-    fit: ((s as { fit?: string[] }).fit ?? []).map(r),
+    fit: s.fit.map(r),
     figure: s.figure as FigureName | null,
     href: s.href,
     caseHref: s.href.startsWith('/work/') ? s.href : null,
