@@ -15,7 +15,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const CONFIG = path.join(ROOT, 'src', 'site.config.ts');
-const DIST = path.join(ROOT, 'dist');
+const DIST = path.join(ROOT, 'dist', 'client'); // what the Vercel adapter serves
 
 const key = process.argv[2] || 'client_halcyon';
 const slug = key.replace('client_', '');

@@ -6,17 +6,17 @@ to `main`, so **treat every push as a production deploy**.
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run preview    # builds and serves the real dist/ on http://localhost:3001
+npm run preview    # builds and serves the real dist/client/ on http://localhost:3001
 ```
 
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server on :3000 |
-| `npm run build` | Static build into `dist/` |
-| `npm run preview` | Build, then serve `dist/` on :3001 — what Vercel actually serves |
+| `npm run build` | Build: static pages into `dist/client/`, /api/contact as a Vercel function |
+| `npm run preview` | Build, then serve `dist/client/` on :3001: the static files Vercel serves. No /api/contact here; `npm run dev` runs it |
 | `npm run check` | `astro check` (TypeScript + template types) |
 | `npm run lint:tokens` | Fails on any colour literal outside `tokens.css` / `logo-geometry.ts` |
-| `npm run leaktest` | Audits built `dist/` for unapproved values, forbidden terms and stale placeholders |
+| `npm run leaktest` | Audits built `dist/client/` for unapproved values, forbidden terms and stale placeholders |
 | `npm run shot:all` | Screenshots every route at 1440px |
 | `npm run shot:mobile` | Screenshots every route at 375px |
 

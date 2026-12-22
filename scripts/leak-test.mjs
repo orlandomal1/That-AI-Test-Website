@@ -21,7 +21,9 @@ import { fileURLToPath } from 'url';
 import { approvals, forbiddenPattern, forbiddenStrings, routeGates, site } from '../src/site.config.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DIST = path.join(__dirname, '..', 'dist');
+// The Vercel adapter puts the files it serves in dist/client; the server bundle (dist/server) is
+// never served, so it is not what a visitor or a crawler can read.
+const DIST = path.join(__dirname, '..', 'dist', 'client');
 
 /** Text formats a grep can actually read. PNGs are checked by eye — see the QA notes. */
 const TEXT_EXT = new Set(['.html', '.xml', '.txt', '.json', '.css', '.js', '.svg']);
