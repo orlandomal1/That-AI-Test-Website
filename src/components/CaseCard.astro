@@ -38,6 +38,8 @@ assertPublicSafe(Object.values(text).join(' '), `Work card ${href}`);
 <style>
   .card {
     display: grid;
+    /* The last row takes any spare height, so in a square card the link sits at the bottom. */
+    grid-template-rows: auto auto auto 1fr;
     align-content: start;
     gap: var(--space-3);
     padding: var(--space-8);
@@ -76,6 +78,7 @@ assertPublicSafe(Object.values(text).join(' '), `Work card ${href}`);
   }
 
   .card__link {
+    align-self: end;
     margin-block-start: var(--space-4);
     font-family: var(--font-mono);
     font-size: var(--step--1);

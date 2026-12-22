@@ -19,10 +19,20 @@
     against.
   href: /work/purepadel
 
+# Links to the padel case study until the audit has a page of its own.
+- id: purepadel-site-audit
+  order: 3
+  client: client_purepadel
+  title: Site Audit App
+  description: >-
+    Their website, read page by page: what loses a booking, what loses a lead, and what to fix
+    first, before any agency quoted.
+  href: /work/purepadel
+
 # /work/image-library is built by a later prompt. Until then this link 404s; nothing in the build
 # checks internal links, so the build passes.
 - id: purepadel-image-library
-  order: 3
+  order: 4
   client: client_purepadel
   title: Smart Image Library
   description: 12,000 photos in 796 folders. Now any of them, found by describing it.

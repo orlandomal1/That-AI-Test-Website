@@ -154,9 +154,14 @@ const howWeWork = [
     margin-block-end: var(--space-8);
   }
 
+  /* Four cards: two per row, each card square, so the row reads as a pair of squares. */
   @media (min-width: 860px) {
     .proof {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .proof > :global(.card) {
+      aspect-ratio: 1;
     }
   }
 
