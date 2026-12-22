@@ -214,7 +214,7 @@ export const figures = {
   library_cost_per_photo: {
     value: '<1p',
     status: 'confirmed',
-    note: 'Image library stat tile, from the section copy; not in Prompt D\'s list. About $70 over 6,900 photos.',
+    note: 'Image library stat tile. Confirmed 22 Dec 2026: about $70 of model cost across 8,366 photos, under a penny each.',
   },
   library_model_cost: {
     value: '$70',
@@ -244,7 +244,7 @@ export const figures = {
   library_tag_categories: {
     value: '30',
     status: 'confirmed',
-    note: 'Image library section copy: "around 30 tag categories". Not in Prompt D\'s list; the demo data has 26.',
+    note: 'Image library section copy: "around 30 tag categories". Confirmed 22 Dec 2026: the live library has 31 categories; the demo file carries 26 of them.',
   },
   library_demo_photos: {
     value: '26',
