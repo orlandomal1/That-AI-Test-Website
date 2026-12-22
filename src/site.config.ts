@@ -111,8 +111,10 @@ export const approvals = {
 
 /**
  * Every number a service figure shows (src/components: DashboardFlow, RunLog, OneOutput,
- * AppMockups, Blueprint). Prompt B: "Any number shown anywhere must come from the approval config."
- * Figure copy refers to these as {fig:key}; src/lib/figures.ts fails the build on any other digit.
+ * AppMockups, Blueprint, GeoScan, SocialFlow). Prompt B: "Any number shown anywhere must come
+ * from the approval config." Figure copy refers to these as {fig:key}; src/lib/figures.ts fails
+ * the build on any other digit. GeoScan and SocialFlow keep their numbers in their data files, as
+ * the design did; assertShownNumbersRegistered() fails the build on any they show unregistered.
  *
  * confirmed: a real, publishable figure. illustrative: an example that shows the pattern; every
  * figure that shows one carries an "illustrative" or "example figure" label next to it. demo: a
@@ -166,7 +168,24 @@ export type FigureKey =
   | 'geo_league_1'
   | 'geo_league_2'
   | 'geo_league_you'
-  | 'geo_league_4';
+  | 'geo_league_4'
+  | 'social_price'
+  | 'social_from'
+  | 'social_kids'
+  | 'social_when'
+  | 'social_photo_ratio'
+  | 'social_photo_size'
+  | 'social_ratio_wide'
+  | 'social_ratio_instagram'
+  | 'social_ratio_x'
+  | 'social_ratio_gbp'
+  | 'social_cap_facebook'
+  | 'social_cap_instagram'
+  | 'social_cap_x'
+  | 'social_cap_linkedin'
+  | 'social_cap_gbp'
+  | 'social_tags_facebook'
+  | 'social_tags_instagram';
 
 export interface Figure {
   value: string;
@@ -414,6 +433,91 @@ export const figures = {
     value: '33%',
     status: 'illustrative',
     note: 'GeoScan (fictional garden centre): league table: fourth competitor.',
+  },
+  social_price: {
+    value: '£18',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): the roast\'s price, two courses.',
+  },
+  social_from: {
+    value: '5th',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): the day the roast is back.',
+  },
+  social_kids: {
+    value: '1pm',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): kids eat free before this.',
+  },
+  social_when: {
+    value: 'Sun 09:00',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): the scheduled slot.',
+  },
+  social_photo_ratio: {
+    value: '3:2',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): the uploaded photo\'s aspect ratio.',
+  },
+  social_photo_size: {
+    value: '4.1 MB',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): the uploaded photo\'s size.',
+  },
+  social_ratio_wide: {
+    value: '1.91:1',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): Facebook and LinkedIn image ratio.',
+  },
+  social_ratio_instagram: {
+    value: '4:5',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): Instagram image ratio.',
+  },
+  social_ratio_x: {
+    value: '16:9',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): X image ratio.',
+  },
+  social_ratio_gbp: {
+    value: '4:3',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): Google Business Profile image ratio.',
+  },
+  social_cap_facebook: {
+    value: '250 target',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): Facebook caption length.',
+  },
+  social_cap_instagram: {
+    value: '2,200 max',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): Instagram caption cap.',
+  },
+  social_cap_x: {
+    value: '280 max',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): X caption cap.',
+  },
+  social_cap_linkedin: {
+    value: '3,000 max',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): LinkedIn caption cap.',
+  },
+  social_cap_gbp: {
+    value: '1,500 max',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): Google Business Profile caption cap.',
+  },
+  social_tags_facebook: {
+    value: '1 to 3 hashtags',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): Facebook hashtag range.',
+  },
+  social_tags_instagram: {
+    value: '3 to 10 hashtags',
+    status: 'illustrative',
+    note: 'SocialFlow (fictional pub group): Instagram hashtag range.',
   },
 } as const satisfies Record<FigureKey, Figure>;
 

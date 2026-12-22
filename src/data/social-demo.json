@@ -1,0 +1,17 @@
+{
+  "$comment": "SocialFlow (Fig 16): the flow for a fictional pub group. Every value is fiction, ported exactly from design/figures/social.js; the real app reads its rulebook.json and the client's brand voice. Every number shown is registered as illustrative in the figures list (src/site.config.ts, social_*); the build fails on one that is not. offer: the rows (sites) the offer applies to, the three with the new kitchens. na: site-platform cells greyed with the reason. skip: platforms the played flow leaves unticked. w and h: the aspect swatch's size.",
+  "note": "Sunday roast is back from the 5th. Two courses £18, kids eat free before 1pm. Only at the three sites with the new kitchens. Book online.",
+  "link": "hartwellinns.co.uk/book",
+  "platforms": [
+    { "n": "Facebook", "ar": "1.91:1", "w": 38, "h": 20, "cap": "250 target", "body": "Sunday roast is back at {site} from the 5th. Two courses for £18, and kids eat free before 1pm. Tables go quickly on the first weekend, so book ahead: hartwellinns.co.uk/book", "meta": "link inline · 1 to 3 hashtags" },
+    { "n": "Instagram", "ar": "4:5", "w": 20, "h": 25, "cap": "2,200 max", "body": "Sunday roast is back at {site} from the 5th. Two courses, £18. Kids eat free before 1pm. Book through the link in bio. #SundayRoast #Bath #HartwellInns", "meta": "no inline links · 3 to 10 hashtags" },
+    { "n": "X", "ar": "16:9", "w": 36, "h": 20, "cap": "280 max", "body": "Sunday roast returns to {site} on the 5th: two courses £18, kids free before 1pm. Booking link in the first comment.", "meta": "link in first comment" },
+    { "n": "LinkedIn", "ar": "1.91:1", "w": 38, "h": 20, "cap": "3,000 max", "body": "Our Sunday roast returns to three Hartwell sites on the 5th: two courses for £18 and children eat free before 1pm. The kitchens have been working on this one. Bookings are open.", "meta": "longer copy · one link" },
+    { "n": "Google Business Profile", "ar": "4:3", "w": 28, "h": 21, "cap": "1,500 max", "body": "Sunday roast returns on the 5th. Two courses £18, kids eat free before 1pm. Book a table.", "meta": "cta button: Book" }
+  ],
+  "sites": ["Harbour Street", "Old Mill", "Riverside", "Castle Yard", "The Green", "Station Road"],
+  "offer": [0, 2, 4],
+  "na": { "1-2": "not connected", "5-4": "not connected" },
+  "skip": [2],
+  "when": "Sun 09:00"
+}

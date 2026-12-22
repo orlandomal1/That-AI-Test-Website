@@ -1,0 +1,296 @@
+---
+/**
+ * Social media agent service figure (Fig 16), ported from design/figures/social.html, social.css
+ * and social.js.
+ *
+ * The four screens a manager touches, played once for a fictional pub group as it comes on
+ * screen: the step pills, the note typed in, five drafts typed one by one (one per network, each
+ * with its aspect ratio, caption cap and link rule), the matrix of locations by platforms ticked
+ * for the three sites the offer applies to, then "Approve N posts" and the queue going from queued
+ * to scheduled. After that the matrix is the reader's: a real table of role=checkbox buttons, a
+ * header checkbox per column, greyed cells with the reason, and the approve button counting live.
+ * Replay plays it again.
+ *
+ * The server renders the approved state, which is what no-JS, reduced motion and phones show (on a
+ * phone nothing moves but the scroll, Prompt C step 8); there the matrix is interactive at once.
+ * If the figure leaves the screen mid-flow it jumps to the approved state.
+ *
+ * Everything in it is fiction, and every number it shows is registered as illustrative in the
+ * figures list (src/site.config.ts, social_*); the build fails on one that is not.
+ *
+ * Data: src/data/social-demo.json. Markup: src/lib/socialFlow.ts. Styles: src/styles/social-flow.css.
+ * compact: true inside the homepage services fan row (the queue drops below the matrix).
+ */
+import data from '../data/social-demo.json';
+import { assertNoForbidden, assertPublicSafe } from '../lib/approvals';
+import { assertShownNumbersRegistered, fillFigures } from '../lib/figures';
+import {
+  approveLabel,
+  draftsHTML,
+  matrixHTML,
+  offerCells,
+  queueHTML,
+  shownText,
+  type SocialData,
+} from '../lib/socialFlow';
+import '../styles/social-flow.css';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const d = data as unknown as SocialData;
+const where = 'src/components/SocialFlow.astro';
+
+const photo = fillFigures('sunday-roast.jpg · {fig:social_photo_ratio} · {fig:social_photo_size}', where);
+assertShownNumbersRegistered([...shownText(d), photo], 'social_', where);
+const json = JSON.stringify(d);
+assertPublicSafe(json, 'src/data/social-demo.json');
+assertNoForbidden(json, 'src/data/social-demo.json');
+
+const cells = offerCells(d);
+const steps = ['01 upload', '02 drafts', '03 where it goes', '04 approve'];
+---
+
+<figure class:list={['social', { 'social--compact': compact }]} data-social={json}>
+  <figcaption class="social-fig">Social media agent · the flow, played once · fictional pub group</figcaption>
+  <ol class="ssteps" data-steps>
+    {steps.map((s, i) => <li class={i < steps.length - 1 ? 'done' : 'on'}>{s}</li>)}
+  </ol>
+  <div class="sgrid">
+    <div class="scompose">
+      <div class="sk">Compose</div>
+      <div class="sphoto"><span>{photo}</span></div>
+      <div class="snote"><span class="sl">Your note</span><p data-note>{d.note}</p></div>
+      <div class="slink"><span class="sl">Link</span>{d.link}</div>
+    </div>
+    <div class="sdrafts">
+      <div class="sk">Drafts, one per network <span class="gpill">illustrative</span></div>
+      <div class="scards" data-drafts set:html={draftsHTML(d, true)} />
+    </div>
+    <div class="smatrix">
+      <div class="sk">Where it goes <small>tick a cell; the header ticks a column</small></div>
+      <div class="sscroll">
+        <table aria-label="Locations by platforms" data-matrix set:html={matrixHTML(d, new Set(cells))} />
+      </div>
+      <div class="sfoot">
+        <span class="sl">{d.when} · Europe/London</span>
+        <button type="button" class="social-btn primary" data-approve>{approveLabel(cells.length)}</button>
+      </div>
+    </div>
+    <div class="squeue">
+      <div class="sk">Queue</div>
+      <ol class="slist" data-queue set:html={queueHTML(d, cells, true)} />
+    </div>
+  </div>
+  <div class="social-ctrls">
+    <button type="button" class="social-btn" data-replay>Replay</button>
+  </div>
+</figure>
+
+<script>
+  import { watchMotion, watchVisibility } from '../lib/figureRuntime';
+  import {
+    EMPTY_QUEUE,
+    approveLabel,
+    bodyFor,
+    columnState,
+    draftsHTML,
+    esc,
+    matrixHTML,
+    offerCells,
+    queueHTML,
+    type Cell,
+    type SocialData,
+  } from '../lib/socialFlow';
+
+  function mount(root: HTMLElement) {
+    const d = JSON.parse(root.dataset.social ?? '{}') as SocialData;
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+    const steps = [...$<HTMLElement>('[data-steps]').children];
+    const note = $<HTMLElement>('[data-note]');
+    const drafts = $<HTMLElement>('[data-drafts]');
+    const table = $<HTMLTableElement>('[data-matrix]');
+    const approve = $<HTMLButtonElement>('[data-approve]');
+    const queue = $<HTMLElement>('[data-queue]');
+    const replay = $<HTMLButtonElement>('[data-replay]');
+
+    let ticked = new Set<Cell>(offerCells(d));
+    let timers: number[] = [];
+    let playing = false;
+    let played = false;
+    let still = true;
+    let visible = false;
+
+    const later = (fn: () => void, ms: number) => {
+      if (still) fn();
+      else timers.push(window.setTimeout(fn, ms));
+    };
+    const clear = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+    const setStep = (i: number) =>
+      steps.forEach((s, j) => {
+        s.classList.toggle('on', j === i);
+        s.classList.toggle('done', j < i);
+      });
+
+    function typeInto(el: HTMLElement, text: string, speed: number, done?: () => void) {
+      if (still) {
+        el.textContent = text;
+        done?.();
+        return;
+      }
+      let i = 0;
+      const step = () => {
+        i = Math.min(text.length, i + 2);
+        el.innerHTML = esc(text.slice(0, i)) + (i < text.length ? '<span class="cur"></span>' : '');
+        if (i < text.length) timers.push(window.setTimeout(step, speed));
+        else done?.();
+      };
+      step();
+    }
+
+    // Ticking only redraws state on the existing buttons, so focus stays where it is.
+    function sync() {
+      table.querySelectorAll<HTMLButtonElement>('.cell[data-r]').forEach((b) => {
+        b.setAttribute('aria-checked', String(ticked.has(`${b.dataset.r}-${b.dataset.c}`)));
+      });
+      table.querySelectorAll<HTMLButtonElement>('.cell[data-col]').forEach((b) => {
+        b.setAttribute('aria-checked', columnState(d, Number(b.dataset.col), ticked));
+      });
+      approve.textContent = approveLabel(ticked.size);
+      approve.disabled = ticked.size === 0;
+    }
+
+    /** In matrix order, row by row, as the queue lists them. */
+    const tickedCells = () =>
+      d.sites.flatMap((_, r) => d.platforms.map((_, c) => `${r}-${c}`)).filter((k) => ticked.has(k));
+
+    function fillQueue() {
+      const cells = tickedCells();
+      queue.innerHTML = queueHTML(d, cells, still);
+      if (still) return;
+      [...queue.querySelectorAll<HTMLElement>('li:not(.more)')].forEach((li, i) => {
+        later(() => li.classList.add('show'), 120 * i);
+        later(() => {
+          const st = li.querySelector('.st')!;
+          st.textContent = `scheduled · ${d.when}`;
+          st.classList.add('ok');
+        }, 900 + 160 * i);
+      });
+    }
+
+    table.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('.cell');
+      if (!b || playing) return;
+      if (b.dataset.col !== undefined) {
+        const c = Number(b.dataset.col);
+        const on = columnState(d, c, ticked) !== 'true';
+        d.sites.forEach((_, r) => {
+          const k = `${r}-${c}`;
+          if (d.na[k]) return;
+          if (on) ticked.add(k);
+          else ticked.delete(k);
+        });
+      } else {
+        const k = `${b.dataset.r}-${b.dataset.c}`;
+        if (ticked.has(k)) ticked.delete(k);
+        else ticked.add(k);
+      }
+      sync();
+    });
+
+    approve.addEventListener('click', () => {
+      if (playing || approve.disabled) return;
+      setStep(3);
+      fillQueue();
+    });
+
+    /** The approved state: what reduced motion, phones and an interrupted flow show. */
+    function approved() {
+      clear();
+      playing = false;
+      setStep(3);
+      note.textContent = d.note;
+      drafts.innerHTML = draftsHTML(d, true);
+      ticked = new Set(offerCells(d));
+      table.innerHTML = matrixHTML(d, ticked);
+      sync();
+      queue.innerHTML = queueHTML(d, tickedCells(), true);
+    }
+
+    function reset() {
+      clear();
+      setStep(0);
+      note.innerHTML = '';
+      drafts.innerHTML = draftsHTML(d, false);
+      ticked = new Set();
+      table.innerHTML = matrixHTML(d, ticked);
+      sync();
+      queue.innerHTML = EMPTY_QUEUE;
+    }
+
+    function play() {
+      if (still) {
+        approved();
+        return;
+      }
+      reset();
+      playing = true;
+      typeInto(note, d.note, 22, () => {
+        later(() => setStep(1), 300);
+        const cards = [...drafts.children] as HTMLElement[];
+        cards.forEach((card, i) => {
+          later(() => {
+            card.classList.add('on');
+            typeInto(card.querySelector<HTMLElement>('.body')!, bodyFor(d.platforms[i], d.sites[0]), 9);
+          }, 500 + i * 650);
+        });
+        later(() => {
+          setStep(2);
+          const order = offerCells(d);
+          order.forEach((k, i) =>
+            later(() => {
+              ticked.add(k);
+              sync();
+            }, i * 140),
+          );
+          later(() => {
+            setStep(3);
+            fillQueue();
+            later(() => (playing = false), 1800);
+          }, order.length * 140 + 900);
+        }, 500 + cards.length * 650 + 1400);
+      });
+    }
+
+    function update() {
+      if (still || (!visible && playing)) {
+        if (playing || !played) approved();
+        if (visible) played = true;
+        return;
+      }
+      if (visible && !played) {
+        played = true;
+        play();
+      }
+    }
+
+    replay.addEventListener('click', play);
+    watchMotion((s) => {
+      still = s;
+      // Waiting to play: show the empty flow, so it fills in when it comes on screen.
+      if (!still && !played) reset();
+      update();
+    });
+    watchVisibility(root, (v) => {
+      visible = v;
+      update();
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-social]').forEach(mount);
+</script>
