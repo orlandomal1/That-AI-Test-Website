@@ -21,3 +21,24 @@ Notes:
 - The byte increase is the new homepage sections (fan, how-we-work stack, close) and the
   figure components on both pages. Fonts remain the largest requests.
 - Serving is uncompressed here; Vercel serves gzip/brotli, so production bytes are lower.
+
+# Lighthouse, Prompt E (22 Dec 2026)
+
+Lighthouse 13.9.1 against the built `dist/` on localhost:3001, after GeoScan and SocialFlow were
+mounted in the homepage fan and on /services. Performance, accessibility, best practices, SEO.
+
+| Page | Form | Perf | A11y | BP | SEO | LCP | CLS | TBT | Bytes |
+|---|---|---|---|---|---|---|---|---|---|
+| Home | mobile | 99 | 100 | 100 | 100 | 1.7 s | 0 | 0 ms | 287 KiB |
+| Home | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms | 794 KiB |
+| Services | mobile | 98 | 100 | 100 | 100 | 1.9 s | 0 | 0 ms | 323 KiB |
+| Services | desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms | 323 KiB |
+
+Notes:
+- The first desktop run of /services scored 96 for accessibility: it caught SocialFlow mid-play,
+  where the design dims a waiting draft card to 35% opacity and its small text fell to 1.7:1.
+  A waiting card now keeps its frame and name in --ink-muted and hides its rules line until it
+  lights; the rerun above is after that fix.
+- Both figures checked at 375 and 1280 px, with and without reduced motion, on the homepage fan
+  (opened rows) and /services: no console errors, no sideways page scroll. At 375 the matrix
+  scrolls inside its panel.

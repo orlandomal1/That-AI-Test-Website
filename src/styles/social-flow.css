@@ -10,6 +10,8 @@
  *   - the "illustrative" pill is the site's neutral pill, not cyan.
  *   - only transform and opacity move; colour changes are instant.
  *   - a column's header checkbox shows mixed when some of its cells are ticked.
+ *   - a draft waiting to be written is not dimmed as a whole, which failed contrast; its rules
+ *     line is hidden until the card lights.
  *   - layout follows the figure's own width (container queries), not the window's.
  */
 
@@ -213,12 +215,29 @@
   background: var(--surface);
   border: var(--border-width) solid var(--border-strong);
   border-radius: var(--radius-sm);
-  opacity: 0.35;
+}
+
+/* A draft not yet written: its frame and platform name show, its rules line waits. Dimming the
+   whole card (the design's opacity 0.35) took its small text below 4.5:1 contrast. */
+.social .sdraft:not(.on) {
+  border-color: var(--border);
+}
+
+.social .sdraft:not(.on) .ph {
+  color: var(--ink-muted);
+}
+
+.social .sdraft .ph i,
+.social .sdraft .meta {
   transition: opacity 0.3s;
 }
 
-.social .sdraft.on {
-  opacity: 1;
+.social .sdraft:not(.on) .ph i {
+  opacity: 0.35;
+}
+
+.social .sdraft:not(.on) .meta {
+  opacity: 0;
 }
 
 .social .sdraft .ph {
@@ -514,7 +533,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social .sdraft,
+  .social .sdraft .ph i,
+  .social .sdraft .meta,
   .social .slist li {
     transition: none;
   }
