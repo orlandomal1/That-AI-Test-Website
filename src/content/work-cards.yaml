@@ -29,8 +29,7 @@
     first, before any agency quoted.
   href: /work/purepadel
 
-# /work/image-library is built by a later prompt. Until then this link 404s; nothing in the build
-# checks internal links, so the build passes.
+# /work/image-library: the image library case page (src/pages/work/image-library.astro).
 - id: purepadel-image-library
   order: 4
   client: client_purepadel

@@ -267,6 +267,7 @@ export const figures = {
 export const routeGates: Record<string, ApprovalKey> = {
   '/work/halcyon': 'client_halcyon',
   '/work/purepadel': 'client_purepadel',
+  '/work/image-library': 'client_purepadel',
 };
 
 /**

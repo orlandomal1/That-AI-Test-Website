@@ -62,7 +62,12 @@ export async function ogPages(): Promise<OgPage[]> {
     return { route: `work/${entry.id}`, title: interpolate(entry.data.seo.ogTitle, ctx) };
   });
 
-  const pages = [...staticPages, ...casePages];
+  // Pages built outside the work collection. The title is the section's headline: no client name.
+  const otherCasePages: OgPage[] = [
+    { route: 'work/image-library', title: 'Every photo, found by describing it.' },
+  ];
+
+  const pages = [...staticPages, ...casePages, ...otherCasePages];
 
   // Sidecar manifest so the leak test can audit what was baked into the PNGs — an image is the one
   // surface a grep cannot read. Written outside dist/ so it is never served.
