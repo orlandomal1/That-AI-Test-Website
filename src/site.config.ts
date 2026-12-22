@@ -129,7 +129,6 @@ export type FigureKey =
   | 'library_photos'
   | 'library_folders'
   | 'library_files'
-  | 'library_folders_exact'
   | 'library_distinct'
   | 'library_cost_per_photo'
   | 'library_model_cost'
@@ -198,19 +197,14 @@ export const figures = {
     note: 'Smart image library (Pure Padel): photos in the library. Confirmed in Prompt C.',
   },
   library_folders: {
-    value: '800',
+    value: '796',
     status: 'confirmed',
-    note: 'Smart image library (Pure Padel): folders the photos sat in. Confirmed in Prompt C, used by the Services copy. Prompt D confirms 796 (library_folders_exact); the two disagree.',
+    note: 'Smart image library (Pure Padel): folders the photos sat in, exact count. The one folder figure: the Services copy, the case page and the demo all use it. (Prompt C said 800; 796 is the confirmed count.)',
   },
   library_files: {
     value: '12,011',
     status: 'confirmed',
     note: 'Image library section (Prompt D): files read.',
-  },
-  library_folders_exact: {
-    value: '796',
-    status: 'confirmed',
-    note: 'Image library section (Prompt D): folders, exact count. See library_folders (800).',
   },
   library_distinct: {
     value: '6,900',

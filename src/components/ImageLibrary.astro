@@ -66,7 +66,7 @@ const caseNumber = String((await getCollection('work')).length + 1).padStart(2, 
 
 const paras = [
   text(
-    '{purepadel} had {fig:library_photos} photos in {fig:library_folders_exact} folders, moved from Dropbox to SharePoint along the way. Finding one meant knowing which folder it lived in and opening files called @file one at a time, so the same few shots went out again and again while the rest sat unseen.',
+    '{purepadel} had {fig:library_photos} photos in {fig:library_folders} folders, moved from Dropbox to SharePoint along the way. Finding one meant knowing which folder it lived in and opening files called @file one at a time, so the same few shots went out again and again while the rest sat unseen.',
   ),
   text(
     "In about three weeks we built a library that reads every photo. Each one now carries a plain-English description, around {fig:library_tag_categories} tag categories, a rights status and a crop for every format. Folder rules lock the tags that must not drift, the model's observations sit beneath them, and a human fix beats both. The team asks for what they need in plain words, from a chat connector, a password-protected gallery or their design agency's deck tool, and new uploads are tagged within the hour.",
@@ -74,7 +74,7 @@ const paras = [
 ];
 
 const stats = [
-  { value: '{fig:library_files}', label: 'files read, across {fig:library_folders_exact} folders' },
+  { value: '{fig:library_files}', label: 'files read, across {fig:library_folders} folders' },
   {
     value: '{fig:library_distinct}',
     label: 'distinct photographs once exact, near and burst duplicates were folded together',
@@ -111,7 +111,7 @@ const suggestions = [
   class:list={['lib', { 'lib--app': part === 'app' }]}
   data-lib
   data-files={figure('library_files').value}
-  data-folders={figure('library_folders_exact').value}
+  data-folders={figure('library_folders').value}
   id={part === 'full' ? 'image-library' : undefined}
   aria-labelledby={part === 'full' ? 'lib-h' : undefined}
   aria-label={part === 'app' ? 'Image library demo' : undefined}
