@@ -17,7 +17,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const CONFIG = path.join(ROOT, 'src', 'site.config.ts');
-const DIST = path.join(ROOT, 'dist');
+const DIST = path.join(ROOT, 'dist', 'client'); // what the Vercel adapter serves
 const original = fs.readFileSync(CONFIG, 'utf8');
 
 const { approvals } = await import(CONFIG);

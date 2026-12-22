@@ -13,19 +13,22 @@ const normalise = (pathname: string): string => {
  */
 export const DEV_ROUTES: readonly string[] = [];
 
+/** The contact form's no-JavaScript result pages (src/pages/contact/[state].astro). */
+export const RESULT_ROUTES: readonly string[] = ['/contact/sent', '/contact/error', '/contact/invalid'];
+
 /**
  * The one predicate behind all three noindex surfaces: the robots meta tag (defaulted in
  * BaseLayout so a page cannot forget it), the sitemap filter, and robots.txt.
  */
 export function shouldNoindex(pathname: string): boolean {
   const route = normalise(pathname);
-  if (DEV_ROUTES.includes(route)) return true;
+  if (DEV_ROUTES.includes(route) || RESULT_ROUTES.includes(route)) return true;
   const gate = routeGates[route];
   return gate ? !isApproved(gate) : false;
 }
 
 export const noindexedRoutes = (): string[] =>
-  [...Object.keys(routeGates), ...DEV_ROUTES].filter((route) => shouldNoindex(route));
+  [...Object.keys(routeGates), ...DEV_ROUTES, ...RESULT_ROUTES].filter((route) => shouldNoindex(route));
 
 export const canonical = (pathname: string): string =>
   new URL(normalise(pathname), site.url).href;
@@ -37,5 +40,7 @@ export const buildTitle = (title: string): string =>
 /** Route → the OG image emitted for it by src/pages/og/[...route].png.ts */
 export const ogPath = (pathname: string): string => {
   const route = normalise(pathname);
-  return route === '/' ? '/og/index.png' : `/og${route}.png`;
+  if (route === '/') return '/og/index.png';
+  // The result pages share the contact page's image rather than having one each.
+  return RESULT_ROUTES.includes(route) ? '/og/contact.png' : `/og${route}.png`;
 };

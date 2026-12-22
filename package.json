@@ -16,7 +16,8 @@
     "shot:mobile": "node screenshot.mjs --all --mobile",
     "lint:tokens": "node scripts/check-tokens.mjs",
     "leaktest": "node --experimental-strip-types scripts/leak-test.mjs",
-    "leaktest:both": "node --experimental-strip-types scripts/leak-test-both.mjs"
+    "leaktest:both": "node --experimental-strip-types scripts/leak-test-both.mjs",
+    "contacttest": "node scripts/contact-test.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
@@ -27,6 +28,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vercel": "^12.0.3",
     "@resvg/resvg-js": "^2.6.2",
     "satori": "^0.33.4",
     "three": "^0.181.2"

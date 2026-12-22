@@ -13,7 +13,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.join(__dirname, 'dist');
+// The Vercel adapter writes the served files to dist/client. /api/contact needs `astro dev`.
+const ROOT = path.join(__dirname, 'dist', 'client');
 const PORT = Number(process.env.PORT) || 3001;
 
 const MIME = {

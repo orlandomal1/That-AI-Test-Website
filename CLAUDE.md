@@ -58,7 +58,7 @@ Logos stay monochrome and small (brief §9). The card data is `src/content/work-
 ## Local Server
 - **Always serve on localhost** — never screenshot a `file:///` URL.
 - `npm run dev` → `http://localhost:3000` (port pinned in `astro.config.mjs`).
-- `npm run preview` → builds and serves the real `dist/` on `http://localhost:3001` via `serve.mjs`.
+- `npm run preview` → builds and serves the real `dist/client/` on `http://localhost:3001` via `serve.mjs`.
   Use this for the pre-push check: it exercises the actual static output Vercel serves and catches
   clean-URL and asset-path mistakes that `astro dev` hides.
 - If a server is already running, do not start a second instance.
