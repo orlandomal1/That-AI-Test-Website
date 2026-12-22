@@ -16,7 +16,8 @@
     "shot:mobile": "node screenshot.mjs --all --mobile",
     "lint:tokens": "node scripts/check-tokens.mjs",
     "leaktest": "node --experimental-strip-types scripts/leak-test.mjs",
-    "leaktest:both": "node --experimental-strip-types scripts/leak-test-both.mjs"
+    "leaktest:both": "node --experimental-strip-types scripts/leak-test-both.mjs",
+    "contacttest": "node scripts/contact-test.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
