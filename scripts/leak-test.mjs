@@ -2,20 +2,23 @@
  * The leak test. Runs against the BUILT output in dist/, never against src/ — src legitimately
  * contains every unapproved value, because that is where they are stored.
  *
- * Three checks:
+ * Five checks:
  *
  *   1. Forward   — no unapproved approvedValue appears anywhere in dist/.
  *   2. Forbidden — no term from site.config's forbiddenStrings appears anywhere in dist/.
  *   3. Inverse   — for each APPROVED client key, its anonymised default must NOT still appear.
  *                  A stale "A UK luxury golf travel operator" sitting next to an approved
  *                  "Halcyon Golf Travel" is as much a defect as the leak in the other direction.
+ *   4. OG images: the text rasterised into each OG image, read from the build manifest.
+ *   5. Gates: for each route in routeGates, the robots meta, canonical link, sitemap and
+ *              robots.txt all agree with whether its approval key is on.
  *
  * Run: npm run leaktest   (after npm run build)
  */
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { approvals, forbiddenStrings } from '../src/site.config.ts';
+import { approvals, forbiddenPattern, forbiddenStrings, routeGates, site } from '../src/site.config.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, '..', 'dist');
@@ -41,14 +44,17 @@ function walk(dir) {
 const files = walk(DIST);
 const failures = [];
 
-/** Report every file containing `needle`, with a little context. */
-function scan(needle, label) {
+/**
+ * Report every file containing `needle`, with a little context. `pattern`, when given, decides the
+ * match instead of a plain case-insensitive substring (forbidden terms: see forbiddenPattern).
+ */
+function scan(needle, label, pattern) {
   if (!needle || needle.length < 3) return;
   const lower = needle.toLowerCase();
 
   for (const file of files) {
     const text = fs.readFileSync(file, 'utf8');
-    const at = text.toLowerCase().indexOf(lower);
+    const at = pattern ? text.search(pattern) : text.toLowerCase().indexOf(lower);
     if (at === -1) continue;
 
     failures.push({
@@ -68,7 +74,7 @@ for (const [key, entry] of Object.entries(approvals)) {
 
 // ── 2. Forbidden terms ────────────────────────────────────────────────────
 for (const term of forbiddenStrings) {
-  scan(term, 'forbidden term');
+  scan(term, 'forbidden term', forbiddenPattern(term));
 }
 
 // ── 3. Inverse: approved keys must not leave their placeholder behind ─────
@@ -76,6 +82,9 @@ for (const [key, entry] of Object.entries(approvals)) {
   if (!entry.approved) continue;
   if (!entry.default) continue;
   scan(entry.default, `stale placeholder for approved ${key}`);
+  for (const descriptor of entry.descriptors ?? []) {
+    scan(descriptor, `stale descriptor for approved ${key}`);
+  }
 }
 
 // ── 4. OG images ──────────────────────────────────────────────────────────
@@ -116,7 +125,7 @@ if (!fs.existsSync(MANIFEST)) {
     }
 
     for (const term of forbiddenStrings) {
-      if (title.includes(term.toLowerCase())) {
+      if (forbiddenPattern(term).test(page.title)) {
         failures.push({
           label: 'forbidden term rasterised into OG image',
           needle: term,
@@ -137,6 +146,43 @@ if (!fs.existsSync(MANIFEST)) {
   }
 }
 
+// ── 5. Route gates: every noindex surface agrees with the approval ────────
+// The robots meta, the canonical link, the sitemap and robots.txt must all flip together when a
+// route's gating key is approved. A route whose page is not built yet is skipped.
+const sitemapText = walk(DIST)
+  .filter((f) => /sitemap-\d+\.xml$/.test(f))
+  .map((f) => fs.readFileSync(f, 'utf8'))
+  .join('\n');
+const robotsText = fs.existsSync(path.join(DIST, 'robots.txt'))
+  ? fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8')
+  : '';
+let gatesChecked = 0;
+
+for (const [route, key] of Object.entries(routeGates)) {
+  const page = path.join(DIST, route, 'index.html');
+  if (!fs.existsSync(page)) continue;
+  gatesChecked++;
+
+  const html = fs.readFileSync(page, 'utf8');
+  const indexable = approvals[key].approved;
+  const observed = {
+    'robots meta absent': !/name="robots" content="[^"]*noindex/.test(html),
+    'canonical present': /rel="canonical"/.test(html),
+    'in sitemap': sitemapText.includes(`<loc>${site.url}${route}</loc>`),
+    'not disallowed': !new RegExp(`^Disallow: ${route}/?$`, 'm').test(robotsText),
+  };
+
+  for (const [surface, value] of Object.entries(observed)) {
+    if (value === indexable) continue;
+    failures.push({
+      label: `route gate out of step (${key} approved=${indexable})`,
+      needle: route,
+      file: surface,
+      context: `expected ${surface} to be ${indexable}, got ${value}`,
+    });
+  }
+}
+
 // ── Report ────────────────────────────────────────────────────────────────
 const approvedCount = Object.values(approvals).filter((e) => e.approved).length;
 const total = Object.keys(approvals).length;
@@ -144,6 +190,7 @@ const total = Object.keys(approvals).length;
 console.log(`leaktest — ${files.length} files in dist/, ${approvedCount}/${total} keys approved`);
 
 console.log(`leaktest — ${ogChecked} OG image(s) audited via the build manifest`);
+console.log(`leaktest: ${gatesChecked} gated route(s): noindex surfaces checked against approvals`);
 
 if (failures.length === 0) {
   console.log('leaktest — clean. No unapproved value, forbidden term or stale placeholder in dist/.');

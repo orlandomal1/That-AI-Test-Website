@@ -1,0 +1,84 @@
+---
+/**
+ * The description block (Prompt C step 2): the mark at 96px on the left, a heading, the paragraph,
+ * a mono line and a link to How we work. No motion. On the homepage after the opener; on /services
+ * at the top, where its heading is the page's h1.
+ */
+import Logo from './Logo.astro';
+
+interface Props {
+  /** h1 where the block opens a page (/services), h2 inside the homepage. */
+  level?: 'h1' | 'h2';
+  /** Where "How we work" points: #how-we-work on the homepage, /#how-we-work elsewhere. */
+  howHref?: string;
+}
+
+const { level = 'h2', howHref = '#how-we-work' } = Astro.props;
+const Heading = level;
+---
+
+<section id="description" class="description u-section" aria-labelledby="description-heading">
+  <div class="description__inner u-container u-container--wide">
+    <Logo variant="symbol" symbolSize="6rem" class="description__mark" decorative />
+    <div class="description__body">
+      <Heading id="description-heading" class="description__heading">
+        Tailored systems, built around your needs.
+      </Heading>
+      <p class="description__text">
+        We work with minimal disruption. We optimise and integrate the software you already use, so
+        your working life gets simpler, not more complicated. Nothing is replaced for its own sake:
+        the first entry becomes the only entry, and every tool you already pay for shows the same
+        record.
+      </p>
+      <p class="description__steps">Scope · Design · Build · Hand over, founder-led throughout.</p>
+      <a class="description__link" href={howHref}>How we work &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .description__inner {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .description__body {
+    display: grid;
+    gap: var(--space-5);
+    max-inline-size: var(--measure-wide);
+  }
+
+  .description__heading {
+    font-size: var(--step-4);
+    letter-spacing: var(--track-tight);
+    line-height: var(--lead-tight);
+    max-inline-size: 18ch;
+  }
+
+  .description__text {
+    font-size: var(--step-1);
+    color: var(--ink-dim);
+  }
+
+  .description__steps {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--track-mono);
+    color: var(--ink-muted);
+  }
+
+  .description__link {
+    justify-self: start;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--track-mono);
+  }
+
+  @media (min-width: 640px) {
+    .description__inner {
+      grid-template-columns: auto 1fr;
+      gap: var(--space-12);
+    }
+  }
+</style>

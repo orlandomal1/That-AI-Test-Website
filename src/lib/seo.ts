@@ -30,9 +30,9 @@ export const noindexedRoutes = (): string[] =>
 export const canonical = (pathname: string): string =>
   new URL(normalise(pathname), site.url).href;
 
-/** "Page title — That AI Consultancy", but never doubled up on the home page. */
+/** "Page title | That AI Consultancy", but never doubled up on the home page. */
 export const buildTitle = (title: string): string =>
-  title === site.name ? title : `${title} — ${site.name}`;
+  title === site.name ? title : `${title} | ${site.name}`;
 
 /** Route → the OG image emitted for it by src/pages/og/[...route].png.ts */
 export const ogPath = (pathname: string): string => {

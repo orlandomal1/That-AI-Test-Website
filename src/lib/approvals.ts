@@ -1,5 +1,6 @@
 import {
   approvals,
+  forbiddenPattern,
   forbiddenStrings,
   type ApprovalEntry,
   type ApprovalKey,
@@ -25,6 +26,11 @@ export const isBlockOnly = (name: ApprovalKey): boolean =>
 export interface ResolveOptions {
   /** Capitalise the first letter, for sentence-initial or title position. */
   case?: 'sentence' | 'lower';
+  /**
+   * Wording to use instead of `default` while unapproved, for copy that was written with its own
+   * anonymised phrasing. The approved value is still the only way the real name renders.
+   */
+  fallback?: string;
 }
 
 /**
@@ -39,7 +45,7 @@ export function resolve(name: ApprovalKey, opts: ResolveOptions = {}): string {
   const entry = entryOf(name);
   if (!isVisible(name)) return '';
 
-  const value = entry.approved ? entry.approvedValue : entry.default;
+  const value = entry.approved ? entry.approvedValue : (opts.fallback ?? entry.default);
   if (!value) return '';
 
   if (opts.case === 'sentence') return value.charAt(0).toUpperCase() + value.slice(1);
@@ -50,6 +56,15 @@ export function resolve(name: ApprovalKey, opts: ResolveOptions = {}): string {
 
 /** Token context: the token name used in prose → the approval key it resolves to. */
 export type TokenContext = Record<string, ApprovalKey>;
+
+/**
+ * For copy outside a case study that names both clients, e.g. "for {halcyon:lower}". Never write a
+ * client name or its anonymised descriptor as a literal; route it through one of these tokens.
+ */
+export const clientTokens: TokenContext = {
+  halcyon: 'client_halcyon',
+  purepadel: 'client_purepadel',
+};
 
 const TOKEN = /\{(\w+)(?::(sentence|lower))?\}/g;
 
@@ -91,9 +106,8 @@ export function assertPublicSafe(text: string, where: string): void {
 
 /** Same guard for the non-variable forbidden terms. */
 export function assertNoForbidden(text: string, where: string): void {
-  const haystack = text.toLowerCase();
   for (const term of forbiddenStrings) {
-    if (haystack.includes(term.toLowerCase())) {
+    if (forbiddenPattern(term).test(text)) {
       throw new Error(`[approvals] Forbidden term "${term}" appears in ${where}.`);
     }
   }

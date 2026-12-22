@@ -1,0 +1,515 @@
+---
+/**
+ * Dashboards service figure: many sources, through the mark, into one dashboard. Canvas 2D.
+ *
+ * DRAWING, back to front, in three parallax layers (pointer, up to 18px on the front layer):
+ *   0. Faint dot grid, --fig-grid on a --fig-grid-step pitch.
+ *   1. The source nodes (1px rings, uppercase mono labels) and the bezier links to the mark.
+ *   2. The mark, drawn from logo-geometry.ts at a quarter of the canvas height, its right dot linked
+ *      to a small dashboard (title bar with a cyan status dot, three stat tiles, a cyan line chart)
+ *      with the title and caption beneath it.
+ *
+ * PULSES: every 820ms (at most six alive) a cyan pulse leaves a random source, runs its link, the
+ * bar and the right link, and lands in the dashboard, whose border brightens briefly. Forward only.
+ *
+ * Runs only while on screen. Reduced motion: one still frame, no pulses, no parallax. DPR capped
+ * at 2. The stat tiles carry no digits: no number here is approved.
+ *
+ * Data: src/data/dashboard-flow.json, or another file of the same shape via the data prop, given
+ * relative to src/data (e.g. data="dashboards/crm.json").
+ * compact: true inside the homepage services fan row (shorter canvas), false on /services.
+ */
+import { assertNoBareNumbers } from '../lib/figures';
+
+interface FlowData {
+  left: string[];
+  right: string;
+  title: string;
+  caption: string;
+}
+
+interface Props {
+  /** Path of an alternative flow JSON, relative to src/data. */
+  data?: string;
+  compact?: boolean;
+}
+
+const { data = 'dashboard-flow.json', compact = false } = Astro.props;
+
+const files = import.meta.glob<FlowData>('../data/**/*.json', { eager: true, import: 'default' });
+const flow = files[`../data/${data}`];
+if (!flow) throw new Error(`[DashboardFlow] No data file at src/data/${data}.`);
+if (!Array.isArray(flow.left) || flow.left.length < 1 || flow.left.length > 6) {
+  throw new Error(`[DashboardFlow] src/data/${data}: "left" needs one to six source labels.`);
+}
+for (const text of [...flow.left, flow.right, flow.title, flow.caption]) {
+  if (typeof text !== 'string' || !text) throw new Error(`[DashboardFlow] src/data/${data}: empty label.`);
+  assertNoBareNumbers(text, `src/data/${data}`);
+}
+
+const payload = JSON.stringify({ left: flow.left, title: flow.title, caption: flow.caption });
+const label = `${flow.left.join(', ')} flowing through That AI into one ${flow.right.toLowerCase()}: ${flow.caption}.`;
+---
+
+<figure class:list={['flow', { 'flow--compact': compact }]} data-dashboard-flow={payload}>
+  <canvas class="flow__canvas" role="img" aria-label={label}></canvas>
+</figure>
+
+<style>
+  .flow {
+    container-type: inline-size;
+    margin: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .flow__canvas {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    /* Read by the script: the canvas labels' size and face. */
+    font-family: var(--font-mono);
+    font-size: var(--fig-label);
+  }
+
+  .flow--compact .flow__canvas {
+    aspect-ratio: 3 / 2;
+  }
+
+  @container (min-width: 560px) {
+    .flow__canvas {
+      aspect-ratio: 16 / 9;
+    }
+
+    .flow--compact .flow__canvas {
+      aspect-ratio: 21 / 9;
+    }
+  }
+</style>
+
+<script>
+  import {
+    ARC_RADIUS,
+    ARC_STROKE,
+    BAR_HALF_LENGTH,
+    BAR_STROKE,
+    DOT_RADIUS,
+    LOGO_COLOURS,
+    SYMBOL_DRAWN_HEIGHT,
+    SYMBOL_INK_SIZE,
+  } from '../lib/logo-geometry';
+  import {
+    bezierAt,
+    cappedDpr,
+    cssVar,
+    remVar,
+    watchMotion,
+    watchVisibility,
+    type Point,
+  } from '../lib/figureRuntime';
+  import { onFrame } from '../lib/frameLoop';
+
+  interface Flow {
+    left: string[];
+    title: string;
+    caption: string;
+  }
+
+  // Spec values (Prompt B). Drawing geometry in CSS px, not type or spacing.
+  const PULSE_EVERY_MS = 820;
+  const MAX_PULSES = 6;
+  const PULSE_CORE = 3;
+  const PULSE_HALO = 9;
+  const PARALLAX_PX = 18;
+  const LAYER_DEPTH = [0.35, 0.7, 1] as const;
+  /** Time for one pulse to run source link, bar and dashboard link. */
+  const TRAVEL_MS = 2400;
+  /** Share of TRAVEL_MS spent on each leg: source link, bar, dashboard link. */
+  const LEGS = [0.46, 0.18, 0.36];
+  const FLASH_MS = 160;
+  /** Normalised line-chart shape inside the dashboard. Decorative, carries no data. */
+  const CHART = [0.22, 0.38, 0.3, 0.52, 0.46, 0.64, 0.58, 0.8];
+
+  interface Bezier {
+    p0: Point;
+    c1: Point;
+    c2: Point;
+    p3: Point;
+  }
+
+  function mount(figure: HTMLElement) {
+    const canvas = figure.querySelector('canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const flow = JSON.parse(figure.dataset.dashboardFlow ?? '{}') as Flow;
+
+    let w = 0;
+    let h = 0;
+    let colours: Record<string, string> = {};
+    let labelPx = 11;
+    let mono = 'monospace';
+    let body = 'sans-serif';
+    let gridStep = 24;
+
+    // Parallax: current offset eases toward the pointer target.
+    const target = { x: 0, y: 0 };
+    const offset = { x: 0, y: 0 };
+
+    let pulses: { born: number; source: number }[] = [];
+    let lastSpawn = 0;
+    let flashAt = -Infinity;
+    let visible = false;
+    let reduced = false;
+    /** Unsubscribes from the page's one frame loop; null while still. */
+    let stopFrames: (() => void) | null = null;
+
+    function readTokens() {
+      colours = {
+        grid: cssVar(canvas!, '--fig-grid'),
+        link: cssVar(canvas!, '--fig-link'),
+        line: cssVar(canvas!, '--fig-line'),
+        accent: cssVar(canvas!, '--accent'),
+        halo: cssVar(canvas!, '--accent-halo'),
+        ink: cssVar(canvas!, '--ink'),
+        muted: cssVar(canvas!, '--ink-muted'),
+        device: cssVar(canvas!, '--surface-device'),
+      };
+      const style = getComputedStyle(canvas!);
+      labelPx = parseFloat(style.fontSize) || labelPx;
+      mono = style.fontFamily;
+      body = cssVar(canvas!, '--font-body');
+      gridStep = remVar(canvas!, '--fig-grid-step') || gridStep;
+    }
+
+    function resize() {
+      const rect = canvas!.getBoundingClientRect();
+      const dpr = cappedDpr();
+      w = rect.width;
+      h = rect.height;
+      canvas!.width = Math.round(w * dpr);
+      canvas!.height = Math.round(h * dpr);
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    /** Layer offset for parallax depth d. */
+    const at = (p: Point, d: number): Point => ({
+      x: p.x + offset.x * LAYER_DEPTH[d],
+      y: p.y + offset.y * LAYER_DEPTH[d],
+    });
+
+    /** Everything positional, recomputed each frame from size and parallax. */
+    function layout() {
+      const pad = labelPx * 1.5;
+      const scale = (h * 0.25) / SYMBOL_DRAWN_HEIGHT;
+      const hub = at({ x: w * 0.46, y: h * 0.44 }, 2);
+      const leftDot = { x: hub.x - BAR_HALF_LENGTH * scale, y: hub.y };
+      const rightDot = { x: hub.x + BAR_HALF_LENGTH * scale, y: hub.y };
+
+      const n = flow.left.length;
+      const ring = Math.max(4, h * 0.02);
+      const nodes = flow.left.map((_, i) =>
+        at({ x: pad + ring, y: h * (n === 1 ? 0.44 : 0.2 + (0.5 * i) / (n - 1)) }, 1),
+      );
+
+      // Dashboard panel, 1.24 x 0.86 of the mark's ink width, centred on the bar's line.
+      const unit = SYMBOL_INK_SIZE * scale;
+      const pw = unit * 1.24;
+      const ph = unit * 0.86;
+      const room = Math.max(pw, Math.min(w * 0.4, labelPx * 22));
+      const pcx = Math.min(w * 0.82, w - pad - room / 2);
+      const panel = at({ x: pcx - pw / 2, y: h * 0.44 - ph / 2 }, 2);
+
+      const links: Bezier[] = nodes.map((node) => {
+        const p0 = { x: node.x + ring, y: node.y };
+        const dx = leftDot.x - p0.x;
+        return {
+          p0,
+          c1: { x: p0.x + dx * 0.5, y: p0.y },
+          c2: { x: leftDot.x - dx * 0.35, y: leftDot.y },
+          p3: leftDot,
+        };
+      });
+      const bar: Bezier = { p0: leftDot, c1: leftDot, c2: rightDot, p3: rightDot };
+      const inlet = { x: panel.x, y: panel.y + ph / 2 };
+      const out: Bezier = {
+        p0: rightDot,
+        c1: { x: (rightDot.x + inlet.x) / 2, y: rightDot.y },
+        c2: { x: (rightDot.x + inlet.x) / 2, y: inlet.y },
+        p3: inlet,
+      };
+
+      return { scale, hub, leftDot, rightDot, ring, nodes, links, bar, out, panel, pw, ph, pcx, room, pad };
+    }
+
+    function strokeBezier(b: Bezier) {
+      ctx!.beginPath();
+      ctx!.moveTo(b.p0.x, b.p0.y);
+      ctx!.bezierCurveTo(b.c1.x, b.c1.y, b.c2.x, b.c2.y, b.p3.x, b.p3.y);
+      ctx!.stroke();
+    }
+
+    function drawGrid() {
+      const o = at({ x: 0, y: 0 }, 0);
+      const ox = ((o.x % gridStep) + gridStep) % gridStep;
+      const oy = ((o.y % gridStep) + gridStep) % gridStep;
+      ctx!.fillStyle = colours.grid;
+      for (let x = ox; x < w; x += gridStep) {
+        for (let y = oy; y < h; y += gridStep) ctx!.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
+      }
+    }
+
+    function drawMark(hub: Point, s: number) {
+      const c = ctx!;
+      c.lineCap = 'round';
+      c.lineWidth = ARC_STROKE * s;
+      // Human arc: circle centred (-54, 0), from its top round through the origin to its bottom.
+      c.strokeStyle = LOGO_COLOURS.human;
+      c.beginPath();
+      c.arc(hub.x - ARC_RADIUS * s, hub.y, ARC_RADIUS * s, -Math.PI / 2, Math.PI / 2, false);
+      c.stroke();
+      // System arc: the mirror image.
+      c.strokeStyle = LOGO_COLOURS.system;
+      c.beginPath();
+      c.arc(hub.x + ARC_RADIUS * s, hub.y, ARC_RADIUS * s, -Math.PI / 2, Math.PI / 2, true);
+      c.stroke();
+      // Bar with butt caps, so its length is exactly 92 units; the dots finish the ends.
+      c.lineCap = 'butt';
+      c.lineWidth = BAR_STROKE * s;
+      c.strokeStyle = LOGO_COLOURS.bridge;
+      c.beginPath();
+      c.moveTo(hub.x - BAR_HALF_LENGTH * s, hub.y);
+      c.lineTo(hub.x + BAR_HALF_LENGTH * s, hub.y);
+      c.stroke();
+      c.fillStyle = LOGO_COLOURS.bridge;
+      for (const side of [-1, 1]) {
+        c.beginPath();
+        c.arc(hub.x + side * BAR_HALF_LENGTH * s, hub.y, DOT_RADIUS * s, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+
+    function roundRect(x: number, y: number, rw: number, rh: number, r: number) {
+      ctx!.beginPath();
+      ctx!.roundRect(x, y, rw, rh, r);
+    }
+
+    function drawDashboard(L: ReturnType<typeof layout>, now: number) {
+      const c = ctx!;
+      const { panel, pw, ph } = L;
+      const r = ph * 0.06;
+
+      roundRect(panel.x, panel.y, pw, ph, r);
+      c.fillStyle = colours.device;
+      c.fill();
+      c.lineWidth = 1;
+      c.strokeStyle = colours.line;
+      c.stroke();
+      const flash = 1 - (now - flashAt) / FLASH_MS;
+      if (flash > 0) {
+        c.globalAlpha = flash;
+        c.strokeStyle = colours.accent;
+        c.stroke();
+        c.globalAlpha = 1;
+      }
+
+      // Title bar: cyan status dot, a placeholder title, a rule beneath.
+      const bar = ph * 0.18;
+      c.fillStyle = colours.accent;
+      c.beginPath();
+      c.arc(panel.x + bar * 0.5, panel.y + bar * 0.5, bar * 0.16, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = colours.link;
+      c.fillRect(panel.x + bar * 0.9, panel.y + bar * 0.42, pw * 0.34, bar * 0.16);
+      c.strokeStyle = colours.grid;
+      c.beginPath();
+      c.moveTo(panel.x, panel.y + bar);
+      c.lineTo(panel.x + pw, panel.y + bar);
+      c.stroke();
+
+      // Three stat tiles.
+      const gap = pw * 0.05;
+      const tileW = (pw - gap * 4) / 3;
+      const tileH = ph * 0.24;
+      const tileY = panel.y + bar + gap;
+      for (let i = 0; i < 3; i++) {
+        const tx = panel.x + gap + i * (tileW + gap);
+        roundRect(tx, tileY, tileW, tileH, r * 0.6);
+        c.strokeStyle = colours.link;
+        c.stroke();
+        c.fillStyle = colours.line;
+        c.fillRect(tx + tileW * 0.16, tileY + tileH * 0.32, tileW * (0.36 + 0.14 * i), tileH * 0.16);
+        c.fillStyle = colours.grid;
+        c.fillRect(tx + tileW * 0.16, tileY + tileH * 0.62, tileW * 0.6, tileH * 0.1);
+      }
+
+      // Line chart.
+      const cx0 = panel.x + gap;
+      const cw = pw - gap * 2;
+      const cy1 = panel.y + ph - gap;
+      const ch = ph - (tileY - panel.y) - tileH - gap * 2.2;
+      c.strokeStyle = colours.grid;
+      c.beginPath();
+      c.moveTo(cx0, cy1);
+      c.lineTo(cx0 + cw, cy1);
+      c.stroke();
+      c.strokeStyle = colours.accent;
+      c.lineWidth = Math.max(1, ph * 0.012);
+      c.lineJoin = 'round';
+      c.beginPath();
+      CHART.forEach((v, i) => {
+        const x = cx0 + (cw * i) / (CHART.length - 1);
+        const y = cy1 - ch * v;
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      });
+      c.stroke();
+      c.lineWidth = 1;
+
+      // Title and caption beneath, kept inside the canvas and wrapped to the room available.
+      const lines = wrap(flow.caption, L.room, `${labelPx * 1.1}px ${body}`);
+      const textX = Math.min(Math.max(L.pcx, L.pad + L.room / 2), w - L.pad - L.room / 2);
+      let y = panel.y + ph + labelPx * 2.2;
+      c.textAlign = 'center';
+      c.textBaseline = 'alphabetic';
+      c.font = `${labelPx}px ${mono}`;
+      c.fillStyle = colours.ink;
+      c.fillText(flow.title, textX, y, L.room);
+      c.font = `${labelPx * 1.1}px ${body}`;
+      c.fillStyle = colours.muted;
+      for (const line of lines) {
+        y += labelPx * 1.6;
+        c.fillText(line, textX, y);
+      }
+    }
+
+    function wrap(text: string, max: number, font: string): string[] {
+      ctx!.font = font;
+      const out: string[] = [];
+      let line = '';
+      for (const word of text.split(' ')) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && ctx!.measureText(next).width > max) {
+          out.push(line);
+          line = word;
+        } else line = next;
+      }
+      if (line) out.push(line);
+      return out;
+    }
+
+    function pulsePoint(L: ReturnType<typeof layout>, source: number, p: number): Point {
+      const [a, b] = LEGS;
+      if (p < a) {
+        const l = L.links[source];
+        return bezierAt(l.p0, l.c1, l.c2, l.p3, p / a);
+      }
+      if (p < a + b) return bezierAt(L.bar.p0, L.bar.c1, L.bar.c2, L.bar.p3, (p - a) / b);
+      return bezierAt(L.out.p0, L.out.c1, L.out.c2, L.out.p3, (p - a - b) / (1 - a - b));
+    }
+
+    function draw(now: number) {
+      const c = ctx!;
+      c.clearRect(0, 0, w, h);
+      drawGrid();
+      const L = layout();
+
+      c.lineWidth = 1;
+      c.strokeStyle = colours.link;
+      L.links.forEach(strokeBezier);
+      strokeBezier(L.out);
+
+      // Source nodes: 1px rings, labels above.
+      c.font = `${labelPx}px ${mono}`;
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+      L.nodes.forEach((node, i) => {
+        c.strokeStyle = colours.line;
+        c.beginPath();
+        c.arc(node.x, node.y, L.ring, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = colours.muted;
+        c.fillText(flow.left[i].toUpperCase(), node.x - L.ring, node.y - L.ring - labelPx * 0.7);
+      });
+
+      drawMark(L.hub, L.scale);
+      drawDashboard(L, now);
+
+      for (const pulse of pulses) {
+        const p = (now - pulse.born) / TRAVEL_MS;
+        const pt = pulsePoint(L, pulse.source, Math.min(p, 1));
+        c.fillStyle = colours.halo;
+        c.beginPath();
+        c.arc(pt.x, pt.y, PULSE_HALO, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = colours.accent;
+        c.beginPath();
+        c.arc(pt.x, pt.y, PULSE_CORE, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+
+    function frame(now: number) {
+      offset.x += (target.x - offset.x) * 0.08;
+      offset.y += (target.y - offset.y) * 0.08;
+
+      if (now - lastSpawn >= PULSE_EVERY_MS && pulses.length < MAX_PULSES) {
+        pulses.push({ born: now, source: Math.floor(Math.random() * flow.left.length) });
+        lastSpawn = now;
+      }
+      const landed = pulses.filter((p) => now - p.born >= TRAVEL_MS);
+      if (landed.length) {
+        flashAt = now;
+        pulses = pulses.filter((p) => now - p.born < TRAVEL_MS);
+      }
+
+      draw(now);
+    }
+
+    function update() {
+      stopFrames?.();
+      stopFrames = null;
+      if (visible && !reduced) {
+        stopFrames = onFrame(frame);
+      } else {
+        pulses = [];
+        if (reduced) {
+          target.x = target.y = offset.x = offset.y = 0;
+        }
+        draw(performance.now());
+      }
+    }
+
+    figure.addEventListener('pointermove', (e) => {
+      if (reduced) return;
+      const rect = canvas.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      target.x = Math.max(-1, Math.min(1, nx)) * PARALLAX_PX;
+      target.y = Math.max(-1, Math.min(1, ny)) * PARALLAX_PX;
+    });
+    figure.addEventListener('pointerleave', () => {
+      target.x = target.y = 0;
+    });
+
+    readTokens();
+    resize();
+    new ResizeObserver(() => {
+      resize();
+      if (!stopFrames) draw(performance.now());
+    }).observe(canvas);
+    document.fonts.ready.then(() => {
+      readTokens();
+      if (!stopFrames) draw(performance.now());
+    });
+    watchMotion((r) => {
+      reduced = r;
+      update();
+    });
+    watchVisibility(figure, (v) => {
+      visible = v;
+      update();
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-dashboard-flow]').forEach(mount);
+</script>

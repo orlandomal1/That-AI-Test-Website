@@ -1,12 +1,14 @@
 ---
 /**
- * Brief §3: long lockup, tagline, email, LinkedIn, company registration line.
+ * Brief §3 / Prompt C step 6: long lockup, tagline, email, LinkedIn, and the company registration
+ * line once the company number exists (src/site.config.ts companyReg()).
  * The long lockup is reserved for exactly this context per guidelines §2.3 and §7.
  */
 import Logo from './Logo.astro';
-import { contact, site } from '../site.config';
+import { companyReg, contact, site } from '../site.config';
 
 const year = new Date().getFullYear();
+const reg = companyReg();
 ---
 
 <footer class="footer">
@@ -25,7 +27,7 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
 
-    <p class="footer__reg">{contact.companyReg}</p>
+    {reg && <p class="footer__reg">{reg}</p>}
     <p class="footer__copy">&copy; {year} {site.name}</p>
   </div>
 </footer>
@@ -33,7 +35,6 @@ const year = new Date().getFullYear();
 <style>
   .footer {
     border-block-start: var(--border-width) solid var(--border);
-    background: var(--surface);
   }
 
   .footer__inner {

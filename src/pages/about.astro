@@ -1,16 +1,20 @@
 ---
 /**
- * Brief §7: short. Who runs That AI, the "amplify, not replace" thesis in two paragraphs, and the
- * fact that we build with AI ourselves and test everything we ship.
- * No stock imagery, no team grid.
+ * About. Body copy is from the Part 2 brief, word for word. The two client names come from the
+ * approval config; with names off they read "a luxury golf travel operator" and "a padel club
+ * chain". No em dash anywhere in this copy.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Cta from '../components/Cta.astro';
+import { resolve } from '../lib/approvals';
+
+const halcyon = resolve('client_halcyon', { fallback: 'a luxury golf travel operator' });
+const purepadel = resolve('client_purepadel', { fallback: 'a padel club chain' });
 ---
 
 <BaseLayout
   title="About"
-  description="That AI builds working AI-assisted systems for small and growth-stage operators that have real revenue and no in-house technical team."
+  description="That AI Consultancy builds working AI-assisted systems for small to medium sized enterprises: businesses with real revenue, real workflows and no time to rebuild either."
 >
   <div class="u-container">
     <header class="page-header">
@@ -19,32 +23,47 @@ import Cta from '../components/Cta.astro';
 
     <div class="about u-measure-wide">
       <p class="about__lead">
-        That AI Consultancy builds working AI-assisted systems for small and growth-stage operators
-        that have real revenue and no in-house technical team.
+        That AI Consultancy builds working AI-assisted systems for small to medium sized
+        enterprises: businesses with real revenue, real workflows and no time to rebuild either.
       </p>
 
       <p>
-        We do not replace people — we amplify them. The businesses we work with already know their
+        We do not replace people; we amplify them. The businesses we work with already know their
         trade better than any software vendor does. What they lack is the layer between the platforms
         they run and the way they actually work: the part that means a price is entered once rather
-        than twice, or that an idea can be shown to a developer rather than described to one. That
-        layer is what we build.
+        than twice, that a photo can be found by describing it, that an enquiry is answered before
+        anyone has read it, or that an idea can be shown to a developer rather than described to one.
+        That layer is what we build.
       </p>
 
       <p>
-        It follows that we are a consultancy that happens to specialise in intelligent automation,
-        not an AI startup. We are not trying to move your team onto our product. We connect what you
-        already run, we tell you when a thing cannot be built on the platforms you own, and we say so
-        before you have paid anyone to try.
+        It takes different shapes. For {halcyon} it was itinerary quotes built once instead of twice.
+        For {purepadel} it was a clickable loyalty app demo and a brief their agencies could quote
+        against, then a searchable library of twelve thousand photos, each one read, described and
+        tagged by AI and found in seconds from inside Claude. Alongside those we build dashboards
+        that put every number on one screen, integrations that stop data being copied between
+        systems, lead handling that answers within minutes, a social media agent that writes one
+        post for every network and every location, a GEO audit that shows how AI assistants describe
+        your business, and, in development, a business brain that knows the company as well as its
+        owner does.
       </p>
 
       <p>
-        We build with AI ourselves, throughout — which is why integration-grade work fits a
-        small-operator budget. That is a reason to be more careful, not less: we measure how a
-        platform actually behaves before building against it, we preview every change offline before
-        it touches a client-facing page, and we test everything we ship. Where a platform is
+        We are a consultancy that happens to specialise in intelligent automation, not an AI
+        startup. We are not trying to move your team onto our product. We connect what you already
+        run, we tell you when a thing cannot be built on the platforms you own, and we say so before
+        you have paid anyone to try.
+      </p>
+
+      <p>
+        We build with AI ourselves, throughout, which is why integration-grade work fits a small to
+        medium sized enterprise's budget. That is a reason to be more careful, not less: we measure
+        how a platform actually behaves before building against it, we preview every change offline
+        before it touches a client-facing page, and we test everything we ship. Where a platform is
         ambiguous, our systems under-match rather than guess.
       </p>
+
+      <p>Calls are with Orlando, not a sales team.</p>
     </div>
 
     <div class="cta-block">

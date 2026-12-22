@@ -1,0 +1,74 @@
+{
+  "$comment": "Blueprint drawing definition. boxes: a title and at most one more line (line), or pills, or a clock whose tick labels are pills. Every number is a {fig:key} from src/site.config.ts. layouts give each box's [x, y, width, height] and each connector's orthogonal points in that layout's viewBox units; wide shows on containers from 820px, narrow below. The build fails if a label would not fit inside its box.",
+  "title": "THAT AI · LEAD HANDLING · PATTERN",
+  "heading": "Never miss a lead again.",
+  "boxes": {
+    "enquiry": { "title": "NEW ENQUIRY", "line": "any channel" },
+    "layer": {
+      "title": "THAT AI LAYER",
+      "accent": true,
+      "pills": ["Qualify", "Prioritise", "Notify the right person", "Draft the first reply"]
+    },
+    "crm": { "title": "CRM UPDATED" },
+    "team": { "title": "TEAM NOTIFIED" },
+    "reply": { "title": "REPLY SENT" },
+    "followup": {
+      "title": "FOLLOW-UP",
+      "line": "if no reply",
+      "clock": [
+        "Day {fig:followup_day_1} nudge",
+        "Day {fig:followup_day_2} nudge",
+        "Day {fig:followup_day_3} back to you"
+      ]
+    }
+  },
+  "layouts": {
+    "wide": {
+      "viewBox": [1000, 478],
+      "font": { "title": 13, "body": 13, "pill": 12.5 },
+      "pillHeight": 32,
+      "titleAt": [30, 36],
+      "boxes": {
+        "enquiry": [30, 168, 180, 80],
+        "layer": [250, 144, 410, 128],
+        "crm": [720, 111, 220, 54],
+        "team": [720, 181, 220, 54],
+        "reply": [720, 251, 220, 54],
+        "followup": [250, 330, 410, 128]
+      },
+      "pillColumns": { "layer": 2 },
+      "connectors": [
+        [[210, 208], [250, 208]],
+        [[660, 208], [690, 208], [690, 138], [720, 138]],
+        [[660, 208], [720, 208]],
+        [[660, 208], [690, 208], [690, 278], [720, 278]],
+        [[455, 272], [455, 330]],
+        [[660, 394], [975, 394], [975, 208], [940, 208]]
+      ]
+    },
+    "narrow": {
+      "viewBox": [372, 738],
+      "font": { "title": 11, "body": 11.5, "pill": 11 },
+      "pillHeight": 28,
+      "titleAt": [16, 24],
+      "boxes": {
+        "enquiry": [16, 44, 338, 60],
+        "layer": [16, 136, 338, 184],
+        "crm": [140, 368, 196, 44],
+        "team": [140, 424, 196, 44],
+        "reply": [140, 480, 196, 44],
+        "followup": [16, 552, 338, 170]
+      },
+      "pillColumns": { "layer": 1 },
+      "clockStacked": true,
+      "connectors": [
+        [[185, 104], [185, 136]],
+        [[110, 320], [110, 390], [140, 390]],
+        [[110, 320], [110, 446], [140, 446]],
+        [[110, 320], [110, 502], [140, 502]],
+        [[50, 320], [50, 552]],
+        [[354, 637], [362, 637], [362, 446], [336, 446]]
+      ]
+    }
+  }
+}

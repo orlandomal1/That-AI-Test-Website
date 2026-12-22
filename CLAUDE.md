@@ -46,6 +46,15 @@ They live in `src/site.config.ts` and ship hidden.
 
 If you are unsure whether a claim is publishable, it is not. Check the brief's "Confirmed" lists.
 
+## Client logos and video recommendations: where to drop them
+Client names are approved (21 Dec 2026); logos and video recommendations are not supplied yet.
+Nothing renders on the Work cards until the files exist. When they arrive, put them here:
+- `src/assets/clients/halcyon-golf-travel.svg`
+- `src/assets/clients/pure-padel.svg`
+- `public/video/` for the video recommendations
+
+Logos stay monochrome and small (brief §9). The card data is `src/content/work-cards.yaml`.
+
 ## Local Server
 - **Always serve on localhost** — never screenshot a `file:///` URL.
 - `npm run dev` → `http://localhost:3000` (port pinned in `astro.config.mjs`).
@@ -88,6 +97,9 @@ If you are unsure whether a claim is publishable, it is not. Check the brief's "
 - **Typography:** DM Sans (display + wordmark), Inter (body), IBM Plex Mono (labels, meta, stack
   tags). No fourth typeface. Tight tracking on large headings, `1.6` line-height on body.
 - **Animations:** Only animate `transform` and `opacity`. Never `transition-all`.
+  Exception: stroke-dashoffset is allowed on the inline mark SVG, to draw its own paths, and on the
+  Blueprint figure's dashed connectors (src/components/Blueprint.astro, Prompt B) and the services
+  fan's hovered curve (src/components/ServicesFan.astro, Prompt C); nowhere else.
 - **Interactive states:** Every clickable element needs hover, focus-visible and active states.
 - **Spacing:** Use the token scale. Never a random value.
 - **Depth:** Layer surfaces (`--surface` → `--surface-2`), don't leave everything on one z-plane.
@@ -95,6 +107,7 @@ If you are unsure whether a claim is publishable, it is not. Check the brief's "
 ## Hard Rules — from the brief §9
 - No light mode, no theme toggle.
 - No second accent colour, **no gradients on the cyan, no glow effects on the symbol.**
+- Glow is off on the opener; the lit dot is a plain white sphere.
 - No stock photography, no abstract "AI" imagery, no neural-network illustrations.
 - No hours-saved percentages, ROI figures, or "up to X%" claims anywhere.
 - No client logos until approved; even then, monochrome and small.

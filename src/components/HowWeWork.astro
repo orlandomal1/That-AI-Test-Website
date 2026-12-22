@@ -1,0 +1,229 @@
+---
+/**
+ * How we work (Prompt C step 4): four cards as a scroll-assembled stack.
+ *
+ * The section is 240vh with a sticky 80vh stage. As it scrolls through, the cards go from an
+ * isometric pile (rotateX 58deg, rotateZ -10deg, 90px apart in z, gathered on the stage centre) to
+ * their resting layout: a row of four, or a 2 x 2 grid under 680px. The resting layout is plain
+ * CSS and is the end state, so no-JS and reduced motion show it at once, in a normal-height
+ * section. The script sets one number, --k (1 = pile, 0 = laid out), from scroll progress; every
+ * card's transform is derived from it. Only transform animates. All four cards take the tallest
+ * card's measured height.
+ */
+const steps = [
+  {
+    name: 'Scope',
+    title: 'A free audit of what you run',
+    body: 'We map your systems, talk openly about the pain points, and write down where things could go wrong before anything is built.',
+  },
+  {
+    name: 'Design',
+    title: 'A plan your team signs off',
+    body: 'The system is planned with the people who will use it, in their words, and signed off before any build begins.',
+  },
+  {
+    name: 'Build',
+    title: 'With you every step of the way',
+    body: 'Founder-led and reachable by phone. Changes and redesigns are welcome as we go, not logged for a later phase.',
+  },
+  {
+    name: 'Hand over',
+    title: 'Tested live, documented, supported',
+    body: 'Rigorous testing on live data after go-live, complete docs and SOPs for running it, extra support in the months after, and a retainer where it is needed.',
+  },
+];
+// Step numbers are sequence labels generated from the order, not figures.
+const label = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section id="how-we-work" class="hww" aria-labelledby="how-we-work-heading" data-hww>
+  <div class="hww__stage">
+    <div class="u-container u-container--wide hww__inner">
+      <h2 id="how-we-work-heading" class="u-label hww__eyebrow">How we work</h2>
+      <ol class="hww__cards" data-hww-cards>
+        {
+          steps.map((step, i) => (
+            <li class="hww__card" data-hww-card>
+              <p class="hww__step">
+                <span class="hww__num">{label(i)}</span> {step.name}
+              </p>
+              <h3 class="hww__title">{step.title}</h3>
+              <p class="hww__body">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hww {
+    --k: 0;
+    position: relative;
+    block-size: 240vh;
+  }
+
+  .hww__stage {
+    position: sticky;
+    inset-block-start: max(10vh, var(--header-h));
+    display: grid;
+    align-items: center;
+    min-block-size: 80vh;
+    perspective: 100rem;
+  }
+
+  .hww__inner {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .hww__cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+    transform-style: preserve-3d;
+  }
+
+  .hww__card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    min-block-size: var(--card-h, auto);
+    padding: var(--space-6);
+    background: var(--surface-2);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-md);
+    transform-origin: center;
+    transform: translate3d(calc(var(--dx, 0px) * var(--k)), calc(var(--dy, 0px) * var(--k)), 0)
+      rotateX(calc(58deg * var(--k))) rotateZ(calc(-10deg * var(--k))) translateZ(calc(var(--z, 0px) * var(--k)));
+    will-change: transform;
+  }
+
+  .hww__step {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--track-mono);
+    color: var(--ink-muted);
+  }
+
+  .hww__num {
+    color: var(--ink);
+  }
+
+  .hww__title {
+    font-size: var(--step-1);
+    letter-spacing: var(--track-snug);
+    line-height: var(--lead-snug);
+  }
+
+  .hww__body {
+    font-size: var(--step--1);
+    color: var(--ink-dim);
+  }
+
+  /* 2 x 2 under 680px, sized so the grid fits a phone screen under the header. */
+  @media (max-width: 679px) {
+    .hww__inner {
+      gap: var(--space-4);
+    }
+
+    .hww__cards {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+    }
+
+    .hww__card {
+      gap: var(--space-2);
+      padding: var(--space-3);
+    }
+
+    .hww__step {
+      font-size: var(--step--2);
+    }
+
+    .hww__title {
+      font-size: var(--step-0);
+    }
+
+    .hww__body {
+      font-size: var(--step--2);
+      line-height: var(--lead-snug);
+    }
+  }
+
+  /* Reduced motion: the laid-out cards in an ordinary section. */
+  @media (prefers-reduced-motion: reduce) {
+    .hww {
+      block-size: auto;
+      padding-block: var(--section-y);
+    }
+
+    .hww__stage {
+      position: static;
+      min-block-size: 0;
+    }
+
+    .hww__card {
+      transform: none;
+      will-change: auto;
+    }
+  }
+</style>
+
+<script>
+  import { easeInOut } from '../lib/figureRuntime';
+
+  /** Spec: 90px between cards in z. Drawing geometry, not spacing. */
+  const Z_STEP = 90;
+
+  function mount(section: HTMLElement) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const list = section.querySelector<HTMLElement>('[data-hww-cards]');
+    const cards = [...section.querySelectorAll<HTMLElement>('[data-hww-card]')];
+    if (!list || !cards.length) return;
+    let near = false;
+    let raf = 0;
+
+    /** Equal heights, and each card's offset from the stack centre in its resting layout. */
+    function measure() {
+      list!.style.removeProperty('--card-h');
+      const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+      list!.style.setProperty('--card-h', `${tallest}px`);
+      const cx = list!.offsetWidth / 2;
+      const cy = list!.offsetHeight / 2;
+      cards.forEach((card, i) => {
+        card.style.setProperty('--dx', `${cx - (card.offsetLeft + card.offsetWidth / 2)}px`);
+        card.style.setProperty('--dy', `${cy - (card.offsetTop + card.offsetHeight / 2)}px`);
+        // 01 on top of the pile.
+        card.style.setProperty('--z', `${(cards.length - 1 - i) * Z_STEP}px`);
+      });
+      update();
+    }
+
+    function update() {
+      raf = 0;
+      const rect = section.getBoundingClientRect();
+      const travel = rect.height - window.innerHeight;
+      const progress = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 1;
+      // Hold the pile briefly, spread through the middle, hold the row at the end.
+      const e = easeInOut(Math.min(1, Math.max(0, (progress - 0.12) / 0.66)));
+      section.style.setProperty('--k', String(1 - e));
+    }
+
+    const queue = () => {
+      if (near && !raf) raf = requestAnimationFrame(update);
+    };
+
+    new IntersectionObserver(([entry]) => {
+      near = entry.isIntersecting;
+      queue();
+    }).observe(section);
+    window.addEventListener('scroll', queue, { passive: true });
+    new ResizeObserver(measure).observe(list);
+    document.fonts.ready.then(measure);
+    measure();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-hww]').forEach(mount);
+</script>

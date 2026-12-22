@@ -21,14 +21,10 @@ stack:
   - Postgres
   - Railway
 
-card:
-  problem: Every trip quote was built twice.
-  result: Now it's one click and ten seconds.
-
 seo:
   title: Operations automation for {client:lower}
   description: >-
-    How {client:lower} stopped building every trip quote twice — once on a Monday.com board, once
+    How {client:lower} stopped building every trip quote twice: once on a Monday.com board, once
     by hand as a client-facing WeTravel page. Now it's one click and about ten seconds.
   ogTitle: Every trip quote was built twice
 
@@ -76,7 +72,7 @@ built:
 
     - name: Photo itinerary builder
       body: >-
-        Composes each day from the operator's own content library — course, hotel, dinner and
+        Composes each day from the operator's own content library: course, hotel, dinner and
         activity slides, tee times, transfer pickups with driver contact. Conditional sections
         appear only when relevant (ballot guidance only on St Andrews trips, for example).
         Deterministic: the same board always produces the same page.

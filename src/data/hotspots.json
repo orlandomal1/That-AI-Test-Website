@@ -1,0 +1,23 @@
+{
+  "$comment": "Link targets: /#how-we-work (homepage, how we work), /services#integrations and /services#dashboards (services page sections).",
+  "hotspots": [
+    {
+      "anchor": "left-tip",
+      "title": "Your systems today",
+      "body": "The spreadsheet, inbox and booking tool you already run, and the work that lands in them.",
+      "link": { "label": "How we work: the free audit", "href": "/#how-we-work" }
+    },
+    {
+      "anchor": "centre",
+      "title": "The bridge",
+      "body": "Integrations and automation carrying work from one side to the other, entered once.",
+      "link": { "label": "Integrations", "href": "/services#integrations" }
+    },
+    {
+      "anchor": "right-tip",
+      "title": "Your system, streamlined",
+      "body": "The same tools, connected: one entry, every record updated, sorted and ready to use.",
+      "link": { "label": "Dashboards", "href": "/services#dashboards" }
+    }
+  ]
+}

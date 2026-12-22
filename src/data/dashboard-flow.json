@@ -1,0 +1,7 @@
+{
+  "$comment": "DashboardFlow default. For a specific dashboard (a CRM, a report) add a file beside this one with the same shape and pass its path relative to src/data as the component's data prop. No digits: numbers shown in a figure come from src/site.config.ts.",
+  "left": ["Leads", "Data", "Software"],
+  "right": "Centralised dashboard",
+  "title": "ONE CENTRALISED DASHBOARD",
+  "caption": "every lead, every number, one screen"
+}

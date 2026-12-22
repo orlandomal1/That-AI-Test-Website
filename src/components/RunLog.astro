@@ -1,0 +1,349 @@
+---
+/**
+ * Integrations service figure: a terminal-style panel showing one integration run.
+ *
+ * Each step's line appears after its delayMs, stamped by a fake clock that only moves forward
+ * (start time from the approval config). The newest line carries a blinking cursor. The panel keeps
+ * the last seven lines (five when compact) and starts a new run every 14s; each finished run adds
+ * one to the counter beneath, which starts at an example figure from the approval config.
+ *
+ * The status pill reads "illustrative" and a footnote says so, unless live is true. The server
+ * renders the whole first run, so no-JS and reduced motion both show the full sequence at rest.
+ * Runs only while on screen.
+ *
+ * Data: src/data/runlog.json. compact: true inside the homepage services fan row.
+ */
+import runlog from '../data/runlog.json';
+import { figure, assertNoBareNumbers } from '../lib/figures';
+
+interface Props {
+  /** True only once this panel shows a real client's live run. */
+  live?: boolean;
+  compact?: boolean;
+}
+
+const { live = false, compact = false } = Astro.props;
+
+const LOOP_MS = 14000;
+const keep = compact ? 5 : 7;
+
+assertNoBareNumbers(runlog.name, 'src/data/runlog.json name');
+for (const step of runlog.steps) assertNoBareNumbers(step.label, 'src/data/runlog.json steps');
+const total = runlog.steps.reduce((sum, s) => sum + s.delayMs, 0);
+if (total >= LOOP_MS) throw new Error(`[RunLog] Steps take ${total}ms; a run must fit in ${LOOP_MS}ms.`);
+
+const clockStart = figure('runlog_clock_start').value;
+const [hh, mm, ss] = clockStart.split(':').map(Number);
+const startSeconds = hh * 3600 + mm * 60 + ss;
+const stamp = (secs: number) =>
+  [Math.floor(secs / 3600) % 24, Math.floor(secs / 60) % 60, Math.floor(secs) % 60]
+    .map((n) => String(n).padStart(2, '0'))
+    .join(':');
+
+// The first run, server-rendered.
+let elapsed = 0;
+const lines = runlog.steps.map((step) => {
+  elapsed += step.delayMs;
+  return { time: stamp(startSeconds + elapsed / 1000), label: step.label, done: step.done };
+});
+
+const records = Number(figure('runlog_records_example').value);
+const payload = JSON.stringify({ steps: runlog.steps, startSeconds, loopMs: LOOP_MS, keep, records });
+---
+
+<figure class:list={['runlog', { 'runlog--compact': compact }]} data-runlog={payload}>
+  <div class="runlog__panel">
+    <header class="runlog__head">
+      <span class="runlog__name">{runlog.name}</span>
+      <span class:list={['runlog__pill', { 'runlog__pill--live': live }]}>
+        {live ? 'live' : 'illustrative'}
+      </span>
+    </header>
+    <ol class="runlog__lines" style={`--lines: ${keep}`}>
+      {
+        lines.slice(-keep).map((line) => (
+          <li class:list={['runlog__line', { 'is-done': line.done }]}>
+            <span class="runlog__time">{line.time}</span>
+            <span class="runlog__mark">{line.done ? 'done' : 'ok'}</span>
+            <span class="runlog__label">{line.label}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <p class="runlog__counter">
+    <span data-runlog-count>{records.toLocaleString('en-GB')}</span> records kept in step, example figure
+  </p>
+  {
+    !live && (
+      <figcaption class="runlog__note">
+        Illustrative sequence: it shows the pattern, not a client's live system.
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .runlog {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    max-inline-size: 100%;
+    font-family: var(--font-mono);
+  }
+
+  .runlog__panel {
+    background: var(--surface-device);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .runlog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-5);
+    border-block-end: var(--border-width) solid var(--border);
+    font-size: var(--step--1);
+    letter-spacing: var(--track-mono);
+    color: var(--ink-dim);
+  }
+
+  .runlog__name {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .runlog__pill {
+    flex: none;
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font-size: var(--step--2);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .runlog__pill--live {
+    border-color: var(--border-accent);
+    color: var(--accent);
+  }
+
+  /* Fixed height for the kept lines; the newest sits at the bottom and older ones scroll off,
+     fading out at the top edge. Lines added by the script carry no scoped-style attribute, so
+     every selector below the list is :global. */
+  .runlog__lines {
+    --rows: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    block-size: calc(
+      var(--lines) * (var(--rows) * var(--step--1) * var(--lead-snug) + var(--space-2)) + var(--space-8)
+    );
+    mask-image: linear-gradient(to bottom, transparent, var(--ink) var(--space-8));
+    padding: var(--space-4) var(--space-5);
+    overflow: hidden;
+    font-size: var(--step--1);
+    line-height: var(--lead-snug);
+  }
+
+  .runlog__lines :global(.runlog__line) {
+    display: grid;
+    grid-template-columns: auto 4ch 1fr;
+    gap: var(--space-3);
+    flex: none;
+  }
+
+  .runlog__lines :global(.runlog__time),
+  .runlog__lines :global(.runlog__mark) {
+    color: var(--ink-muted);
+  }
+
+  .runlog__lines :global(.runlog__label) {
+    color: var(--ink-dim);
+  }
+
+  .runlog__lines :global(.is-done .runlog__mark),
+  .runlog__lines :global(.is-done .runlog__label) {
+    color: var(--accent);
+  }
+
+  /* The cursor on the newest line. Opacity only. */
+  .runlog__lines :global(.is-active .runlog__label::after) {
+    content: '';
+    display: inline-block;
+    inline-size: 0.6em;
+    block-size: 1.1em;
+    margin-inline-start: var(--space-1);
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: runlog-blink 1s steps(1) infinite;
+  }
+
+  .runlog[data-paused] .runlog__lines :global(.is-active .runlog__label::after) {
+    animation-play-state: paused;
+  }
+
+  @keyframes runlog-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .runlog__counter,
+  .runlog__note {
+    font-size: var(--step--2);
+    letter-spacing: var(--track-mono);
+    color: var(--ink-muted);
+  }
+
+  .runlog__counter span {
+    color: var(--ink);
+  }
+
+  .runlog--compact .runlog__note {
+    display: none;
+  }
+
+  /* Narrow: labels wrap to about two rows, and the ok/done column gives way to the label. */
+  @media (max-width: 640px) {
+    .runlog__lines {
+      --rows: 1.9;
+    }
+
+    .runlog__lines :global(.runlog__line) {
+      grid-template-columns: auto 1fr;
+    }
+
+    .runlog__lines :global(.runlog__mark) {
+      display: none;
+    }
+  }
+
+  /* Still under reduced motion and on phones (nothing moves on a phone but the scroll). */
+  @media (prefers-reduced-motion: reduce), (max-width: 639px) {
+    .runlog__lines :global(.is-active .runlog__label::after) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { watchMotion, watchVisibility } from '../lib/figureRuntime';
+
+  interface Step {
+    label: string;
+    delayMs: number;
+    done: boolean;
+  }
+  interface Payload {
+    steps: Step[];
+    startSeconds: number;
+    loopMs: number;
+    keep: number;
+    records: number;
+  }
+
+  function mount(figure: HTMLElement) {
+    const list = figure.querySelector('.runlog__lines');
+    const count = figure.querySelector('[data-runlog-count]');
+    if (!list || !count) return;
+    const data = JSON.parse(figure.dataset.runlog ?? '{}') as Payload;
+
+    // The fake clock, in ms since startSeconds. It only ever moves forward.
+    let clockMs = 0;
+    let records = data.records;
+    let timers: number[] = [];
+    let started = false;
+    let visible = false;
+    let reduced = false;
+
+    const stamp = () => {
+      const secs = data.startSeconds + clockMs / 1000;
+      return [Math.floor(secs / 3600) % 24, Math.floor(secs / 60) % 60, Math.floor(secs) % 60]
+        .map((n) => String(n).padStart(2, '0'))
+        .join(':');
+    };
+
+    function addLine(step: Step) {
+      list!.querySelector('.is-active')?.classList.remove('is-active');
+      const li = document.createElement('li');
+      li.className = `runlog__line is-active${step.done ? ' is-done' : ''}`;
+      for (const [cls, text] of [
+        ['runlog__time', stamp()],
+        ['runlog__mark', step.done ? 'done' : 'ok'],
+        ['runlog__label', step.label],
+      ]) {
+        const span = document.createElement('span');
+        span.className = cls;
+        span.textContent = text;
+        li.append(span);
+      }
+      list!.append(li);
+      while (list!.children.length > data.keep) list!.firstElementChild?.remove();
+    }
+
+    function run() {
+      let at = 0;
+      for (const step of data.steps) {
+        at += step.delayMs;
+        const delay = step.delayMs;
+        timers.push(
+          window.setTimeout(() => {
+            clockMs += delay;
+            addLine(step);
+            if (step.done) {
+              records += 1;
+              count!.textContent = records.toLocaleString('en-GB');
+            }
+          }, at),
+        );
+      }
+      const rest = data.loopMs - at;
+      timers.push(
+        window.setTimeout(() => {
+          clockMs += rest;
+          run();
+        }, data.loopMs),
+      );
+    }
+
+    function stop() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+
+    function update() {
+      stop();
+      if (reduced) {
+        figure.dataset.paused = '';
+        return;
+      }
+      if (!visible) {
+        figure.dataset.paused = '';
+        return;
+      }
+      delete figure.dataset.paused;
+      if (!started) {
+        // Replace the server-rendered run with a live one, from an empty log.
+        list!.replaceChildren();
+        started = true;
+      }
+      run();
+    }
+
+    watchMotion((r) => {
+      reduced = r;
+      update();
+    });
+    watchVisibility(figure, (v) => {
+      visible = v;
+      update();
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-runlog]').forEach(mount);
+</script>

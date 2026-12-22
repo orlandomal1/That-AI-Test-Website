@@ -10,6 +10,9 @@
  * media query conditions. There are exactly two, used sparingly; container queries are preferred:
  *     640px   — case-study visuals and diagrams reflow to vertical
  *     1024px  — nav collapses, multi-column grids become single column
+ * Two more come from the brief:
+ *     480px: the founder pill hides while the on-screen keyboard is open below this width
+ *     860px: the Work cards go two across from this width
  */
 
 :root {
@@ -83,14 +86,50 @@
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 8px;
+  --radius-pill: 999px;
   --border-width: 1px;
 
   --dur-fast: 140ms;
   --dur: 240ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* ── Service figures (src/components: DashboardFlow, RunLog, OneOutput, AppMockups,
+        Blueprint). Values from the Prompt B spec. The canvas figures read these at runtime. ── */
+  --surface-device: #0f1315; /* ground of the mockup phone, audit card and run log */
+  --fig-grid: rgb(255 255 255 / 0.06);   /* dot grid */
+  --fig-link: rgb(255 255 255 / 0.22);   /* links and connectors */
+  --fig-line: rgb(255 255 255 / 0.30);   /* rings, device and box borders */
+  --fig-perspective: rgb(255 255 255 / 0.07); /* the services fan's perspective grid */
+  --accent-halo: rgb(0 229 255 / 0.25);  /* the 9px halo round a travelling pulse */
+  --fig-label: 0.6875rem;    /* 11px: uppercase mono labels inside drawings */
+  --fig-grid-step: 1.5rem;   /* 24px: dot grid pitch */
+  --device-w: 14.375rem;     /* 230px: phone mockup width */
+  --device-w-compact: 12.5rem;
+  --device-radius: 1.875rem; /* 30px: phone mockup corner */
+  --panel-max: 32.5rem;      /* 520px: audit card max width */
+
+  /* ── Image library demo (src/components/ImageLibrary.astro) ─────────── */
+  --ink-faint: rgb(255 255 255 / 0.5);  /* hints, file paths, struck-through tags; 0.5 keeps 4.5:1 on --surface-2 */
+  --lib-portrait: 22.5rem;   /* 360px: height of a portrait photo in the drawer */
+  --lib-list-max: 27rem;     /* 430px: the folder view's scrolling list */
+  --lib-col-date: 7rem;      /* folder view: Modified column */
+  --lib-col-size: 4.5rem;    /* folder view: Size column */
+
+  /* ── GEO audit figure (src/components/GeoScan.astro) ──────────────────── */
+  --geo-card-min: 7.625rem;  /* 122px: an engine card's minimum height */
+  --geo-bar-label: 4.5rem;   /* 72px: score part name column */
+  --geo-bar-value: 3.25rem;  /* 52px: score part value column */
+  --geo-dot: 0.375rem;       /* 6px: bar thickness and fix-list dot */
+
+  /* ── Social media agent figure (src/components/SocialFlow.astro) ─────── */
+  --social-draft-min: 9.375rem; /* 150px: a draft card's minimum width and height */
+  --social-table-min: 26.875rem; /* 430px: the matrix scrolls sideways inside its panel below this */
+  --social-cell: 1.375rem;   /* 22px: a matrix checkbox */
+  --social-swatch-unit: 0.0625rem; /* 1px: the aspect swatches are drawn in the data's units */
+
   /* ── Chrome ──────────────────────────────────────────────────────────── */
   --header-h: 4.5rem;
+  --founder-disc: 2.125rem;  /* 34px: the founder pill's photo and phone discs */
 }
 
 /* Brief §9: no light mode, no theme toggle. The site is dark, full stop.

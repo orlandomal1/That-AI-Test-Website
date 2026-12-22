@@ -1,0 +1,948 @@
+---
+/**
+ * Opener: the homepage's first screen.
+ *
+ * LAYERS, back to front
+ *   1. Ambient field: not the opener's own. The site-wide layer (src/components/AmbientField.astro)
+ *      runs behind every page, and the stage is transparent over it.
+ *   2. Wire assembly (three.js, src/lib/openerScene.ts). The section is 220vh with a sticky 100vh
+ *      stage; scroll progress p drives the mark assembling from scattered wire segments in three
+ *      equal steps: left curl, right curl, then the bridge (left dot → bar → right dot).
+ *   3. Finished object. At p = 1 a lit dot travels the bar every 2 s, three hotspot buttons are
+ *      projected onto the mark (left tip, centre, right tip), and hover / focus / tap opens a card at
+ *      the bottom-left of the stage. Escape closes it. With solidAtEnd the wireframe hands over to
+ *      the solid mark in the chosen finish (src/lib/markMaterials.ts).
+ *   4. Tagline. Two words on a line the width of the mark, each arriving as its curl completes.
+ *
+ * FIRST FRAME
+ *   Full layout: the first screen is the field and the scattered wires, no text. The headline (h1),
+ *   sub-line and CTA follow the 220vh track in normal flow, never hidden, so they come into view as
+ *   the stage releases at p = 1. On phones that reads as the finished mark, then the copy beneath.
+ *   The headline, sub, CTA, tagline and the lockup SVG are server-rendered, so LCP never waits on
+ *   JavaScript. three.js is a dynamic import inside the island and is fetched only when DESKTOP
+ *   (below) matches; on every other device it is never requested.
+ *
+ * FALLBACK: phones, prefers-reduced-motion, no fine pointer, or WebGL unavailable
+ *   The inline SVG is the whole experience. Below desktop it draws itself in the same three steps
+ *   with stroke-dashoffset (arcs 170, bar 92; 0.7 s each, in order), the dots scale in at the start
+ *   and end of the bar, a white dot then travels the bar on a 2.2 s loop, and the words follow their
+ *   curls. On phones (under 640px) and under reduced motion it shows the finished mark at once,
+ *   words in place: on a phone nothing moves but the scroll (Prompt C step 8). The hotspot
+ *   cards render as a plain list. The section is an ordinary hero, not 220vh.
+ *   The site-wide field is a single still frame on phones and under reduced motion.
+ *
+ *   Which mode applies is decided by one media query, written twice because CSS cannot share it
+ *   with JS: here in DESKTOP and in the `@media` block below. Keep them identical. If WebGL fails
+ *   after the query matched, the island adds .is-flat and the fallback takes over.
+ */
+import Cta from './Cta.astro';
+// hotspots.json: its link targets are the homepage's #how-we-work and the /services sections.
+import { hotspots } from '../data/hotspots.json';
+import {
+  ARC_PATH,
+  ARC_STROKE,
+  BAR_HALF_LENGTH,
+  BAR_STROKE,
+  DOT_RADIUS,
+  LOGO_COLOURS,
+  SYMBOL_VIEWBOX,
+} from '../lib/logo-geometry';
+import type { FinishName } from '../lib/markMaterials';
+import type { Density, Layout } from '../lib/openerScene';
+
+interface Props {
+  /**
+   * split: copy left, object right. full: no copy column; the mark is centred on the stage and the
+   * copy follows the 220vh section in normal flow, coming into view as the assembly completes.
+   */
+  layout?: Layout;
+  /**
+   * full layout only. false (default): the first screen is the field and the scattered wires, no
+   * text; headline, sub-line and CTA sit below the stage, always rendered and visible. true: the
+   * copy overlays the stage bottom-centre, the headline on screen from the first frame, smaller,
+   * growing to full size as the sub-line and CTA arrive with the completed assembly.
+   */
+  firstFrame?: boolean;
+  headline: string;
+  sub: string;
+  cta: { label: string; href?: string };
+  /** Left-hand tagline word, under the human curl. */
+  word1: string;
+  /** Right-hand tagline word, under the system curl, in cyan. */
+  word2: string;
+  finish?: FinishName;
+  density?: Density;
+  solidAtEnd?: boolean;
+  /**
+   * Cyan radial glow behind the mark and a halo on the travelling dot. Off by default: brief §9
+   * forbids glow effects on the symbol. Kept as a switch so it can be judged on screen.
+   */
+  glow?: boolean;
+}
+
+const {
+  layout = 'full',
+  firstFrame = false,
+  headline,
+  sub,
+  cta,
+  word1,
+  word2,
+  finish = 'matte',
+  density = 'medium',
+  solidAtEnd = false,
+  glow = false,
+} = Astro.props;
+
+/** The copy sits inside the stage in the split layout and in full with firstFrame; else below it. */
+const copyInStage = layout === 'split' || firstFrame;
+
+const config = JSON.stringify({ finish, density, solidAtEnd, glow });
+---
+
+<section
+  class="opener"
+  data-opener
+  data-layout={layout}
+  data-first-frame={String(firstFrame)}
+  data-config={config}
+  aria-labelledby="opener-heading"
+>
+  <div class="opener__track" data-track>
+    <div class="opener__stage" data-stage>
+      {glow && <div class="opener__glow" aria-hidden="true" />}
+      <canvas class="opener__gl" data-gl aria-hidden="true"></canvas>
+
+      <div class="opener__grid u-container u-container--wide">
+        {
+          copyInStage && (
+            <div class="opener__copy">
+              <h1 id="opener-heading" class="opener__headline">{headline}</h1>
+              <p class="opener__sub">{sub}</p>
+              <div class="opener__cta">
+                <Cta label={cta.label} href={cta.href} />
+              </div>
+            </div>
+          )
+        }
+
+        <figure class="opener__figure">
+          <div class="opener__mark" data-mark>
+            <svg viewBox={SYMBOL_VIEWBOX} fill="none" aria-hidden="true" focusable="false">
+              <g stroke-linecap="round" fill="none" stroke-width={ARC_STROKE}>
+                <path class="mark__arc mark__arc--human" d={ARC_PATH.human} stroke={LOGO_COLOURS.human} />
+                <path class="mark__arc mark__arc--system" d={ARC_PATH.system} stroke={LOGO_COLOURS.system} />
+              </g>
+              <path
+                class="mark__bar"
+                d={`M ${-BAR_HALF_LENGTH} 0 H ${BAR_HALF_LENGTH}`}
+                stroke={LOGO_COLOURS.bridge}
+                stroke-width={BAR_STROKE}
+                stroke-linecap="butt"
+              />
+              <circle class="mark__dot mark__dot--left" cx={-BAR_HALF_LENGTH} cy="0" r={DOT_RADIUS} fill={LOGO_COLOURS.bridge} />
+              <circle class="mark__dot mark__dot--right" cx={BAR_HALF_LENGTH} cy="0" r={DOT_RADIUS} fill={LOGO_COLOURS.bridge} />
+              <circle class="mark__travel" cx={-BAR_HALF_LENGTH} cy="0" r={BAR_STROKE / 2} fill={LOGO_COLOURS.human} />
+            </svg>
+          </div>
+          <figcaption class="opener__tagline">
+            <span class="opener__word opener__word--1">{word1}</span>
+            <span class="opener__word opener__word--2">{word2}</span>
+          </figcaption>
+        </figure>
+
+        {
+          copyInStage && (
+            <ul class="opener__list">
+              {
+                hotspots.map((spot) => (
+                  <li class="opener__list-item">
+                    <h2 class="opener__card-title">{spot.title}</h2>
+                    <p class="opener__card-body">{spot.body}</p>
+                    <a class="opener__card-link" href={spot.link.href}>{spot.link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          )
+        }
+      </div>
+
+      <div class="opener__hotspots" data-hotspots>
+        {
+          hotspots.map((spot) => (
+            <button
+              type="button"
+              class="hotspot"
+              data-anchor={spot.anchor}
+              aria-label={spot.title}
+              aria-expanded="false"
+              aria-controls={`opener-card-${spot.anchor}`}
+            >
+              <span class="hotspot__ring" aria-hidden="true" />
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        hotspots.map((spot) => (
+          <div class="opener__card" id={`opener-card-${spot.anchor}`} data-card={spot.anchor} hidden>
+            <p class="opener__card-title">{spot.title}</p>
+            <p class="opener__card-body">{spot.body}</p>
+            <a class="opener__card-link" href={spot.link.href}>{spot.link.label}</a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    !copyInStage && (
+      <div class="opener__after u-container u-container--wide">
+          <div class="opener__copy">
+            <h1 id="opener-heading" class="opener__headline">{headline}</h1>
+            <p class="opener__sub">{sub}</p>
+            <div class="opener__cta">
+              <Cta label={cta.label} href={cta.href} />
+            </div>
+          </div>
+          <ul class="opener__list">
+            {
+              hotspots.map((spot) => (
+                <li class="opener__list-item">
+                  <h2 class="opener__card-title">{spot.title}</h2>
+                  <p class="opener__card-body">{spot.body}</p>
+                  <a class="opener__card-link" href={spot.link.href}>{spot.link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+      </div>
+    )
+  }
+
+  <noscript>
+    <style is:inline>
+      .opener__track { height: auto !important; }
+      .opener__mark svg, .opener__word { visibility: visible !important; opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+</section>
+
+<style>
+  /* ── Fallback / first frame: this is the default; the desktop block overrides it ───────────── */
+
+  .opener {
+    --p: 0;
+    position: relative;
+  }
+
+  .opener__stage {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--header-h));
+    padding-block: var(--space-12) var(--space-16);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .opener__gl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .opener__gl,
+  .opener__glow,
+  .opener__hotspots,
+  .opener__card {
+    display: none;
+  }
+
+  .opener__grid {
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .opener__headline {
+    font-size: var(--step-6);
+    letter-spacing: var(--track-tight);
+    line-height: var(--lead-tight);
+    max-width: 12ch;
+  }
+
+  .opener__sub {
+    max-width: var(--measure);
+    margin-block: var(--space-6) var(--space-10);
+    font-size: var(--step-1);
+    color: var(--ink-dim);
+  }
+
+  /* The figure: the mark, and the tagline on a line exactly as wide as it. */
+  .opener__figure {
+    --mark: min(100%, 18rem);
+    display: grid;
+    justify-content: center;
+    gap: var(--space-6);
+    margin: 0;
+  }
+
+  .opener__mark {
+    width: var(--mark);
+    aspect-ratio: 1;
+  }
+
+  .opener__mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .opener__tagline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-4);
+    width: var(--mark);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    letter-spacing: var(--track-snug);
+    line-height: var(--lead-tight);
+    white-space: nowrap;
+  }
+
+  .opener__word--1 {
+    justify-self: start;
+    color: var(--ink);
+  }
+
+  .opener__word--2 {
+    justify-self: end;
+    color: var(--accent);
+  }
+
+  /* Hotspot copy, as a plain list. */
+  .opener__list {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .opener__list-item {
+    display: grid;
+    gap: var(--space-2);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--border-width) solid var(--border-strong);
+  }
+
+  .opener__card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    letter-spacing: var(--track-snug);
+  }
+
+  .opener__card-body {
+    color: var(--ink-dim);
+  }
+
+  .opener__card-link {
+    justify-self: start;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--track-mono);
+  }
+
+  /* ── The SVG draws itself: left curl, right curl, then the bridge ─────────────────────────── */
+
+  .mark__arc {
+    stroke-dasharray: 170;
+    stroke-dashoffset: 170;
+    animation: mark-draw 0.7s linear forwards;
+  }
+
+  .mark__arc--system {
+    animation-delay: 0.7s;
+  }
+
+  .mark__bar {
+    stroke-dasharray: 92;
+    stroke-dashoffset: 92;
+    animation: mark-draw 0.7s linear 1.4s forwards;
+  }
+
+  .mark__dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    animation: mark-pop 0.24s var(--ease) 1.4s forwards;
+  }
+
+  .mark__dot--right {
+    animation-delay: 2.1s;
+  }
+
+  .mark__travel {
+    opacity: 0;
+    animation: mark-travel 2.2s linear 2.4s infinite;
+  }
+
+  .opener__word {
+    animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both;
+  }
+
+  .opener__word--1 {
+    --from: calc(-1 * var(--space-10));
+  }
+
+  .opener__word--2 {
+    --from: var(--space-10);
+    animation-delay: 1.4s;
+  }
+
+  @keyframes mark-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes mark-pop {
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* translateX in px inside an SVG is user units: 92 = the bar's length. */
+  @keyframes mark-travel {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(92px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--from));
+    }
+  }
+
+  /* Reduced motion and phones: the finished mark at once, words already in place. No draw, no
+     travelling dot. On a phone nothing moves but the scroll (Prompt C step 8). */
+  @media (prefers-reduced-motion: reduce), (max-width: 639px) {
+    .mark__arc,
+    .mark__bar,
+    .mark__dot,
+    .mark__travel,
+    .opener__word {
+      animation: none;
+    }
+
+    .mark__arc,
+    .mark__bar {
+      stroke-dashoffset: 0;
+    }
+
+    .mark__dot {
+      transform: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .opener__grid {
+      grid-template-columns: 5fr 6fr;
+      column-gap: var(--space-16);
+    }
+
+    .opener__figure {
+      --mark: min(100%, 22rem);
+    }
+
+    .opener__tagline {
+      font-size: var(--step-2);
+    }
+
+    .opener__list {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ── Full layout, flat: the finished mark centred, the copy under it, hotspots as a list ───── */
+
+  .opener[data-layout='full'] {
+    & :is(.opener__grid, .opener__after) {
+      grid-template-columns: none;
+      justify-items: center;
+      text-align: center;
+    }
+
+    & .opener__figure {
+      order: -1;
+    }
+
+    & .opener__copy {
+      display: grid;
+      justify-items: center;
+    }
+
+    & .opener__headline {
+      max-width: 16ch;
+    }
+
+    & .opener__sub {
+      max-width: 32rem;
+    }
+
+    & .opener__list {
+      justify-self: stretch;
+      text-align: start;
+    }
+
+    /* Copy below the stage: the stage holds the mark alone and the copy follows straight under it. */
+    &[data-first-frame='false'] .opener__stage {
+      min-height: 0;
+      padding-block-end: 0;
+    }
+
+    & .opener__after {
+      display: grid;
+      gap: var(--space-12);
+      padding-block: var(--space-12) var(--space-16);
+    }
+
+    /* The finished mark, not the draw. */
+    & :is(.mark__arc, .mark__bar, .mark__dot, .mark__travel, .opener__word) {
+      animation: none;
+    }
+
+    & :is(.mark__arc, .mark__bar) {
+      stroke-dashoffset: 0;
+    }
+
+    & :is(.mark__dot, .opener__word) {
+      transform: none;
+    }
+  }
+
+  /* ── Desktop: wire assembly. KEEP IN SYNC with DESKTOP in the script below. ───────────────── */
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .opener:not(.is-flat) {
+      & .opener__track {
+        height: 220vh;
+      }
+
+      /* --opener-top is the header's measured height; the header wraps to two rows below 1024px. */
+      & .opener__stage {
+        position: sticky;
+        top: var(--opener-top, var(--header-h));
+        height: calc(100svh - var(--opener-top, var(--header-h)));
+        min-height: 0;
+        padding-block: 0;
+        align-items: stretch;
+      }
+
+      & .opener__grid {
+        grid-template-columns: 5fr 6fr;
+        column-gap: var(--space-16);
+      }
+
+      /* Copy sits high so the hotspot card, anchored bottom-left, never covers the CTA. */
+      & .opener__copy {
+        align-self: start;
+        padding-block-start: clamp(var(--space-8), 8svh, var(--space-20));
+      }
+
+      /* Sized from the viewport height as well as the width, so short screens keep room for copy. */
+      & .opener__figure {
+        --mark: min(100%, 44vw, 56svh);
+      }
+
+      & .opener__tagline {
+        font-size: var(--step-1);
+      }
+
+      /* The canvas paints the mark; the SVG stays in the layout as the slot it is fitted to. */
+      & .opener__mark svg {
+        visibility: hidden;
+      }
+
+      & .opener__gl {
+        display: block;
+        opacity: 0;
+        transition: opacity var(--dur) var(--ease);
+      }
+
+      &.is-ready .opener__gl {
+        opacity: 1;
+      }
+
+      & .opener__glow {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at var(--glow-x, 70%) var(--glow-y, 50%),
+          var(--accent),
+          transparent 22rem
+        );
+        opacity: calc(0.18 * var(--p));
+      }
+
+      /* Words arrive when their curl completes, driven by data-step from the island. */
+      & .opener__word {
+        animation: none;
+        opacity: 0;
+        transform: translateX(var(--from));
+        transition:
+          opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      &:is([data-step='1'], [data-step='2'], [data-step='3']) .opener__word--1,
+      &:is([data-step='2'], [data-step='3']) .opener__word--2 {
+        opacity: 1;
+        transform: none;
+      }
+
+      & .opener__list {
+        display: none;
+      }
+
+      & .opener__hotspots {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      & .opener__card {
+        display: grid;
+        gap: var(--space-2);
+        position: absolute;
+        /* Aligned to the wide container's content edge, not the viewport's. */
+        left: max(var(--gutter), calc((100% - var(--container-wide)) / 2 + var(--gutter)));
+        bottom: var(--space-10);
+        max-width: 22rem;
+        max-height: 32svh;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: var(--space-6);
+        background: var(--surface-2);
+        border: var(--border-width) solid var(--border-strong);
+        border-radius: var(--radius-md);
+      }
+
+      & .opener__card[hidden] {
+        display: none;
+      }
+
+      /* Set by the island when the card, bottom-left, would still overlap the copy. */
+      & .opener__card.is-under-mark {
+        left: var(--under-left);
+        top: var(--under-top);
+        bottom: auto;
+        width: var(--under-width);
+        max-width: none;
+      }
+    }
+
+    /* Full layout: the mark centred on the stage. */
+    .opener[data-layout='full']:not(.is-flat) {
+      & .opener__grid {
+        grid-template-columns: none;
+        padding-block: var(--space-6) var(--space-10);
+      }
+
+      & .opener__figure {
+        /* About half the stage height, never more than 60vw, with room for the tagline under it. */
+        --mark: min(52svh, 60vw, calc(100svh - var(--opener-top, var(--header-h)) - 12rem));
+        align-self: center;
+      }
+
+      & .opener__card {
+        left: var(--gutter);
+        max-width: min(22rem, calc((100% - 52svh) / 2 - var(--gutter) - var(--space-4)));
+      }
+
+      /* The copy below the stage, reached as the stage releases at p = 1. */
+      & .opener__after {
+        padding-block: var(--space-8) var(--space-20);
+      }
+    }
+
+    /* firstFrame: the copy overlays the stage bottom-centre, the headline on screen from the start. */
+    .opener[data-layout='full'][data-first-frame='true']:not(.is-flat) {
+      & .opener__grid {
+        grid-template-rows: 1fr auto;
+        row-gap: var(--space-6);
+      }
+
+      & .opener__figure {
+        /* Never so tall the copy cannot fit under it. */
+        --mark: min(48svh, 60vw, calc(100svh - var(--opener-top, var(--header-h)) - 22rem));
+      }
+
+      & .opener__copy {
+        align-self: end;
+        padding-block-start: 0;
+      }
+
+      & .opener__sub {
+        margin-block: var(--space-4) var(--space-6);
+      }
+
+      /* Smaller at first; full size with the sub-line and CTA when the assembly completes. */
+      & :is(.opener__headline, .opener__sub, .opener__cta) {
+        transition:
+          opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+          visibility 0s linear 0.7s;
+      }
+
+      & .opener__headline {
+        transform: scale(0.62);
+        transform-origin: 50% 100%;
+      }
+
+      & :is(.opener__sub, .opener__cta) {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(var(--space-4));
+      }
+
+      &[data-step='3'] :is(.opener__headline, .opener__sub, .opener__cta) {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-delay: 0s;
+      }
+
+      /* Bottom-left from the stage edge, sized to stay clear of the centred copy (up to 38rem). */
+      & .opener__card {
+        max-width: min(22rem, calc((100% - 38rem) / 2 - var(--gutter) - var(--space-4)));
+      }
+    }
+  }
+
+  /* Split layout on short screens: a slightly smaller headline and tighter rhythm in the copy. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) and (max-height: 760px) and (prefers-reduced-motion: no-preference) {
+    .opener[data-layout='split']:not(.is-flat) {
+      & .opener__headline {
+        font-size: var(--step-5);
+      }
+
+      & .opener__sub {
+        margin-block: var(--space-4) var(--space-6);
+      }
+    }
+  }
+
+  /* Full layout below 1200px: no room beside the copy, so the card opens top-left instead. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 900px) and (max-width: 1199px) and (prefers-reduced-motion: no-preference) {
+    .opener[data-layout='full']:not(.is-flat) .opener__card {
+      top: var(--space-6);
+      bottom: auto;
+      max-width: min(22rem, calc((100% - 52svh) / 2 - var(--gutter) - var(--space-4)));
+    }
+  }
+
+  /* Hotspot buttons. Positioned by the island each frame via transform; shown only at p = 1. */
+  .hotspot {
+    --size: var(--space-10);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur) var(--ease),
+      visibility 0s linear var(--dur);
+  }
+
+  .opener[data-step='3'] .hotspot {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .hotspot__ring {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--surface);
+    transform: scale(0.45);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  .hotspot:hover .hotspot__ring,
+  .hotspot[aria-expanded='true'] .hotspot__ring {
+    transform: scale(0.6);
+  }
+
+  .hotspot:active .hotspot__ring {
+    transform: scale(0.4);
+  }
+
+  .hotspot:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  /** KEEP IN SYNC with the desktop @media block in this component's styles. */
+  const DESKTOP =
+    '(hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference)';
+
+  const root = document.querySelector<HTMLElement>('[data-opener]');
+  if (root) init(root);
+
+  function webglAvailable() {
+    try {
+      return !!document.createElement('canvas').getContext('webgl2');
+    } catch {
+      return false;
+    }
+  }
+
+  function init(root: HTMLElement) {
+    const config = JSON.parse(root.dataset.config ?? '{}');
+    // Layers 2–3: three.js, desktop only.
+    if (!matchMedia(DESKTOP).matches) return;
+    const fallback = () => root.classList.add('is-flat');
+    if (!webglAvailable()) return fallback();
+
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const slot = root.querySelector<HTMLElement>('[data-mark]')!;
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-gl]')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.hotspot')];
+    const hotspots = new Map(buttons.map((b) => [b.dataset.anchor!, b as HTMLElement]));
+
+    wireCards(root, buttons);
+
+    // Stick under the header as it actually renders, not as --header-h assumes.
+    const header = document.querySelector<HTMLElement>('body > header.header');
+    if (header) {
+      const setTop = () => root.style.setProperty('--opener-top', `${header.offsetHeight}px`);
+      setTop();
+      new ResizeObserver(setTop).observe(header);
+    }
+
+    import('../lib/openerScene')
+      .then(({ mountOpener }) => {
+        mountOpener(
+          {
+            section: root.querySelector<HTMLElement>('[data-track]')!,
+            stage,
+            slot,
+            copy: root.querySelector<HTMLElement>('.opener__copy')!,
+            canvas,
+            hotspots,
+            onStep: (step) => {
+              root.dataset.step = String(step);
+              if (step < 3) closeCards(root, buttons);
+            },
+            onProgress: (p) => root.style.setProperty('--p', p.toFixed(3)),
+          },
+          config,
+        );
+        root.classList.add('is-ready');
+      })
+      .catch(fallback);
+  }
+
+  function closeCards(root: HTMLElement, buttons: HTMLButtonElement[]) {
+    for (const b of buttons) b.setAttribute('aria-expanded', 'false');
+    for (const c of root.querySelectorAll<HTMLElement>('[data-card]')) {
+      c.hidden = true;
+      c.classList.remove('is-under-mark');
+      c.style.maxHeight = '';
+    }
+  }
+
+  /**
+   * Split layout: the card sits bottom-left (CSS, max-height 32svh). If that would overlap the
+   * headline, sub-line or CTA, it first shrinks to the room left under the copy and scrolls. Only
+   * when that room is too small to read in (under 10rem) does it move under the mark.
+   */
+  function placeSplitCard(root: HTMLElement, card: HTMLElement) {
+    card.classList.remove('is-under-mark');
+    card.style.maxHeight = '';
+    const copy = root.querySelector<HTMLElement>('.opener__copy')!.getBoundingClientRect();
+    const box = card.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(document.documentElement).fontSize); // 1rem
+    if (box.top >= copy.bottom + gap || box.left >= copy.right) return;
+
+    const room = box.bottom - (copy.bottom + gap);
+    if (room >= 10 * gap) {
+      card.style.maxHeight = `${room}px`;
+      return;
+    }
+
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!.getBoundingClientRect();
+    const figure = root.querySelector<HTMLElement>('.opener__figure')!.getBoundingClientRect();
+    card.style.setProperty('--under-top', `${figure.bottom - stage.top + gap}px`);
+    const mark = root.querySelector<HTMLElement>('[data-mark]')!.getBoundingClientRect();
+    card.style.setProperty('--under-left', `${mark.left - stage.left}px`);
+    card.style.setProperty('--under-width', `${mark.width}px`);
+    card.style.maxHeight = `${Math.max(stage.bottom - figure.bottom - 2 * gap, 4 * gap)}px`;
+    card.classList.add('is-under-mark');
+  }
+
+  /** Hover, focus or tap opens one card; Escape closes it. */
+  function wireCards(root: HTMLElement, buttons: HTMLButtonElement[]) {
+    const open = (button: HTMLButtonElement) => {
+      closeCards(root, buttons);
+      button.setAttribute('aria-expanded', 'true');
+      const card = root.querySelector<HTMLElement>(`[data-card="${button.dataset.anchor}"]`);
+      if (!card) return;
+      card.hidden = false;
+      if (root.dataset.layout === 'split') placeSplitCard(root, card);
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('pointerenter', () => open(button));
+      button.addEventListener('focus', () => open(button));
+      button.addEventListener('click', () => open(button));
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const openButton = buttons.find((b) => b.getAttribute('aria-expanded') === 'true');
+      if (!openButton) return;
+      const focusInCard = document.activeElement?.closest('[data-card]');
+      closeCards(root, buttons);
+      if (focusInCard) openButton.focus({ preventScroll: true });
+    });
+  }
+</script>

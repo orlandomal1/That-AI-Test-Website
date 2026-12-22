@@ -25,6 +25,13 @@ body {
   overflow-x: hidden;
 }
 
+/* The ambient field (AmbientField.astro) is fixed at z-index 0; the page sits over it, transparent. */
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+
 h1,
 h2,
 h3,

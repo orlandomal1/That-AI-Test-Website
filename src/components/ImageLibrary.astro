@@ -1,0 +1,194 @@
+---
+/**
+ * The Smart Image Library section and its demo, ported from design/image-library/ (Prompt D).
+ *
+ *   part="full": eyebrow, headline, the two paragraphs, the four stat tiles, the demo, the
+ *                closing line, the CTA and the quote slot (the /work/image-library page).
+ *   part="app":  the demo alone (.lib-app: toolbar, grid, drawer and its note), for /services.
+ *
+ * Copy is the design file's, word for word, with two substitutions: the client name comes from
+ * the approval config ({purepadel}), and every number comes from the figures list in
+ * src/site.config.ts as {fig:key}; fillFigures() fails the build on any other digit. The one
+ * exception is the example file name in the first paragraph, which is a name, not a figure.
+ *
+ * The photo set is src/data/image-library.json, inlined as JSON for section.js (bundled below),
+ * so the demo makes no network request. Replace that file to swap in approved photos: keep the
+ * ids and set demo.src per photo.
+ *
+ * One instance per page: the demo's element ids (lib-q, lib-drawer, lib-data) are fixed.
+ */
+import { getCollection } from 'astro:content';
+import data from '../data/image-library.json';
+import { assertNoForbidden, assertPublicSafe, clientTokens, entryOf, interpolate, isApproved } from '../lib/approvals';
+import { figure, fillFigures } from '../lib/figures';
+import Approved from './Approved.astro';
+import Quote from './Quote.astro';
+import '../styles/image-library.css';
+
+interface Props {
+  part?: 'full' | 'app';
+}
+
+const { part = 'full' } = Astro.props;
+
+/** A file name, not a figure: kept out of fillFigures so its digits are not read as a claim. */
+const EXAMPLE_FILE = 'DSC03596-HDR.jpg';
+
+const where = 'src/components/ImageLibrary.astro';
+const text = (copy: string): string => {
+  const out = interpolate(fillFigures(copy, where), clientTokens).replace('@file', EXAMPLE_FILE);
+  assertPublicSafe(out, where);
+  assertNoForbidden(out, where);
+  return out;
+};
+
+// The demo's photo count is a registered figure; the data file must agree with it.
+const demoCount = Number(figure('library_demo_photos').value);
+if (data.photos.length !== demoCount) {
+  throw new Error(
+    `[ImageLibrary] src/data/image-library.json has ${data.photos.length} photos; ` +
+      `figures.library_demo_photos says ${demoCount}. Update one to match the other.`,
+  );
+}
+// The library's own tag vocabulary names the client ("... logo visible"). The data file stays as the
+// library returns it; while the client name is unapproved, the copy inlined in the page says "club".
+const clientName = entryOf('client_purepadel').approvedValue;
+const unnamed = (json: string): string =>
+  isApproved('client_purepadel')
+    ? json
+    : json.replace(new RegExp(clientName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), 'club');
+const dataJson = unnamed(JSON.stringify(data));
+assertPublicSafe(dataJson, 'src/data/image-library.json');
+assertNoForbidden(dataJson, 'src/data/image-library.json');
+
+// "Work · 03": this is the case page after the ones in the work collection, numbered by order.
+const caseNumber = String((await getCollection('work')).length + 1).padStart(2, '0');
+
+const paras = [
+  text(
+    '{purepadel} had {fig:library_photos} photos in {fig:library_folders} folders, moved from Dropbox to SharePoint along the way. Finding one meant knowing which folder it lived in and opening files called @file one at a time, so the same few shots went out again and again while the rest sat unseen.',
+  ),
+  text(
+    "In about three weeks we built a library that reads every photo. Each one now carries a plain-English description, around {fig:library_tag_categories} tag categories, a rights status and a crop for every format. Folder rules lock the tags that must not drift, the model's observations sit beneath them, and a human fix beats both. The team asks for what they need in plain words, from a chat connector, a password-protected gallery or their design agency's deck tool, and new uploads are tagged within the hour.",
+  ),
+];
+
+const stats = [
+  { value: '{fig:library_files}', label: 'files read, across {fig:library_folders} folders' },
+  {
+    value: '{fig:library_distinct}',
+    label: 'distinct photographs once exact, near and burst duplicates were folded together',
+  },
+  {
+    value: '{fig:library_cost_per_photo}',
+    label:
+      "model cost per photo: about {fig:library_model_cost} for the whole library, hosting around {fig:library_hosting} a month in the client's name",
+  },
+  {
+    value: 'Day {fig:library_live_day}',
+    label: 'full library in use; the pilot was demonstrated on day {fig:library_pilot_day}',
+  },
+].map((s) => ({ value: text(s.value), label: text(s.label) }));
+
+const note = text(
+  'Simplified demo. Twenty-six placeholder photos and a search that runs in your browser on the tags, the descriptions and a small synonyms table. The real library searches {fig:library_indexed} photos by meaning (text and image embeddings, tag boosts, synonyms and a reranker) and answers through a Claude connector, a gallery and an API. Click any card to see what the system saw.',
+);
+
+const closing = text(
+  'The same build works for any business sitting on a pile of photos, documents or recordings: a library that has read all of it, answers in plain words and says how sure it is.',
+);
+
+const suggestions = [
+  'laughing group at the net',
+  'empty court at dusk',
+  'sponsor branding visible',
+  'hero shot of the terrace',
+  'snow on the courts',
+];
+---
+
+<section
+  class:list={['lib', { 'lib--app': part === 'app' }]}
+  data-lib
+  data-files={figure('library_files').value}
+  data-folders={figure('library_folders').value}
+  id={part === 'full' ? 'image-library' : undefined}
+  aria-labelledby={part === 'full' ? 'lib-h' : undefined}
+  aria-label={part === 'app' ? 'Image library demo' : undefined}
+>
+  {
+    part === 'full' && (
+      <>
+        <p class="lib-eyebrow">Work · {caseNumber} · Searchable image library</p>
+        <h2 class="lib-h" id="lib-h">
+          Every photo, found by describing it.
+        </h2>
+        <div class="lib-paras">
+          {paras.map((p) => <p>{p}</p>)}
+        </div>
+        <ul class="lib-stats" aria-label="Project figures">
+          {stats.map((s) => (
+            <li>
+              <b>{s.value}</b>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <div class="lib-app" data-lib-app>
+    <div class="lib-bar">
+      <div class="lib-view" role="group" aria-label="View">
+        <button type="button" data-view="folder" aria-pressed="false">The folder</button>
+        <button type="button" data-view="library" aria-pressed="true">The library</button>
+      </div>
+      <div class="lib-search">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <label class="sr" for="lib-q">Search the library by describing the photo you need</label>
+        <input id="lib-q" type="search" placeholder="Describe the photo you need" autocomplete="off" spellcheck="false" />
+        <button type="button" class="lib-clear" aria-label="Clear the search" hidden>&times;</button>
+      </div>
+      <div class="lib-chips">
+        <span>Try</span>
+        {suggestions.map((s) => <button type="button" aria-pressed="false">{s}</button>)}
+      </div>
+    </div>
+    <p class="lib-status" aria-live="polite"></p>
+    <div class="lib-folder" hidden></div>
+    <ul class="lib-grid" aria-label="Photos"></ul>
+    <div class="lib-pager">
+      <button type="button" class="lib-btn" data-prev>Prev</button>
+      <span data-pos aria-live="polite"></span>
+      <button type="button" class="lib-btn" data-next>Next</button>
+    </div>
+    <p class="lib-note">{note}</p>
+  </div>
+
+  {
+    part === 'full' && (
+      <>
+        <p class="lib-close">{closing}</p>
+        <a class="lib-cta" href="/contact">
+          Book the free audit
+        </a>
+        <Approved name="quote_purepadel_library">
+          <Quote name="quote_purepadel_library" />
+          <div slot="pending" class="lib-quote">
+            Client quote, shown once approved
+          </div>
+        </Approved>
+      </>
+    )
+  }
+</section>
+
+<script type="application/json" id="lib-data" set:html={dataJson.replace(/</g, '\\u003c')} />
+
+<script>
+  import '../scripts/image-library.js';
+</script>

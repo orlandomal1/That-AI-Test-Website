@@ -1,0 +1,14 @@
+{
+  "$comment": "AppMockups site-audit card. client and approval are approval-config keys (src/site.config.ts): the name comes from client, and the card carries an 'illustrative' pill until approval is approved. The findings count shown is the figure audit_findings_count, which must equal the number of findings here. No digits in this file.",
+  "client": "client_purepadel",
+  "approval": "audit_findings_purepadel",
+  "title": "site audit",
+  "summary": "before the rebuild starts",
+  "findings": [
+    { "finding": "booking takes six taps from the home screen", "note": "two is possible" },
+    { "finding": "court prices are not on the court page", "note": "members ask the desk" },
+    { "finding": "the membership form loses what you typed on a phone", "note": "a lost lead each time" },
+    { "finding": "fixtures live in a PDF nobody can search", "note": "a results screen instead" }
+  ],
+  "footer": "then a clickable prototype, then the brief agencies quote against"
+}

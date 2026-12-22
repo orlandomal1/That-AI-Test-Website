@@ -1,0 +1,132 @@
+---
+/**
+ * /work/image-library: the Pure Padel Smart Image Library case page (Prompt D step 4).
+ *
+ * The case-page header (h1 = the client, from the approval config, then the Sector / Engagement /
+ * Duration row), the client's logo and video
+ * when their files exist, the ImageLibrary section in full, then the closing CTA.
+ *
+ * Optional client files; nothing renders for a slot until its file is there:
+ *   src/assets/clients/pure-padel.svg                logo, shown monochrome and small (brief §9)
+ *   public/video/pure-padel-image-library.mp4        the client video
+ *   public/video/pure-padel-image-library.vtt        its captions (rendered as a track if present)
+ *   public/video/pure-padel-image-library.jpg        its poster (if present)
+ *
+ * Indexing follows routeGates in src/site.config.ts: noindex until client_purepadel is approved.
+ */
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Close from '../../components/Close.astro';
+import ImageLibrary from '../../components/ImageLibrary.astro';
+import MetaRow from '../../components/MetaRow.astro';
+import { clientTokens, interpolate, resolve } from '../../lib/approvals';
+import { fillFigures } from '../../lib/figures';
+
+const where = 'src/pages/work/image-library.astro';
+const title = interpolate('Smart image library for {purepadel:lower}', clientTokens);
+const description = interpolate(
+  fillFigures(
+    '{fig:library_photos} photos in {fig:library_folders} folders. Now any of them, found by describing it.',
+    where,
+  ),
+  clientTokens,
+);
+const client = resolve('client_purepadel', { case: 'sentence' });
+
+// Confirmed 22 Dec 2026, word for word. Numbers come from the figures config.
+const meta = [
+  { label: 'Sector', value: 'Sport and leisure, a padel club chain with {fig:library_clubs} clubs' },
+  {
+    label: 'Engagement',
+    value:
+      'Smart image library: {fig:library_photos} photos read, described and tagged by AI, searchable from inside Claude',
+  },
+  {
+    label: 'Duration',
+    value: 'About three weeks: pilot on day {fig:library_pilot_day}, full library on day {fig:library_live_day}',
+  },
+].map((item) => ({ ...item, value: fillFigures(item.value, where) }));
+
+const logos = import.meta.glob<{ default: ImageMetadata }>('../../assets/clients/pure-padel.svg', {
+  eager: true,
+});
+const logo = Object.values(logos)[0]?.default;
+
+const VIDEO = 'video/pure-padel-image-library';
+const has = (file: string) => existsSync(path.join(process.cwd(), 'public', file));
+const video = has(`${VIDEO}.mp4`)
+  ? {
+      src: `/${VIDEO}.mp4`,
+      captions: has(`${VIDEO}.vtt`) ? `/${VIDEO}.vtt` : null,
+      poster: has(`${VIDEO}.jpg`) ? `/${VIDEO}.jpg` : undefined,
+    }
+  : null;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="case">
+    <header class="case__header u-container u-container--wide">
+      <h1 class="case__title">{client}</h1>
+      <MetaRow meta={meta} ctx={clientTokens} />
+      {logo && <img class="case__logo" src={logo.src} width={logo.width} height={logo.height} alt={client} />}
+    </header>
+
+    {
+      video && (
+        <div class="case__video u-container u-container--wide">
+          <video controls preload="none" poster={video.poster} aria-label={`${client}: the image library in use`}>
+            <source src={video.src} type="video/mp4" />
+            {video.captions && <track kind="captions" src={video.captions} srclang="en" label="English" default />}
+          </video>
+        </div>
+      )
+    }
+
+    <div class="case__library u-container u-container--wide">
+      <ImageLibrary />
+    </div>
+  </article>
+
+  <Close />
+</BaseLayout>
+
+<style>
+  .case__header {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+    padding-block: var(--space-20) var(--space-10);
+  }
+
+  .case__title {
+    font-size: var(--step-5);
+    max-width: 18ch;
+  }
+
+  /* Brief §9: client logos monochrome and small. */
+  .case__logo {
+    display: block;
+    width: auto;
+    height: var(--space-8);
+    filter: grayscale(1);
+    opacity: 0.8;
+  }
+
+  .case__video {
+    padding-block-end: var(--space-12);
+  }
+
+  .case__video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--surface-2);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .case__library {
+    padding-block-end: var(--section-y);
+  }
+</style>
