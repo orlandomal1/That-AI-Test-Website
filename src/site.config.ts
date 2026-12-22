@@ -229,8 +229,15 @@ export const contact = {
   bookingUrl: null as string | null,
   email: 'orlando@thataiconsultancy.com',
   linkedin: 'https://www.linkedin.com/company/that-ai-consultancy',
-  companyReg: 'That AI Consultancy Ltd, registered in England & Wales, company no. TODO',
+  /** Companies House number. The footer's registration line renders only once this is set. */
+  companyNumber: null as string | null,
 } as const;
+
+/** The footer's registered-company line, or null while the company number is missing. */
+export const companyReg = (): string | null =>
+  contact.companyNumber
+    ? `That AI Consultancy Ltd, registered in England & Wales, company no. ${contact.companyNumber}`
+    : null;
 
 /** Where the primary CTA points. Booking link if we have one, email if we don't. */
 export const ctaHref = (): string =>
