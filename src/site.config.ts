@@ -113,7 +113,10 @@ export type FigureKey =
   | 'runlog_records_example'
   | 'loyalty_stamps_total'
   | 'loyalty_stamps_earned'
-  | 'audit_findings_count';
+  | 'audit_findings_count'
+  | 'followup_day_1'
+  | 'followup_day_2'
+  | 'followup_day_3';
 
 export interface Figure {
   value: string;
@@ -151,6 +154,21 @@ export const figures = {
     value: '4',
     status: 'illustrative',
     note: 'AppMockups audit card: "N findings". Must equal the findings in src/data/audit.json; the build checks.',
+  },
+  followup_day_1: {
+    value: '1',
+    status: 'illustrative',
+    note: 'Blueprint lead-handling follow-up ladder, first nudge. The pattern, not a client setting.',
+  },
+  followup_day_2: {
+    value: '3',
+    status: 'illustrative',
+    note: 'Blueprint follow-up ladder, second nudge.',
+  },
+  followup_day_3: {
+    value: '7',
+    status: 'illustrative',
+    note: 'Blueprint follow-up ladder: the lead comes back to you.',
   },
 } as const satisfies Record<FigureKey, Figure>;
 

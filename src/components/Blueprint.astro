@@ -1,0 +1,371 @@
+---
+/**
+ * Lead handling service figure: a system drawing in inline SVG, built from a JSON definition.
+ *
+ * A definition (src/data/blueprints/*.json) names its boxes once: each has a title and at most one
+ * more line, or a set of pills, or a follow-up clock whose tick labels are pills. A box marked
+ * accent (the That AI layer) is stroked cyan. Two layouts place the same boxes: wide for
+ * containers from 820px, narrow below, because a wide drawing scaled to a phone would shrink its
+ * text past reading. Connectors are orthogonal point lists that route around the boxes; they are
+ * dashed and flow with stroke-dashoffset (the one place outside the opener's mark where that
+ * property animates; see CLAUDE.md). No muted detail lines, no dimension lines, no title block.
+ *
+ * Guarantees, checked at build time: every label fits inside its box (estimated from the font's
+ * advance width), every pill and the clock sit inside their box, and every number shown is a
+ * {fig:key} from the approval config.
+ *
+ * Connectors flow only while on screen and never under reduced motion.
+ * compact: true inside the homepage services fan row (no section heading; the row has its own).
+ */
+import { fillFigures } from '../lib/figures';
+
+interface BoxDef {
+  title: string;
+  line?: string;
+  accent?: boolean;
+  pills?: string[];
+  clock?: string[];
+}
+type Rect = [number, number, number, number];
+type Pt = [number, number];
+interface LayoutDef {
+  viewBox: [number, number];
+  font: { title: number; body: number; pill: number };
+  pillHeight: number;
+  titleAt: Pt;
+  boxes: Record<string, Rect>;
+  pillColumns?: Record<string, number>;
+  /** Stack the follow-up clock as a vertical ladder (narrow layouts), instead of a row. */
+  clockStacked?: boolean;
+  connectors: Pt[][];
+}
+interface Definition {
+  title: string;
+  heading: string;
+  boxes: Record<string, BoxDef>;
+  layouts: { wide: LayoutDef; narrow: LayoutDef };
+}
+
+interface Props {
+  /** Definition path relative to src/data/blueprints, without .json. */
+  drawing?: string;
+  compact?: boolean;
+}
+
+const { drawing = 'lead-handling', compact = false } = Astro.props;
+
+const files = import.meta.glob<Definition>('../data/blueprints/*.json', { eager: true, import: 'default' });
+const def = files[`../data/blueprints/${drawing}.json`];
+if (!def) throw new Error(`[Blueprint] No definition at src/data/blueprints/${drawing}.json.`);
+const where = `src/data/blueprints/${drawing}.json`;
+
+// Advance width per em: IBM Plex Mono is exactly 0.6; Inter averages under 0.56 for this copy.
+const MONO_EM = 0.6;
+const BODY_EM = 0.56;
+const PILL_PAD = 10;
+const GAP = 10;
+
+const fill = (t: string) => fillFigures(t, where);
+const title = fill(def.title);
+const heading = fill(def.heading);
+
+function fits(text: string, size: number, em: number, room: number, what: string) {
+  if (text.length * size * em > room) {
+    throw new Error(`[Blueprint] "${text}" (${what}) does not fit its box in ${where}. Widen the box.`);
+  }
+}
+
+interface Text {
+  x: number;
+  y: number;
+  text: string;
+  size: number;
+  cls: string;
+  anchor?: 'middle';
+}
+interface Shape {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  cls: string;
+  rx: number;
+}
+
+function build(name: 'wide' | 'narrow') {
+  const L = def.layouts[name];
+  const f = L.font;
+  const pad = Math.round(f.title * 1.4);
+  const shapes: Shape[] = [];
+  const texts: Text[] = [];
+  const ticks: { x: number; y1: number; y2: number }[] = [];
+  const axes: { x1: number; x2: number; y: number }[] = [];
+  const hticks: { x1: number; x2: number; y: number }[] = [];
+  const vaxes: { x: number; y1: number; y2: number }[] = [];
+
+  for (const [id, box] of Object.entries(def.boxes)) {
+    const rect = L.boxes[id];
+    if (!rect) throw new Error(`[Blueprint] Layout ${name} has no place for box "${id}" in ${where}.`);
+    const [x, y, w, h] = rect;
+    const inner = w - pad * 2;
+    const bottom = y + h - pad * 0.5;
+    shapes.push({ x, y, w, h, cls: box.accent ? 'bp__box bp__box--accent' : 'bp__box', rx: 4 });
+
+    const boxTitle = fill(box.title);
+    fits(boxTitle, f.title, MONO_EM, inner, `${id} title`);
+    let base = y + pad + f.title * 0.75;
+    texts.push({ x: x + pad, y: base, text: boxTitle, size: f.title, cls: box.accent ? 'bp__title bp__title--accent' : 'bp__title' });
+
+    if (box.line) {
+      const line = fill(box.line);
+      fits(line, f.body, BODY_EM, inner, `${id} line`);
+      base += f.body * 1.6;
+      texts.push({ x: x + pad, y: base, text: line, size: f.body, cls: 'bp__line' });
+    }
+    let top = base + f.title * 0.9;
+
+    if (box.pills) {
+      const cols = L.pillColumns?.[id] ?? 2;
+      const pw = (inner - GAP * (cols - 1)) / cols;
+      box.pills.forEach((raw, i) => {
+        const text = fill(raw);
+        fits(text, f.pill, BODY_EM, pw - PILL_PAD * 2, `${id} pill`);
+        const px = x + pad + (i % cols) * (pw + GAP);
+        const py = top + Math.floor(i / cols) * (L.pillHeight + GAP * 0.8);
+        if (py + L.pillHeight > bottom) throw new Error(`[Blueprint] Pills overflow box "${id}" (${name}) in ${where}.`);
+        shapes.push({ x: px, y: py, w: pw, h: L.pillHeight, cls: 'bp__pill', rx: L.pillHeight / 2 });
+        texts.push({ x: px + pw / 2, y: py + L.pillHeight / 2 + f.pill * 0.36, text, size: f.pill, cls: 'bp__pill-text', anchor: 'middle' });
+      });
+    }
+
+    if (box.clock && L.clockStacked) {
+      // The follow-up clock as a ladder: a time axis down the left, one pill per tick.
+      const labels = box.clock.map(fill);
+      const axisX = x + pad + 4;
+      const px = axisX + GAP * 1.6;
+      labels.forEach((text, i) => {
+        const pw = text.length * f.pill * BODY_EM + PILL_PAD * 2;
+        if (px + pw > x + w - pad) throw new Error(`[Blueprint] Clock pill "${text}" overflows box "${id}" (${name}) in ${where}.`);
+        const py = top + i * (L.pillHeight + GAP * 0.8);
+        if (py + L.pillHeight > bottom) throw new Error(`[Blueprint] Clock overflows box "${id}" (${name}) in ${where}.`);
+        shapes.push({ x: px, y: py, w: pw, h: L.pillHeight, cls: 'bp__pill', rx: L.pillHeight / 2 });
+        texts.push({ x: px + pw / 2, y: py + L.pillHeight / 2 + f.pill * 0.36, text, size: f.pill, cls: 'bp__pill-text', anchor: 'middle' });
+        hticks.push({ x1: axisX - 4, x2: px, y: py + L.pillHeight / 2 });
+      });
+      const last = top + (labels.length - 1) * (L.pillHeight + GAP * 0.8) + L.pillHeight / 2;
+      vaxes.push({ x: axisX, y1: top + L.pillHeight / 2, y2: last });
+    } else if (box.clock) {
+      // The follow-up clock: its tick labels are pills, left to right, over a time axis.
+      const labels = box.clock.map(fill);
+      const widths = labels.map((t) => t.length * f.pill * BODY_EM + PILL_PAD * 2);
+      const total = widths.reduce((a, b) => a + b, 0) + GAP * (labels.length - 1);
+      if (total > inner) throw new Error(`[Blueprint] Clock pills overflow box "${id}" (${name}) in ${where}.`);
+      const axisY = top + L.pillHeight + L.pillHeight * 0.6;
+      if (axisY + 4 > bottom) throw new Error(`[Blueprint] Clock overflows box "${id}" (${name}) in ${where}.`);
+      let px = x + pad;
+      labels.forEach((text, i) => {
+        const pw = widths[i];
+        shapes.push({ x: px, y: top, w: pw, h: L.pillHeight, cls: 'bp__pill', rx: L.pillHeight / 2 });
+        texts.push({ x: px + pw / 2, y: top + L.pillHeight / 2 + f.pill * 0.36, text, size: f.pill, cls: 'bp__pill-text', anchor: 'middle' });
+        ticks.push({ x: px + pw / 2, y1: top + L.pillHeight, y2: axisY + 4 });
+        px += pw + GAP;
+      });
+      axes.push({ x1: x + pad, x2: x + w - pad, y: axisY });
+    }
+  }
+
+  const connectors = L.connectors.map((pts) => `M ${pts.map((p) => p.join(' ')).join(' L ')}`);
+  return { name, L, shapes, texts, ticks, axes, hticks, vaxes, connectors };
+}
+
+const layouts = [build('wide'), build('narrow')];
+const uid = `bp-${drawing}-${compact ? 'c' : 'f'}`;
+const summary = `${title}. ${Object.values(def.boxes)
+  .map((b) => [b.title, b.line, ...(b.pills ?? []), ...(b.clock ?? [])].filter(Boolean).map((t) => fill(t as string)).join(': '))
+  .join('. ')}.`;
+---
+
+<figure class:list={['bp', { 'bp--compact': compact }]} data-blueprint>
+  {!compact && <h3 class="bp__heading">{heading}</h3>}
+  {
+    layouts.map(({ name, L, shapes, texts, ticks, axes, hticks, vaxes, connectors }) => (
+      <svg
+        class:list={['bp__svg', `bp__svg--${name}`]}
+        viewBox={`0 0 ${L.viewBox[0]} ${L.viewBox[1]}`}
+        role="img"
+        aria-label={summary}
+      >
+        <defs>
+          <marker
+            id={`${uid}-${name}-arrow`}
+            viewBox="0 0 8 8"
+            refX="7"
+            refY="4"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto-start-reverse"
+          >
+            <path class="bp__arrow" d="M 0 0 L 8 4 L 0 8 z" />
+          </marker>
+        </defs>
+        <text class="bp__heading-line" x={L.titleAt[0]} y={L.titleAt[1]} font-size={L.font.title}>
+          {title}
+        </text>
+        {connectors.map((d) => (
+          <path class="bp__conn" d={d} marker-end={`url(#${uid}-${name}-arrow)`} />
+        ))}
+        {shapes.map((s) => (
+          <rect class={s.cls} x={s.x} y={s.y} width={s.w} height={s.h} rx={s.rx} />
+        ))}
+        {axes.map((a) => (
+          <line class="bp__axis" x1={a.x1} y1={a.y} x2={a.x2} y2={a.y} />
+        ))}
+        {ticks.map((t) => (
+          <line class="bp__tick" x1={t.x} y1={t.y1} x2={t.x} y2={t.y2} />
+        ))}
+        {vaxes.map((a) => (
+          <line class="bp__axis" x1={a.x} y1={a.y1} x2={a.x} y2={a.y2} />
+        ))}
+        {hticks.map((t) => (
+          <line class="bp__tick" x1={t.x1} y1={t.y} x2={t.x2} y2={t.y} />
+        ))}
+        {texts.map((t) => (
+          <text class={t.cls} x={t.x} y={t.y} font-size={t.size} text-anchor={t.anchor === 'middle' ? 'middle' : undefined}>
+            {t.text}
+          </text>
+        ))}
+      </svg>
+    ))
+  }
+</figure>
+
+<style>
+  .bp {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    max-inline-size: 100%;
+  }
+
+  .bp__heading {
+    font-size: var(--step-3);
+    letter-spacing: var(--track-tight);
+  }
+
+  .bp__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .bp__svg--wide {
+    display: none;
+  }
+
+  /* The narrow layout is drawn for a phone; on a tablet it stays phone-sized, not doubled. */
+  .bp__svg--narrow {
+    max-inline-size: 30rem;
+  }
+
+  @container (min-width: 820px) {
+    .bp__svg--wide {
+      display: block;
+    }
+
+    .bp__svg--narrow {
+      display: none;
+    }
+  }
+
+  .bp__heading-line {
+    font-family: var(--font-mono);
+    letter-spacing: var(--track-mono);
+    fill: var(--ink-muted);
+  }
+
+  .bp__box {
+    fill: var(--surface-device);
+    stroke: var(--fig-line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bp__box--accent {
+    stroke: var(--accent);
+  }
+
+  .bp__title {
+    font-family: var(--font-mono);
+    letter-spacing: var(--track-mono);
+    fill: var(--ink);
+  }
+
+  .bp__title--accent {
+    fill: var(--accent);
+  }
+
+  .bp__line,
+  .bp__pill-text {
+    font-family: var(--font-body);
+    fill: var(--ink-dim);
+  }
+
+  .bp__pill {
+    fill: none;
+    stroke: var(--fig-line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bp__axis,
+  .bp__tick {
+    stroke: var(--fig-link);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bp__arrow {
+    fill: var(--fig-line);
+  }
+
+  /* Dashed connectors that flow toward their arrowheads. stroke-dashoffset is allowed here by
+     CLAUDE.md's exception for this figure. */
+  .bp__conn {
+    fill: none;
+    stroke: var(--fig-line);
+    stroke-width: 1.25;
+    stroke-dasharray: 5 5;
+    vector-effect: non-scaling-stroke;
+    animation: bp-flow 1.2s linear infinite;
+  }
+
+  .bp[data-paused] .bp__conn {
+    animation-play-state: paused;
+  }
+
+  @keyframes bp-flow {
+    to {
+      stroke-dashoffset: -10;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bp__conn {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { watchVisibility } from '../lib/figureRuntime';
+
+  // Connectors flow only while the drawing is on screen.
+  document.querySelectorAll<HTMLElement>('[data-blueprint]').forEach((figure) => {
+    figure.dataset.paused = '';
+    watchVisibility(figure, (visible) => {
+      if (visible) delete figure.dataset.paused;
+      else figure.dataset.paused = '';
+    });
+  });
+</script>
