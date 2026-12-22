@@ -1,0 +1,33 @@
+  <article class="idea">
+    <div class="head"><span class="eyebrow">Fig 15</span><h3>GEO audit: how AI assistants answer questions about your business</h3><span class="risk"><i></i><i class="off"></i><i class="off"></i> low risk</span></div>
+    <p class="prose">Built from the geo-agent repo: real questions put to real engines, every answer and source recorded, a 0 to 100 score with five parts, a league table against the competitors the engines themselves name, the facts they get wrong, and rescans so the score can be seen to move. The figure runs one scan on a fictional garden centre; nothing in it is a client number.</p>
+    <div class="viewport geo" id="geo-demo">
+      <div class="fig">FIG 15 · <b>GEO audit</b> · HTML + CSS, no library · a scan running on a fictional business</div>
+      <div class="geo-grid">
+        <div class="geo-q">
+          <div class="gk">The questions your customers ask <span class="gpill"><i></i>illustrative</span></div>
+          <ol class="gqs" id="geo-qs"></ol>
+          <p class="gnote">30 questions a scan, drafted from your site and the competitors the engines name, then frozen so every rescan asks the same thing.</p>
+        </div>
+        <div class="geo-engines" id="geo-engines"></div>
+        <div class="geo-score">
+          <div class="gk">Score · 0 to 100</div>
+          <div class="gring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="track"/><circle cx="40" cy="40" r="34" class="arc" id="geo-arc"/></svg><div><b id="geo-num">0</b><span id="geo-band">scanning</span></div></div>
+          <ul class="gbars" id="geo-bars"></ul>
+          <div class="gk">Named more often than you</div>
+          <ol class="gleague" id="geo-league"></ol>
+          <div class="gk">Facts the engines get wrong</div>
+          <ul class="gfix" id="geo-fixes"></ul>
+          <div class="gk">Rescans</div>
+          <div class="gtrend" id="geo-trend"></div>
+        </div>
+      </div>
+      <div class="ctrls"><button class="btn" id="geo-replay">Replay the scan</button></div>
+    </div>
+    <div class="cols">
+      <div><h4>What it says</h4><p>"This is what ChatGPT, Gemini, Perplexity and Google's AI Overviews say when your customers ask." The question list on the left is the thing clients recognise; the four engine cards show the answer each one gave (named, where in the list, which sources it leaned on, and the fact it got wrong); the score on the right turns it into one number with five parts and a direction of travel.</p></div>
+      <div><h4>Where it lives</h4><p>The GEO audit service row and its page. The same component, fed a real scan's score.json and narrative, becomes the client's own results page; the snapshot (10 questions, 3 engines) is the free first step and the natural call to action once you have decided to give it away.</p></div>
+      <div><h4>Build notes</h4><ul><li>Plain HTML and CSS, about 120 lines of JS; questions, answers, scores and the league table come from one JSON so a real scan's output can replace the fiction.</li><li>The five score parts and their maxima are the agent's own model (visibility 40, authority 15, accuracy 15, sources 10, readiness 20); the bands (invisible, marginal, contested, established, dominant) are its bands.</li><li>Engine names stay in the copy because prospects recognise them; they are a config list, so dropping one is one line. Reduced-motion shows the finished scan.</li></ul></div>
+    </div>
+  </article>
+

@@ -1,0 +1,65 @@
+
+/* ===== v6: GEO audit (Fig 15) ===== */
+.viewport.geo{aspect-ratio:auto;min-height:0;padding:46px 16px 56px}
+.geo-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.9fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media (max-width:980px){.geo-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.geo-score{grid-column:1/-1}}
+@media (max-width:600px){.geo-grid{grid-template-columns:1fr}}
+.geo .gk{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8E989D;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.geo .gpill{display:inline-flex;align-items:center;gap:6px;border:1px solid #00E5FF;color:#00E5FF;border-radius:999px;padding:2px 8px;letter-spacing:.1em}
+.geo .gpill i{width:6px;height:6px;border-radius:50%;background:#00E5FF}
+.geo .gqs{list-style:none;margin:0;padding:0;border:1px solid rgba(242,245,246,.18);border-radius:4px;background:#0F1315}
+.geo .gqs li{padding:10px 12px;border-top:1px solid rgba(242,245,246,.1);font-size:13px;line-height:1.4;color:#B5BEC2;display:grid;grid-template-columns:22px 1fr;gap:8px;transition:background .2s,color .2s}
+.geo .gqs li:first-child{border-top:0}
+.geo .gqs li .n{font-family:var(--font-mono);font-size:10.5px;color:#5E686D;padding-top:2px}
+.geo .gqs li.on{background:rgba(0,229,255,.07);color:#F2F5F6}
+.geo .gqs li.on .n{color:#00E5FF}
+.geo .gqs li.done{color:#8E989D}
+.geo .gqs li.done .n::after{content:" \2713";color:#00E5FF}
+.geo .gnote{margin:10px 0 0;font-size:12px;line-height:1.45;color:#8E989D}
+.geo-engines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:600px){.geo-engines{grid-template-columns:1fr}}
+.geo .geng{border:1px solid rgba(242,245,246,.18);border-radius:4px;background:#0F1315;padding:10px 12px 12px;min-height:122px;display:flex;flex-direction:column;gap:6px}
+.geo .geng .eh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F2F5F6}
+.geo .geng .eh small{font-size:10px;letter-spacing:.04em;color:#5E686D;text-transform:none}
+.geo .geng .ans{font-size:13px;line-height:1.4;color:#B5BEC2;min-height:38px}
+.geo .geng .ans b{color:#F2F5F6;font-weight:500}
+.geo .geng .ans b.yes{color:#00E5FF}
+.geo .geng .ans b.no{color:#8E989D}
+.geo .geng .src{display:flex;flex-wrap:wrap;gap:4px}
+.geo .geng .src span{font-family:var(--font-mono);font-size:10px;letter-spacing:.03em;color:#8E989D;border:1px solid rgba(242,245,246,.14);border-radius:999px;padding:2px 7px}
+.geo .geng .src span.own{color:#00E5FF;border-color:rgba(0,229,255,.5)}
+.geo .geng .wrong{font-family:var(--font-mono);font-size:10.5px;color:#FFB454;letter-spacing:.03em}
+.geo .geng .wrong::before{content:"\25B2  ";font-size:8px}
+.geo .geng.wait .ans{color:#5E686D}
+.geo .geng .cur{display:inline-block;width:.5em;height:1em;background:#00E5FF;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+.geo-score{border:1px solid rgba(242,245,246,.18);border-radius:4px;background:#0F1315;padding:12px 14px 14px}
+.geo .gring{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.geo .gring svg{width:64px;height:64px;flex:none}
+.geo .gring .track{fill:none;stroke:rgba(242,245,246,.14);stroke-width:5}
+.geo .gring .arc{fill:none;stroke:#00E5FF;stroke-width:5;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .4s ease}
+.geo .gring b{display:block;font-family:var(--font-display);font-weight:500;font-size:30px;letter-spacing:-.02em;line-height:1;color:#F2F5F6;font-variant-numeric:tabular-nums}
+.geo .gring span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8E989D}
+.geo .gbars{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.geo .gbars li{display:grid;grid-template-columns:72px 1fr 50px;gap:8px;align-items:center;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:#8E989D}
+.geo .gbars li i{display:block;height:6px;border-radius:3px;background:rgba(242,245,246,.1);overflow:hidden}
+.geo .gbars li i::after{content:"";display:block;height:100%;width:var(--w,0%);background:#00E5FF;transition:width .6s ease}
+.geo .gbars li em{font-style:normal;text-align:right;color:#F2F5F6;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:10px}
+.geo .gleague{list-style:none;margin:0 0 14px;padding:0}
+.geo .gleague li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;padding:5px 0;border-top:1px solid rgba(242,245,246,.1);font-size:12.5px;color:#B5BEC2;align-items:center}
+.geo .gleague li:first-child{border-top:0}
+.geo .gleague li .n{font-family:var(--font-mono);font-size:10.5px;color:#5E686D}
+.geo .gleague li em{font-style:normal;font-family:var(--font-mono);font-size:10.5px;color:#8E989D;font-variant-numeric:tabular-nums}
+.geo .gleague li.you{color:#F2F5F6}
+.geo .gleague li.you .n,.geo .gleague li.you em{color:#00E5FF}
+.geo .gfix{list-style:none;margin:0 0 14px;padding:0}
+.geo .gfix li{padding:5px 0 5px 14px;border-top:1px solid rgba(242,245,246,.1);font-size:12.5px;line-height:1.4;color:#B5BEC2;position:relative}
+.geo .gfix li:first-child{border-top:0}
+.geo .gfix li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:#FFB454}
+.geo .gfix li b{color:#F2F5F6;font-weight:500}
+.geo .gtrend{display:flex;align-items:flex-end;gap:10px;height:54px}
+.geo .gtrend div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--font-mono);font-size:10px;color:#8E989D;height:100%;justify-content:flex-end}
+.geo .gtrend div i{display:block;width:100%;background:rgba(242,245,246,.14);border-radius:2px 2px 0 0;height:var(--h,10%);transition:height .6s ease}
+.geo .gtrend div.on i{background:#00E5FF}
+.geo .gtrend div.next i{background:transparent;border:1px dashed rgba(242,245,246,.3)}
+.geo .gtrend div b{color:#F2F5F6;font-weight:500}
+@media (prefers-reduced-motion:reduce){.geo .gring .arc,.geo .gbars li i::after,.geo .gtrend div i{transition:none}.geo .geng .cur{animation:none;display:none}}

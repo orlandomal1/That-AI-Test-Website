@@ -1,0 +1,36 @@
+  <article class="idea">
+    <div class="head"><span class="eyebrow">Fig 16</span><h3>Social media agent: one upload, every platform</h3><span class="risk"><i></i><i class="off"></i><i class="off"></i> low risk</span></div>
+    <p class="prose">Built from the social-agent repo: the four screens a manager actually touches. Upload a photo and a rough note; the agent drafts a version for each network in a brand voice learnt from the website and the best past posts; the matrix decides which locations and which platforms each post reaches; approve, and it publishes or schedules through the official platform APIs. The figure plays the flow once for a fictional pub group, then the matrix is yours to tick.</p>
+    <div class="viewport social" id="social-demo">
+      <div class="fig">FIG 16 · <b>Social media agent</b> · HTML + CSS · the flow, played once · fictional pub group</div>
+      <ol class="ssteps" id="soc-steps"><li data-s="0">01 upload</li><li data-s="1">02 drafts</li><li data-s="2">03 where it goes</li><li data-s="3">04 approve</li></ol>
+      <div class="sgrid">
+        <div class="scompose">
+          <div class="sk">Compose</div>
+          <div class="sphoto"><span>sunday-roast.jpg · 3:2 · 4.1 MB</span></div>
+          <div class="snote"><span class="sl">Your note</span><p id="soc-note"></p></div>
+          <div class="slink"><span class="sl">Link</span>hartwellinns.co.uk/book</div>
+        </div>
+        <div class="sdrafts">
+          <div class="sk">Drafts, one per network <span class="gpill"><i></i>illustrative</span></div>
+          <div class="scards" id="soc-drafts"></div>
+        </div>
+        <div class="smatrix">
+          <div class="sk">Where it goes <small>tick a cell; the header ticks a column</small></div>
+          <table id="soc-matrix" aria-label="Locations by platforms"></table>
+          <div class="sfoot"><span class="sl" id="soc-when">Sun 09:00 · Europe/London</span><button class="btn primary" id="soc-approve">Approve 0 posts</button></div>
+        </div>
+        <div class="squeue">
+          <div class="sk">Queue</div>
+          <ol class="slist" id="soc-queue"><li class="empty">Nothing goes out without an approval.</li></ol>
+        </div>
+      </div>
+      <div class="ctrls"><button class="btn" id="soc-replay">Replay</button></div>
+    </div>
+    <div class="cols">
+      <div><h4>What it says</h4><p>"Write it once, it goes everywhere it should, and only there." The matrix is the idea that sells it: an offer that only applies to three of six sites only reaches those three, and a manager can see that before anything is sent. The approve step is deliberately visible so a client's head office trusts it.</p></div>
+      <div><h4>Where it lives</h4><p>The Social media agent service row and its page; the expanded row carries the three bullets (one upload every network; the matrix; approve, schedule, post). Built for hospitality groups, franchises and anyone running a dozen pages by hand.</p></div>
+      <div><h4>Build notes</h4><ul><li>Plain HTML and CSS with about 110 lines of JS; the drafts, platforms, locations and rulebook limits (caption caps, hashtag ranges, link placement, aspect ratios) come from one JSON that mirrors the app's rulebook.json.</li><li>The matrix is a real table: rows are locations, columns are platforms, greyed cells carry the reason (not connected); the approve button counts live.</li><li>The brand voice and the posts are fiction here; the real app learns the voice from the client's site and past posts. Reduced-motion shows the approved state.</li></ul></div>
+    </div>
+  </article>
+
