@@ -1,0 +1,351 @@
+---
+/**
+ * Business brain service figure: many systems, one brain. Inline SVG.
+ *
+ * Twelve input paths enter from the left. At t = 0 they are a seeded tangle ending at twelve
+ * scattered points on the right. At t = 1 every path has straightened and runs into a cyan bar
+ * between two hub rings at the centre, and one line leaves the hub for a single ring on the right,
+ * labelled BUSINESS BRAIN. Each path is three cubic segments whose points are interpolated between
+ * the two states, so the tangle visibly combs itself out.
+ *
+ * A slider (0 to 100) drives t through an ease-in-out. It plays once, 0 to 100 over 2.8s, when the
+ * figure first comes on screen; after that, or as soon as the reader touches it, the reader drives.
+ * The server renders the finished state, so no-JS and reduced motion show "after" with the slider
+ * at 100, and the slider still works under reduced motion.
+ *
+ * Tagged "in development". Nothing quantitative beyond the two labels under the slider.
+ * compact: true inside the homepage services fan row (shorter drawing).
+ */
+import { seeded } from '../lib/figureRuntime';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+/** Twelve, to match "twelve tools, twelve places to look" in the label under the slider. */
+const INPUTS = 12;
+const W = 1000;
+const H = compact ? 400 : 520;
+const MID = H / 2;
+const RING = 12;
+const RING_L = 455;
+const RING_R = 545;
+const BRAIN = { x: 880, r: 22 };
+
+type P = [number, number];
+const rand = seeded(20261222);
+const between = (lo: number, hi: number) => lo + rand() * (hi - lo);
+
+/** Ten points per path: P0, then (c1, c2, p) three times. */
+const paths = Array.from({ length: INPUTS }, (_, i) => {
+  const y = H * (0.07 + (0.86 * i) / (INPUTS - 1));
+  const entry: P = [RING_L - RING, MID];
+  const after: P[] = [
+    [0, y],
+    [100, y],
+    [200, y],
+    [300, y],
+    [370, y],
+    [400, MID],
+    entry,
+    entry,
+    entry,
+    entry,
+  ];
+  const end: P = [between(720, 960), between(H * 0.06, H * 0.94)];
+  const r = (x0: number, x1: number): P => [between(x0, x1), between(H * 0.04, H * 0.96)];
+  const before: P[] = [[0, y], r(60, 260), r(120, 380), r(200, 460), r(260, 620), r(320, 700), r(420, 700), r(500, 880), r(560, 940), end];
+  return { before, after };
+});
+
+const toD = (pts: P[]) => {
+  const f = (p: P) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  return `M ${f(pts[0])} C ${f(pts[1])} ${f(pts[2])} ${f(pts[3])} C ${f(pts[4])} ${f(pts[5])} ${f(pts[6])} C ${f(pts[7])} ${f(pts[8])} ${f(pts[9])}`;
+};
+
+const payload = JSON.stringify(paths);
+// The label column is centred on the brain ring and runs to the figure's right edge.
+const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+const labelBox = `--top: ${pct((MID + BRAIN.r + 14) / H)}; --left: ${pct((2 * BRAIN.x - W) / W)}`;
+---
+
+<figure class:list={['brain', { 'brain--compact': compact }]} data-one-output={payload}>
+  <p class="brain__tag">in development</p>
+
+  <div class="brain__stage">
+    <svg
+      class="brain__svg"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Twelve tools, each its own place to look, become one system feeding one AI agent that knows your business."
+    >
+      <g class="brain__inputs">
+        {paths.map((p) => <path d={toD(p.after)} />)}
+      </g>
+      <g class="brain__ends" data-fade="out" style="opacity: 0">
+        {paths.map((p) => <circle cx={p.after[9][0]} cy={p.after[9][1]} r="3.5" />)}
+      </g>
+      <g data-fade="in">
+        <line class="brain__out" x1={RING_R + RING} y1={MID} x2={BRAIN.x - BRAIN.r} y2={MID} />
+        <line class="brain__bar" x1={RING_L + RING} y1={MID} x2={RING_R - RING} y2={MID} />
+        <circle class="brain__ring" cx={RING_L} cy={MID} r={RING} />
+        <circle class="brain__ring" cx={RING_R} cy={MID} r={RING} />
+        <circle class="brain__ring brain__ring--brain" cx={BRAIN.x} cy={MID} r={BRAIN.r} />
+      </g>
+    </svg>
+
+    <figcaption class="brain__label" data-fade="in" style={labelBox}>
+      <span class="brain__name">BUSINESS BRAIN</span>
+      <span class="brain__sub">one AI agent that knows your business as well as you do</span>
+    </figcaption>
+  </div>
+
+  <div class="brain__control">
+    <input
+      class="brain__slider"
+      type="range"
+      min="0"
+      max="100"
+      value="100"
+      aria-label="Before and after"
+      aria-valuetext="After"
+    />
+    <div class="brain__ends-labels" aria-hidden="true">
+      <span>Before, twelve tools, twelve places to look</span>
+      <span>After, one system, one place to ask</span>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .brain {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .brain__tag {
+    justify-self: start;
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--track-mono);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .brain__stage {
+    position: relative;
+  }
+
+  .brain__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .brain__inputs path {
+    fill: none;
+    stroke: var(--fig-link);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .brain__ends circle {
+    fill: var(--fig-line);
+  }
+
+  .brain__out {
+    stroke: var(--fig-line);
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .brain__bar {
+    stroke: var(--accent);
+    stroke-width: 5;
+  }
+
+  .brain__ring {
+    fill: var(--surface);
+    stroke: var(--fig-line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .brain__ring--brain {
+    stroke: var(--ink);
+  }
+
+  /* Under the brain ring, centred on it, wrapping inside a column that ends at the figure edge. */
+  .brain__label {
+    position: absolute;
+    inset-block-start: var(--top);
+    inset-inline: var(--left) 0;
+    display: grid;
+    gap: var(--space-1);
+    text-align: center;
+  }
+
+  .brain__name {
+    font-family: var(--font-mono);
+    font-size: var(--fig-label);
+    letter-spacing: var(--track-mono);
+    color: var(--ink);
+  }
+
+  .brain__sub {
+    font-size: var(--step--1);
+    line-height: var(--lead-snug);
+    color: var(--ink-muted);
+  }
+
+  /* Too narrow to sit beside the ring: the label drops below the drawing. */
+  @container (max-width: 640px) {
+    .brain__label {
+      position: static;
+      margin-block-start: var(--space-3);
+      text-align: end;
+    }
+  }
+
+  .brain__control {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .brain__slider {
+    inline-size: 100%;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .brain__slider:hover {
+    accent-color: var(--accent-deep);
+  }
+
+  .brain__slider:active {
+    cursor: grabbing;
+  }
+
+  .brain__slider:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: var(--space-1);
+  }
+
+  .brain__ends-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--track-mono);
+    color: var(--ink-muted);
+  }
+
+  .brain__ends-labels span:last-child {
+    text-align: end;
+  }
+
+  .brain--compact .brain__sub {
+    font-size: var(--step--2);
+  }
+</style>
+
+<script>
+  import { easeInOut, watchMotion, watchVisibility } from '../lib/figureRuntime';
+
+  type P = [number, number];
+  const PLAY_MS = 2800;
+
+  function mount(figure: HTMLElement) {
+    const paths = JSON.parse(figure.dataset.oneOutput ?? '[]') as { before: P[]; after: P[] }[];
+    const lines = [...figure.querySelectorAll<SVGPathElement>('.brain__inputs path')];
+    const ends = [...figure.querySelectorAll<SVGCircleElement>('.brain__ends circle')];
+    const fadeIn = [...figure.querySelectorAll<SVGElement | HTMLElement>('[data-fade="in"]')];
+    const fadeOut = figure.querySelector<SVGElement>('[data-fade="out"]');
+    const slider = figure.querySelector<HTMLInputElement>('.brain__slider');
+    if (!slider || !fadeOut) return;
+
+    const f = (p: P) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+
+    function render(value: number) {
+      const t = easeInOut(value / 100);
+      paths.forEach(({ before, after }, i) => {
+        const pts = before.map((b, k): P => [b[0] + (after[k][0] - b[0]) * t, b[1] + (after[k][1] - b[1]) * t]);
+        lines[i]?.setAttribute(
+          'd',
+          `M ${f(pts[0])} C ${f(pts[1])} ${f(pts[2])} ${f(pts[3])} C ${f(pts[4])} ${f(pts[5])} ${f(pts[6])} C ${f(pts[7])} ${f(pts[8])} ${f(pts[9])}`,
+        );
+        ends[i]?.setAttribute('cx', pts[9][0].toFixed(1));
+        ends[i]?.setAttribute('cy', pts[9][1].toFixed(1));
+      });
+      // The hub, output line, brain ring and label arrive over the last stretch.
+      const arrive = Math.max(0, (t - 0.55) / 0.45);
+      for (const el of fadeIn) el.style.opacity = String(arrive);
+      fadeOut!.style.opacity = String(1 - Math.min(1, t / 0.6));
+      slider!.setAttribute('aria-valuetext', value < 50 ? 'Before' : 'After');
+    }
+
+    let played = false;
+    let raf = 0;
+
+    function play() {
+      played = true;
+      const start = performance.now();
+      const step = (now: number) => {
+        const v = Math.min(100, ((now - start) / PLAY_MS) * 100);
+        slider!.value = String(v);
+        render(v);
+        raf = v < 100 ? requestAnimationFrame(step) : 0;
+      };
+      raf = requestAnimationFrame(step);
+    }
+
+    // Any touch from the reader ends the autoplay; from then on the slider is theirs.
+    slider.addEventListener('input', () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      played = true;
+      render(Number(slider.value));
+    });
+
+    let reduced = false;
+    watchMotion((r) => {
+      reduced = r;
+      if (reduced && !played) {
+        played = true;
+        cancelAnimationFrame(raf);
+        slider.value = '100';
+        render(100);
+      }
+    });
+
+    if (!reduced) {
+      // Set up "before" and wait to be seen.
+      slider.value = '0';
+      render(0);
+      watchVisibility(figure, (visible) => {
+        if (visible && !played && !reduced) play();
+        if (!visible && raf) {
+          // Left the screen mid-play: finish at once rather than animate off screen.
+          cancelAnimationFrame(raf);
+          raf = 0;
+          slider.value = '100';
+          render(100);
+        }
+      });
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-one-output]').forEach(mount);
+</script>
