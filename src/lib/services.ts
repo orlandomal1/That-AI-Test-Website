@@ -35,6 +35,8 @@ export interface Service {
   /** "You're a fit if" lines, for /services. */
   fit: string[];
   figure: FigureName | null;
+  /** A paragraph set beside the figure on /services (the site audit card blurb, Bespoke apps). */
+  figureNote: string | null;
   href: string;
   /** The case study this service links to, when it has one. */
   caseHref: string | null;
@@ -66,6 +68,7 @@ export const services: Service[] = data.services.map((s) => {
     }),
     fit: s.fit.map(r),
     figure: s.figure as FigureName | null,
+    figureNote: 'figureNote' in s && typeof s.figureNote === 'string' ? r(s.figureNote) : null,
     href: s.href,
     caseHref: s.href.startsWith('/work/') ? s.href : null,
   };

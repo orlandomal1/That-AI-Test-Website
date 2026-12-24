@@ -77,9 +77,10 @@ const lead = 'Eight ways in. Every one starts by measuring what your platforms a
             </div>
 
             {Figure && (
-              <div class="service__figure">
+              <div class:list={['service__figure', { 'service__figure--noted': s.figureNote }]}>
                 {/* Blueprint's heading repeats the lead-handling sentence just above; drop it here. */}
                 {s.figure === 'Blueprint' ? <Blueprint heading={false} /> : <Figure />}
+                {s.figureNote && <p class="service__note">{s.figureNote}</p>}
               </div>
             )}
 
@@ -203,6 +204,35 @@ const lead = 'Eight ways in. Every one starts by measuring what your platforms a
   .service__figure {
     min-inline-size: 0;
     padding-block: var(--space-6);
+  }
+
+  /* Bespoke apps: the site audit blurb beside the phones; below them under 1024px. */
+  .service__figure--noted {
+    display: grid;
+    grid-template-columns: auto minmax(0, var(--measure));
+    gap: var(--space-8) var(--space-12);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service__note {
+    padding-inline-start: var(--space-6);
+    border-inline-start: var(--border-width) solid var(--border-strong);
+    color: var(--ink-dim);
+  }
+
+  @media (max-width: 1024px) {
+    .service__figure--noted {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .service__note {
+      max-width: var(--measure);
+      padding-inline-start: 0;
+      padding-block-start: var(--space-6);
+      border-inline-start: 0;
+      border-block-start: var(--border-width) solid var(--border-strong);
+    }
   }
 
   .service__case {
