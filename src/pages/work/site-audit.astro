@@ -12,7 +12,7 @@
  * Copy is Part 5's, word for word. The client name comes from the approval config ({purepadel}).
  * Numbers written as digits come from the figures list as {fig:key}, and fillFigures() fails the
  * build on any other digit (the one exception is the product name Microsoft 365, a name, not a
- * figure); numbers written as words must be registered as audit_* figures, and
+ * figure); numbers written as words must be registered as audit_* or purepadel_* figures, and
  * assertNumberWordsRegistered() fails the build on any that is not.
  *
  * Optional client files; nothing renders for a slot until its file is there:
@@ -51,10 +51,10 @@ const lineB = text('A voice-first site audit app for a nine-club padel group, li
 const lineA = text('Walk the club, say what you see. The audit fills itself.');
 const client = resolve('client_purepadel', { case: 'sentence' });
 
-// The descriptor reads "padel club chain in the UK", not "UK padel club chain": once the name is
-// approved the leak test fails on that descriptor anywhere in the built site.
+// As /work/image-library's: "a padel club chain", never "UK padel club chain", a descriptor the leak
+// test fails on anywhere in the built site once the name is approved.
 const meta = [
-  { label: 'Sector', value: 'Padel club chain in the UK, nine venues' },
+  { label: 'Sector', value: 'Sport and leisure, a padel club chain with {fig:purepadel_clubs} clubs and counting' },
   { label: 'Engagement', value: 'Voice-first site audit app' },
   { label: 'Duration', value: 'Under four weeks from scoping call to live' },
 ].map((item) => ({ ...item, value: text(item.value) }));
@@ -105,7 +105,7 @@ const tech = text(
   'Python and FastAPI on Fly.io, SQLite, Microsoft Graph (sign-in, Outlook, SharePoint), OpenAI speech-to-text, Claude for mapping speech to checklist answers, one self-contained web app with no app store.',
 );
 
-assertNumberWordsRegistered(shown.join('\n'), 'audit_', where);
+assertNumberWordsRegistered(shown.join('\n'), ['audit_', 'purepadel_'], where);
 
 const logos = import.meta.glob<{ default: ImageMetadata }>('../../assets/clients/pure-padel.svg', {
   eager: true,

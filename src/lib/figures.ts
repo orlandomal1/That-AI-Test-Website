@@ -76,11 +76,12 @@ const NUMBER_WORD = new RegExp(`(?<![\\p{L}])(${NUMBER_WORDS.join('|')})(?![\\p{
 
 /**
  * For copy that spells its numbers out ("nine clubs", "two beeps"): every number word in text must
- * appear in some figure registered under prefix. fillFigures() covers digits; this covers words.
+ * appear in some figure registered under one of prefixes. fillFigures() covers digits; this covers words.
  */
-export function assertNumberWordsRegistered(text: string, prefix: string, where: string): void {
+export function assertNumberWordsRegistered(text: string, prefixes: string[], where: string): void {
+  const prefix = prefixes.join('* or ');
   const values = (Object.keys(figures) as FigureKey[])
-    .filter((k) => k.startsWith(prefix))
+    .filter((k) => prefixes.some((p) => k.startsWith(p)))
     .map((k) => figures[k].value.toLowerCase());
   for (const [, word] of text.matchAll(NUMBER_WORD)) {
     const w = word.toLowerCase();

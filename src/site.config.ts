@@ -53,8 +53,9 @@ export const approvals = {
     approved: true,
     default: 'A UK padel club chain',
     approvedValue: 'Pure Padel',
-    // 'UK padel club chain', not 'padel club chain': the /work/image-library Sector row says
-    // "a padel club chain with 13 clubs" beside the name, by design (confirmed 22 Dec 2026).
+    // 'UK padel club chain', not 'padel club chain': the Sector rows on /work/image-library and
+    // /work/site-audit say "a padel club chain with nine clubs and counting" beside the name, by
+    // design (confirmed 22 Dec 2026, nine confirmed 24 Dec 2026).
     descriptors: ['UK padel club chain', 'UK club chain', 'sport and leisure operator'],
     note: 'Approved 21 Dec 2026. Gates noindex on /work/purepadel, /work/image-library and /work/site-audit.',
   },
@@ -119,7 +120,7 @@ export type FigureKey =
   | 'runlog_records_example'
   | 'loyalty_stamps_total'
   | 'loyalty_stamps_earned'
-  | 'audit_clubs'
+  | 'purepadel_clubs'
   | 'audit_site_checks'
   | 'audit_quarterly_checks'
   | 'audit_first_checks'
@@ -147,7 +148,6 @@ export type FigureKey =
   | 'library_indexed'
   | 'library_tag_categories'
   | 'library_demo_photos'
-  | 'library_clubs'
   | 'geo_scale'
   | 'geo_questions_per_scan'
   | 'geo_share_chatgpt'
@@ -224,10 +224,10 @@ export const figures = {
     status: 'illustrative',
     note: 'AppMockups phone: stamps that fill when the mockup comes on screen.',
   },
-  audit_clubs: {
+  purepadel_clubs: {
     value: 'nine',
     status: 'confirmed',
-    note: 'Site audit app (Pure Padel, Part 5): clubs the app covers. /work/site-audit Sector row, intro, The client and the outcome strip; one-liner B ("nine-club"). Note library_clubs says 13 for the same chain.',
+    note: 'Pure Padel: clubs in the chain. Confirmed 24 Dec 2026, replacing the earlier 13. The "nine clubs and counting" Sector rows on /work/image-library and /work/site-audit, the site audit intro, The client and the outcome strip, and one-liner B ("nine-club").',
   },
   audit_site_checks: {
     value: '49',
@@ -363,11 +363,6 @@ export const figures = {
     value: '26',
     status: 'demo',
     note: 'Image library demo: placeholder photos in src/data/image-library.json. The build checks the count.',
-  },
-  library_clubs: {
-    value: '13',
-    status: 'confirmed',
-    note: 'Pure Padel: clubs in the chain. The Sector row on /work/image-library. Confirmed 22 Dec 2026.',
   },
   geo_scale: {
     value: '0 to 100',
