@@ -19,15 +19,13 @@
     against.
   href: /work/purepadel
 
-# Links to the padel case study until the audit has a page of its own.
+# /work/site-audit: the voice-first site audit app (src/pages/work/site-audit.astro).
 - id: purepadel-site-audit
   order: 3
   client: client_purepadel
   title: Site Audit App
-  description: >-
-    Their website, read page by page: what loses a booking, what loses a lead, and what to fix
-    first, before any agency quoted.
-  href: /work/purepadel
+  description: Walk the club, say what you see. The audit fills itself.
+  href: /work/site-audit
 
 # /work/image-library: the image library case page (src/pages/work/image-library.astro).
 - id: purepadel-image-library
