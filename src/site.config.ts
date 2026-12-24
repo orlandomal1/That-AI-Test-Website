@@ -616,6 +616,9 @@ export const forbiddenStrings: readonly string[] = [
   // Both — figures the brief forbids anywhere on the site
   'hours saved',
   'ROI',
+  // The site audit is Pure Padel's voice-first audit app, never a website audit (Part 5)
+  'website audit',
+  'produced from a URL',
 ];
 
 /**
