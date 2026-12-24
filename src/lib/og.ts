@@ -65,6 +65,7 @@ export async function ogPages(): Promise<OgPage[]> {
   // Pages built outside the work collection. The title is the section's headline: no client name.
   const otherCasePages: OgPage[] = [
     { route: 'work/image-library', title: 'Every photo, found by describing it.' },
+    { route: 'work/site-audit', title: 'Walk the club, say what you see. The audit fills itself.' },
   ];
 
   const pages = [...staticPages, ...casePages, ...otherCasePages];

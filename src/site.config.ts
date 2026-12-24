@@ -56,7 +56,7 @@ export const approvals = {
     // 'UK padel club chain', not 'padel club chain': the /work/image-library Sector row says
     // "a padel club chain with 13 clubs" beside the name, by design (confirmed 22 Dec 2026).
     descriptors: ['UK padel club chain', 'UK club chain', 'sport and leisure operator'],
-    note: 'Approved 21 Dec 2026. Gates noindex on /work/purepadel.',
+    note: 'Approved 21 Dec 2026. Gates noindex on /work/purepadel, /work/image-library and /work/site-audit.',
   },
   quote_wetravel: {
     approved: false,
@@ -119,7 +119,17 @@ export type FigureKey =
   | 'runlog_records_example'
   | 'loyalty_stamps_total'
   | 'loyalty_stamps_earned'
+  | 'audit_clubs'
   | 'audit_site_checks'
+  | 'audit_quarterly_checks'
+  | 'audit_first_checks'
+  | 'audit_answered'
+  | 'audit_walk_minutes'
+  | 'audit_walk_checks'
+  | 'audit_duration'
+  | 'audit_area_managers'
+  | 'audit_beeps'
+  | 'audit_setup'
   | 'audit_timer_start'
   | 'audit_timer_stop'
   | 'followup_day_1'
@@ -214,10 +224,60 @@ export const figures = {
     status: 'illustrative',
     note: 'AppMockups phone: stamps that fill when the mockup comes on screen.',
   },
+  audit_clubs: {
+    value: 'nine',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel, Part 5): clubs the app covers. /work/site-audit Sector row, intro, The client and the outcome strip; one-liner B ("nine-club"). Note library_clubs says 13 for the same chain.',
+  },
   audit_site_checks: {
     value: '49',
     status: 'confirmed',
     note: 'Site audit app (Pure Padel): checks on the site checklist. The audit phone sub-line ("49 checks") and the /work/site-audit outcome strip.',
+  },
+  audit_quarterly_checks: {
+    value: '81',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): quarterly checks, editable by the client in Excel. /work/site-audit outcome strip.',
+  },
+  audit_first_checks: {
+    value: '47',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): the checklist count on the first audit (the 47-point checklist in Before, and the "of 47" in the outcome strip).',
+  },
+  audit_answered: {
+    value: '20 of 47',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): checks answered from five minutes of voice on the first real audit, none wrong. /work/site-audit outcome strip.',
+  },
+  audit_walk_minutes: {
+    value: 'five minutes',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): the talking on the first real walk-round. Outcome strip and After.',
+  },
+  audit_walk_checks: {
+    value: 'twenty',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): checks answered by that talking ("twenty checks with no errors", After).',
+  },
+  audit_duration: {
+    value: 'under four weeks',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): scoping call to live. Duration row, outcome strip, Under the hood, one-liner B.',
+  },
+  audit_area_managers: {
+    value: 'two area managers',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): The client section.',
+  },
+  audit_beeps: {
+    value: 'two beeps',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): the warning when the microphone is taken by a call. What we built.',
+  },
+  audit_setup: {
+    value: 'zero per-user setup',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): outcome strip, "Zero per-user setup: new staff sign in with their work account and go." The client\'s own outcome line.',
   },
   audit_timer_start: {
     value: '04:40',
@@ -535,6 +595,7 @@ export const routeGates: Record<string, ApprovalKey> = {
   '/work/halcyon': 'client_halcyon',
   '/work/purepadel': 'client_purepadel',
   '/work/image-library': 'client_purepadel',
+  '/work/site-audit': 'client_purepadel',
 };
 
 /**

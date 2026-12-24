@@ -13,6 +13,8 @@ const ROUTES = [
   ['/work', 'work'],
   ['/work/halcyon', 'work-halcyon'],
   ['/work/purepadel', 'work-purepadel'],
+  ['/work/image-library', 'work-image-library'],
+  ['/work/site-audit', 'work-site-audit'],
   ['/services', 'services'],
   ['/about', 'about'],
   ['/contact', 'contact'],

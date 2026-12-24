@@ -61,3 +61,34 @@ export function assertShownNumbersRegistered(shown: string[], prefix: string, wh
     }
   }
 }
+
+/**
+ * Number words the case pages spell out. "one" is left out: the copy uses it as a determiner ("one
+ * question at a time", "one small server"), not as a figure. Ordinals ("the first") are not counts.
+ */
+const NUMBER_WORDS = [
+  'zero', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+  'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen',
+  'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred',
+  'thousand', 'million',
+];
+const NUMBER_WORD = new RegExp(`(?<![\\p{L}])(${NUMBER_WORDS.join('|')})(?![\\p{L}])`, 'giu');
+
+/**
+ * For copy that spells its numbers out ("nine clubs", "two beeps"): every number word in text must
+ * appear in some figure registered under prefix. fillFigures() covers digits; this covers words.
+ */
+export function assertNumberWordsRegistered(text: string, prefix: string, where: string): void {
+  const values = (Object.keys(figures) as FigureKey[])
+    .filter((k) => k.startsWith(prefix))
+    .map((k) => figures[k].value.toLowerCase());
+  for (const [, word] of text.matchAll(NUMBER_WORD)) {
+    const w = word.toLowerCase();
+    if (!values.some((v) => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'u').test(v))) {
+      throw new Error(
+        `[figures] "${word}" in ${where} is a number no ${prefix}* figure in src/site.config.ts ` +
+          `registers. Register it, or remove it.`,
+      );
+    }
+  }
+}
