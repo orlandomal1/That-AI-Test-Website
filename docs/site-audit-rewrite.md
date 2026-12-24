@@ -55,3 +55,28 @@ audit as a website audit.
 
 src/pages/about.astro does not mention the site audit at all (its Pure Padel sentence lists the
 loyalty app demo and the image library). Step 5 has nothing to rewrite there.
+
+## What happened to each wrong hit
+
+| Hit | Outcome | Commit |
+| --- | --- | --- |
+| work-cards.yaml site-audit card | description is one-liner A, href /work/site-audit | f818073 |
+| audit_findings_purepadel key, audit_findings_count figure | removed with the card that read them | b6cbb58 |
+| src/data/audit.json findings, "six taps" | replaced by the voice audit phone's data | b6cbb58 |
+| AppMockups.astro site-audit card | replaced by AuditPhone.astro | b6cbb58 |
+| tokens.css "audit card" comments, --panel-max | comment rewritten, token removed (only the card used it) | b6cbb58 |
+| services.json Bespoke apps sentence | rewritten to the Part 5 sentence | 0176259 |
+| "website audit", "produced from a URL" | forbidden terms; CLAUDE.md rule | bfa2bea |
+
+## Lighthouse, /work/site-audit (24 Dec 2026)
+
+Lighthouse 13.9.1 against the built `dist/client/` served by serve.mjs (uncompressed).
+
+| Form | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Bytes |
+|---|---|---|---|---|---|---|---|---|
+| mobile | 100 | 100 | 100 | 100 | 1.1 s | 0 | 60 ms | 154 KiB |
+| desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | 154 KiB |
+
+The first desktop run scored 95 for accessibility: the audit phone's unlit rows (ink-muted at 45%
+opacity) were 2.0:1. They now use --ink-faint (4.5:1), and lighting is the colour step with the
+tick and the answer fading in.

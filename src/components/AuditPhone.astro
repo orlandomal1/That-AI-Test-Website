@@ -230,9 +230,8 @@ const sentence = audit.transcript.join('');
     border-block-start: var(--border-width) solid var(--border);
     font-size: var(--step--2);
     line-height: var(--lead-snug);
-    color: var(--ink-muted);
-    opacity: 0.45;
-    transition: opacity var(--dur) var(--ease);
+    /* Unlit: faint, but still 4.5:1. Lighting is the colour step plus the tick and answer fading in. */
+    color: var(--ink-faint);
   }
 
   .audit__row em {
@@ -244,7 +243,6 @@ const sentence = audit.transcript.join('');
   }
 
   .audit__row.is-on {
-    opacity: 1;
     color: var(--ink);
   }
 
@@ -323,7 +321,6 @@ const sentence = audit.transcript.join('');
       animation: none;
     }
 
-    .audit__row,
     .audit__row em {
       transition: none;
     }
