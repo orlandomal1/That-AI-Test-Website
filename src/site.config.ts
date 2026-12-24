@@ -16,8 +16,7 @@ export type ApprovalKey =
   | 'quote_purepadel'
   | 'quote_purepadel_library'
   | 'screenshots_purepadel'
-  | 'member_count_purepadel'
-  | 'audit_findings_purepadel';
+  | 'member_count_purepadel';
 
 export interface ApprovalEntry {
   /** Flip to true only on written client approval. */
@@ -101,12 +100,6 @@ export const approvals = {
     hideWhenUnapproved: true,
     note: 'Brief: “Do not state the member count.” No prose fallback — any softer figure would itself be an unapproved claim.',
   },
-  audit_findings_purepadel: {
-    approved: false,
-    default: '',
-    approvedValue: '',
-    note: 'Site audit card in AppMockups: the findings in src/data/audit.json show with an "illustrative" pill until approved. Approving removes the pill; it renders no text of its own.',
-  },
 } as const satisfies Record<ApprovalKey, ApprovalEntry>;
 
 /**
@@ -126,7 +119,9 @@ export type FigureKey =
   | 'runlog_records_example'
   | 'loyalty_stamps_total'
   | 'loyalty_stamps_earned'
-  | 'audit_findings_count'
+  | 'audit_site_checks'
+  | 'audit_timer_start'
+  | 'audit_timer_stop'
   | 'followup_day_1'
   | 'followup_day_2'
   | 'followup_day_3'
@@ -219,10 +214,20 @@ export const figures = {
     status: 'illustrative',
     note: 'AppMockups phone: stamps that fill when the mockup comes on screen.',
   },
-  audit_findings_count: {
-    value: '4',
+  audit_site_checks: {
+    value: '49',
+    status: 'confirmed',
+    note: 'Site audit app (Pure Padel): checks on the site checklist. The audit phone sub-line ("49 checks") and the /work/site-audit outcome strip.',
+  },
+  audit_timer_start: {
+    value: '04:40',
     status: 'illustrative',
-    note: 'AppMockups audit card: "N findings". Must equal the findings in src/data/audit.json; the build checks.',
+    note: 'AuditPhone: where the recording timer starts counting when the phone comes on screen. A mockup, labelled "illustrative".',
+  },
+  audit_timer_stop: {
+    value: '04:52',
+    status: 'illustrative',
+    note: 'AuditPhone: the recording timer at Stop, and the finished state the server renders. A mockup, labelled "illustrative".',
   },
   followup_day_1: {
     value: '1',

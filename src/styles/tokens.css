@@ -95,7 +95,7 @@
 
   /* ── Service figures (src/components: DashboardFlow, RunLog, OneOutput, AppMockups,
         Blueprint). Values from the Prompt B spec. The canvas figures read these at runtime. ── */
-  --surface-device: #0f1315; /* ground of the mockup phone, audit card and run log */
+  --surface-device: #0f1315; /* ground of the mockup phones and run log */
   --fig-grid: rgb(255 255 255 / 0.06);   /* dot grid */
   --fig-link: rgb(255 255 255 / 0.22);   /* links and connectors */
   --fig-line: rgb(255 255 255 / 0.30);   /* rings, device and box borders */
@@ -106,7 +106,6 @@
   --device-w: 14.375rem;     /* 230px: phone mockup width */
   --device-w-compact: 12.5rem;
   --device-radius: 1.875rem; /* 30px: phone mockup corner */
-  --panel-max: 32.5rem;      /* 520px: audit card max width */
 
   /* ── Image library demo (src/components/ImageLibrary.astro) ─────────── */
   --ink-faint: rgb(255 255 255 / 0.5);  /* hints, file paths, struck-through tags; 0.5 keeps 4.5:1 on --surface-2 */

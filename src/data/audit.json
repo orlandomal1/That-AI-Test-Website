@@ -1,14 +1,24 @@
 {
-  "$comment": "AppMockups site-audit card. client and approval are approval-config keys (src/site.config.ts): the name comes from client, and the card carries an 'illustrative' pill until approval is approved. The findings count shown is the figure audit_findings_count, which must equal the number of findings here. No digits in this file.",
+  "$comment": "The voice audit phone (src/components/AuditPhone.astro): Pure Padel's voice-first site audit app, as a mockup. client is an approval-config key. The club, the transcript and the five rows are illustrative, so the phone always carries an 'illustrative' pill. transcript: the sentence typed out in parts; each part lights the row at its index. The last row is lit after the typing ends (asked on screen). flag: a row that lights as a flagged item, not a tick. Numbers come from the figures config as {fig:key}; no digits of their own in this file.",
   "client": "client_purepadel",
-  "approval": "audit_findings_purepadel",
-  "title": "site audit",
-  "summary": "before the rebuild starts",
-  "findings": [
-    { "finding": "booking takes six taps from the home screen", "note": "two is possible" },
-    { "finding": "court prices are not on the court page", "note": "members ask the desk" },
-    { "finding": "the membership form loses what you typed on a phone", "note": "a lost lead each time" },
-    { "finding": "fixtures live in a PDF nobody can search", "note": "a results screen instead" }
+  "app": "Audit",
+  "club": "Manchester",
+  "sub": "Open items from last time · {fig:audit_site_checks}\u00a0checks",
+  "recording": "Recording",
+  "stopped": "Stopped",
+  "transcript": [
+    "Court three, the net needs tying down by the post.",
+    " Reception signage all fine.",
+    " Changing rooms fine,",
+    " terrace furniture fine."
   ],
-  "footer": "then a clickable prototype, then the brief agencies quote against"
+  "rows": [
+    { "label": "Court three · net", "state": "flagged, note kept", "flag": true },
+    { "label": "Reception · signage", "state": "fine" },
+    { "label": "Changing rooms", "state": "fine" },
+    { "label": "Terrace · furniture", "state": "fine" },
+    { "label": "Café · stock", "state": "asked on screen" }
+  ],
+  "complete": "Complete",
+  "completed": "Complete · email drafted in Outlook"
 }

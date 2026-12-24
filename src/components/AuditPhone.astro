@@ -1,0 +1,437 @@
+---
+/**
+ * The voice audit phone: Pure Padel's voice-first site audit app as a mockup, ported from the
+ * design board (Fig 12: audit.html, audit.css, audit.js). The second panel of AppMockups, and the
+ * figure after "What we built" on /work/site-audit.
+ *
+ * An app bar with the mark and "<client> · Audit", the club, a sub-line, a recording pill, the
+ * transcript, five checklist rows and the Complete button, in the shared phone frame
+ * (src/styles/phone.css), so it is the loyalty phone's width and frame.
+ *
+ * When the phone comes on screen, once: the transcript types out, each row lights as its sentence
+ * lands (the first as a flagged item, not a tick), the timer counts, the fifth row lights as
+ * "asked on screen", then the button reads "Complete · email drafted in Outlook". The server
+ * renders that finished state, so no-JS, reduced motion and phones (figureRuntime.watchMotion)
+ * show it at rest.
+ *
+ * The club, the transcript and the rows are illustrative, so the phone always carries the
+ * "illustrative" pill. Every number shown comes from the figures registry in src/site.config.ts:
+ * the sub-line's checks (confirmed) and the timer (illustrative). Data: src/data/audit.json.
+ * The button is part of the picture, not a control, so it is not focusable.
+ */
+import audit from '../data/audit.json';
+import Logo from './Logo.astro';
+import { resolve } from '../lib/approvals';
+import { assertNoBareNumbers, figure, fillFigures } from '../lib/figures';
+import type { ApprovalKey } from '../site.config';
+import '../styles/phone.css';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const where = 'src/data/audit.json';
+for (const text of [
+  audit.app,
+  audit.club,
+  audit.recording,
+  audit.stopped,
+  audit.complete,
+  audit.completed,
+  ...audit.transcript,
+  ...audit.rows.flatMap((r) => [r.label, r.state]),
+]) {
+  assertNoBareNumbers(text, where);
+}
+if (audit.transcript.length !== audit.rows.length - 1) {
+  throw new Error(
+    `[AuditPhone] ${where} has ${audit.transcript.length} transcript parts for ${audit.rows.length} rows. ` +
+      'Each part lights one row; the last row is the one asked on screen.',
+  );
+}
+
+const client = resolve(audit.client as ApprovalKey);
+const sub = fillFigures(audit.sub, where);
+const start = figure('audit_timer_start').value;
+const stop = figure('audit_timer_stop').value;
+const seconds = (mmss: string) => {
+  const [m, s] = mmss.split(':').map(Number);
+  return m * 60 + s;
+};
+
+const CHAR_MS = 26;
+const payload = {
+  parts: audit.transcript,
+  start: seconds(start),
+  stop: seconds(stop),
+  recording: audit.recording,
+  stopped: audit.stopped,
+  complete: audit.complete,
+  completed: audit.completed,
+  charMs: CHAR_MS,
+  askDelayMs: 600,
+  doneDelayMs: 1300,
+};
+const sentence = audit.transcript.join('');
+---
+
+<figure
+  class="audit"
+  data-audit-phone={JSON.stringify(payload)}
+  aria-label={`Illustrative voice-first site audit app for ${client}: the manager walks the club and talks, and the checklist fills itself`}
+>
+  <div class:list={['phone', { 'phone--compact': compact }]}>
+    <div class="phone__bar">
+      <Logo variant="symbol" symbolSize="1.25rem" decorative />
+      <span class="phone__club">{client} · {audit.app}</span>
+    </div>
+    <p class="phone__title">{audit.club}</p>
+    <p class="phone__line">{sub}</p>
+
+    <p class="audit__rec is-stopped" data-rec>
+      <i aria-hidden="true"></i>
+      <span data-timer>{audit.stopped} · {stop}</span>
+    </p>
+
+    <p class="audit__trans">
+      <span class="audit__full" data-full>{sentence}</span>
+      <span class="audit__typed" data-typed aria-hidden="true"></span>
+    </p>
+
+    <ul class="audit__chk">
+      {
+        audit.rows.map((r) => (
+          <li class:list={['audit__row', 'is-on', { 'audit__row--flag': r.flag }]}>
+            <span class="audit__label">{r.label}</span>
+            <em>{r.state}</em>
+          </li>
+        ))
+      }
+    </ul>
+
+    <span class="phone__btn phone__btn--primary audit__btn" data-btn aria-hidden="true">{audit.completed}</span>
+  </div>
+  <figcaption class="audit__cap"><span class="audit__pill">illustrative</span></figcaption>
+</figure>
+
+<style>
+  .audit {
+    flex: none;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    margin: 0;
+    max-inline-size: 100%;
+  }
+
+  .audit .phone {
+    gap: var(--space-2);
+  }
+
+  .audit .phone__bar {
+    padding-block-end: var(--space-2);
+  }
+
+  .audit .phone__title {
+    margin-block-start: 0;
+  }
+
+  .audit .phone__line {
+    font-size: var(--step--2);
+  }
+
+  .audit__rec {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--fig-line);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--track-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .audit__rec i {
+    flex: none;
+    inline-size: var(--space-2);
+    block-size: var(--space-2);
+    border-radius: 50%;
+    background: var(--accent);
+    animation: audit-blink 1.2s steps(2, jump-none) infinite;
+  }
+
+  .audit__rec.is-stopped i {
+    background: var(--ink-muted);
+    animation: none;
+  }
+
+  @keyframes audit-blink {
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  /* The full sentence holds the space and is what a screen reader reads; the typed copy sits on
+     top of it while the animation runs, so nothing below moves as the text grows. */
+  .audit__trans {
+    display: grid;
+    font-size: var(--step--2);
+    line-height: var(--lead-snug);
+    color: var(--ink-dim);
+  }
+
+  .audit__full,
+  .audit__typed {
+    grid-area: 1 / 1;
+  }
+
+  .audit__typed {
+    display: none;
+  }
+
+  .audit.is-typing .audit__full {
+    opacity: 0;
+  }
+
+  .audit.is-typing .audit__typed {
+    display: block;
+  }
+
+  .audit__typed::after {
+    content: '';
+    display: inline-block;
+    inline-size: 0.5em;
+    block-size: 1em;
+    margin-inline-start: var(--space-1);
+    vertical-align: text-bottom;
+    background: var(--accent);
+  }
+
+  .audit.is-typed .audit__typed::after {
+    content: none;
+  }
+
+  .audit__chk {
+    display: grid;
+  }
+
+  .audit__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+    padding-block: var(--space-1);
+    border-block-start: var(--border-width) solid var(--border);
+    font-size: var(--step--2);
+    line-height: var(--lead-snug);
+    color: var(--ink-muted);
+    opacity: 0.45;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .audit__row em {
+    margin-inline-start: auto;
+    font-style: normal;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .audit__row.is-on {
+    opacity: 1;
+    color: var(--ink);
+  }
+
+  /* A row's answer shows only once the row lights: the fifth flips to "asked on screen". */
+  .audit__row.is-on em {
+    color: var(--ink-dim);
+    opacity: 1;
+  }
+
+  /* A tick for an answered check (cyan: the active state); an open ring for the flagged item. */
+  .audit__row.is-on .audit__label::before {
+    content: '\2713';
+    margin-inline-end: var(--space-1);
+    color: var(--accent);
+  }
+
+  .audit__row--flag.is-on .audit__label::before {
+    content: '\25CB';
+    color: var(--ink);
+  }
+
+  .audit__btn {
+    margin-block-start: auto;
+    padding-inline: var(--space-2);
+    font-size: var(--step--2);
+    line-height: var(--lead-snug);
+    text-wrap: balance;
+  }
+
+  /* The fan row's smaller phone: the same content, packed tighter so it fits the same frame. */
+  .audit .phone--compact {
+    gap: var(--space-1);
+  }
+
+  /* The club name goes; the sub-line, the transcript and the rows stay. */
+  .phone--compact .phone__title {
+    display: none;
+  }
+
+  .phone--compact .audit__rec {
+    margin-block: var(--space-1);
+  }
+
+  /* A three-line caption window: the newest words stay in view, older lines scroll off the top.
+     The whole sentence is still in the DOM for a screen reader. */
+  .phone--compact .audit__trans {
+    block-size: calc(3em * var(--lead-snug));
+    margin-block-end: var(--space-1);
+    overflow: hidden;
+    grid-template-rows: 100%;
+    align-items: unsafe end;
+  }
+
+  .phone--compact .audit__rec {
+    letter-spacing: 0;
+  }
+
+  .phone--compact .audit__row {
+    padding-block: calc(var(--space-1) / 2);
+  }
+
+  .audit__pill {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--track-mono);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .audit__rec i {
+      animation: none;
+    }
+
+    .audit__row,
+    .audit__row em {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { watchMotion, watchVisibility } from '../lib/figureRuntime';
+  import { onFrame } from '../lib/frameLoop';
+
+  interface Payload {
+    parts: string[];
+    start: number;
+    stop: number;
+    recording: string;
+    stopped: string;
+    complete: string;
+    completed: string;
+    charMs: number;
+    askDelayMs: number;
+    doneDelayMs: number;
+  }
+
+  const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+  function mount(root: HTMLElement) {
+    const data = JSON.parse(root.dataset.auditPhone ?? '{}') as Payload;
+    const typed = root.querySelector<HTMLElement>('[data-typed]');
+    const timer = root.querySelector<HTMLElement>('[data-timer]');
+    const rec = root.querySelector<HTMLElement>('[data-rec]');
+    const btn = root.querySelector<HTMLElement>('[data-btn]');
+    const rows = [...root.querySelectorAll<HTMLElement>('.audit__row')];
+    if (!typed || !timer || !rec || !btn || !rows.length) return;
+
+    const sentence = data.parts.join('');
+    // The character count at which each part has landed, and so its row lights.
+    const marks = data.parts.map((_, k) => data.parts.slice(0, k + 1).join('').length);
+
+    let played = false;
+    let stopFrames: (() => void) | null = null;
+    let stopWatching: (() => void) | null = null;
+    let timers: number[] = [];
+
+    const finish = () => {
+      root.classList.remove('is-typing', 'is-typed');
+      rows.forEach((r) => r.classList.add('is-on'));
+      rec.classList.add('is-stopped');
+      timer.textContent = `${data.stopped} · ${clock(data.stop)}`;
+      btn.textContent = data.completed;
+    };
+
+    const reset = () => {
+      root.classList.add('is-typing');
+      root.classList.remove('is-typed');
+      typed.textContent = '';
+      rows.forEach((r) => r.classList.remove('is-on'));
+      rec.classList.remove('is-stopped');
+      timer.textContent = `${data.recording} · ${clock(data.start)}`;
+      btn.textContent = data.complete;
+    };
+
+    const halt = () => {
+      stopFrames?.();
+      stopFrames = null;
+      stopWatching?.();
+      stopWatching = null;
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+
+    const play = () => {
+      let t0 = -1;
+      let shown = -1;
+      stopFrames = onFrame((now) => {
+        if (t0 < 0) t0 = now;
+        const i = Math.min(sentence.length, Math.floor((now - t0) / data.charMs));
+        if (i === shown) return;
+        shown = i;
+        typed.textContent = sentence.slice(0, i);
+        marks.forEach((m, k) => rows[k].classList.toggle('is-on', i >= m));
+        const s = Math.round(data.start + ((data.stop - data.start) * i) / sentence.length);
+        timer.textContent = `${data.recording} · ${clock(s)}`;
+        if (i < sentence.length) return;
+        stopFrames?.();
+        stopFrames = null;
+        root.classList.add('is-typed');
+        timers.push(window.setTimeout(() => rows[rows.length - 1].classList.add('is-on'), data.askDelayMs));
+        timers.push(window.setTimeout(finish, data.doneDelayMs));
+      });
+    };
+
+    watchMotion((still) => {
+      if (!still) return;
+      halt();
+      played = true;
+      finish();
+    });
+    if (played) return;
+
+    reset();
+    stopWatching = watchVisibility(root.querySelector('.audit__chk') ?? root, (visible) => {
+      if (!visible || played) return;
+      played = true;
+      stopWatching?.();
+      stopWatching = null;
+      play();
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-audit-phone]').forEach(mount);
+</script>
